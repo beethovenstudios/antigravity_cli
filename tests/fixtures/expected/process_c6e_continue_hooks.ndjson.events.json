@@ -1,0 +1,130 @@
+{
+  "events": [
+    {
+      "call": {
+        "args": {
+          "Subagents": [
+            {
+              "Prompt": "T-a65e0001",
+              "Role": "T-a65e0001",
+              "TypeName": "bvn_1"
+            }
+          ],
+          "toolAction": "Starting subagent bvn_1",
+          "toolSummary": "Start subagent bvn_1"
+        },
+        "call_id": "2",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "invoke_subagent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "DirectoryPath": "<session>",
+          "toolAction": "Listing workspace directory",
+          "toolSummary": "Workspace directory listing"
+        },
+        "call_id": "2",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "DirectoryPath",
+        "served": "",
+        "served_args": {
+          "path": "<session>",
+          "pattern": ""
+        },
+        "served_tool": "list_files",
+        "spawn": "",
+        "tool": "list_dir"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Message": "NOTED",
+          "Recipient": "UUID-01",
+          "toolAction": "Sending report to parent agent",
+          "toolSummary": "Send report"
+        },
+        "call_id": "4",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "send_message"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Message": "T-a65e0002",
+          "Recipient": "UUID-02",
+          "toolAction": "Sending message to subagent",
+          "toolSummary": "Send message to subagent"
+        },
+        "call_id": "8",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "send_message"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Message": "PELICAN-41",
+          "Recipient": "UUID-01",
+          "toolAction": "Sending remembered word",
+          "toolSummary": "Send remembered word"
+        },
+        "call_id": "8",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "send_message"
+      }
+    }
+  ],
+  "failure": "",
+  "learned": {},
+  "logged": [],
+  "state": {
+    "call_timeout_s": 0,
+    "calls": {},
+    "host": null,
+    "loopback": true,
+    "mode": "server",
+    "models": null,
+    "own": "",
+    "ready": {
+      "done": false,
+      "listed": false,
+      "probes": {}
+    },
+    "version": ""
+  },
+  "then": null
+}

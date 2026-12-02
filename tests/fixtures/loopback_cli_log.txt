@@ -1,0 +1,7 @@
+I1025 22:48:14.066780       1 resolver.go:85] Model ID gemini-3.8-flash-low not in local config, defaulting to CCPA
+I1025 22:48:14.067305       1 resolver.go:111] Model resolved via default
+I1025 22:48:14.067305      22 server.go:1771] Starting language server process with pid 4532
+I1025 22:48:14.068289      22 server.go:1827] Language server version: 1.4.7
+I1025 22:48:14.068289      22 server.go:716] Language server will attempt to listen on host localhost
+I1025 22:48:14.077639      22 server.go:731] Language server listening on random port at 53552 for HTTPS (gRPC)
+I1025 22:48:14.078154      22 server.go:739] Language server listening on random port at 53553 for HTTP

@@ -1,0 +1,109 @@
+{
+ "capture": "L2: the answer of GetAllCascadeTrajectories at the end of the run, both conversations idle: the host's own conversation (UUID-13) and X (UUID-02) and Y (UUID-08), each with the step count and the last change a conversation's summary carries once it has steps",
+ "agy": "1.4.7",
+ "scrubbed": "paths as <session>, <wsA>, <wsB>; the ids are those of loopback_l2_own_workspace.json, and the host's trajectory and initialization ids, which that file does not hold, are UUID-18 and UUID-19",
+ "GetAllCascadeTrajectories": {
+  "trajectorySummaries": {
+   "UUID-02": {
+    "summary": "Read Fruit Code Word",
+    "stepCount": 4,
+    "lastModifiedTime": "2026-10-26T02:47:32.849658200Z",
+    "trajectoryId": "UUID-01",
+    "status": "CASCADE_RUN_STATUS_IDLE",
+    "createdTime": "2026-10-26T02:47:28.673769600Z",
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<wsA>",
+      "repository": {}
+     }
+    ],
+    "lastUserInputTime": "2026-10-26T02:47:28.828146500Z",
+    "lastUserInputStepIndex": 0,
+    "annotations": {
+     "title": "Read Fruit Code Word"
+    },
+    "trajectoryMetadata": {
+     "workspaces": [
+      {
+       "workspaceFolderAbsoluteUri": "file:///<wsA>",
+       "repository": {}
+      }
+     ],
+     "createdAt": "2026-10-26T02:47:28.673769600Z",
+     "initializationStateId": "UUID-06",
+     "rootConversationId": "UUID-02",
+     "workspaceUris": [
+      "file:///<wsA>"
+     ]
+    },
+    "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+    "latestExecutorTerminationReason": "EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL"
+   },
+   "UUID-13": {
+    "trajectoryId": "UUID-18",
+    "status": "CASCADE_RUN_STATUS_IDLE",
+    "createdTime": "2026-10-26T02:47:25.358974400Z",
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<session>",
+      "repository": {}
+     }
+    ],
+    "trajectoryMetadata": {
+     "workspaces": [
+      {
+       "workspaceFolderAbsoluteUri": "file:///<session>",
+       "repository": {}
+      }
+     ],
+     "createdAt": "2026-10-26T02:47:25.358974400Z",
+     "initializationStateId": "UUID-19",
+     "rootConversationId": "UUID-13",
+     "workspaceUris": [
+      "file:///<session>"
+     ],
+     "agentScript": {
+      "name": "bvn"
+     },
+     "projectId": "default-cli-project"
+    },
+    "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE"
+   },
+   "UUID-08": {
+    "summary": "Reading Tree File Code Word",
+    "stepCount": 4,
+    "lastModifiedTime": "2026-10-26T02:47:33.030652500Z",
+    "trajectoryId": "UUID-07",
+    "status": "CASCADE_RUN_STATUS_IDLE",
+    "createdTime": "2026-10-26T02:47:28.797885400Z",
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<wsB>",
+      "repository": {}
+     }
+    ],
+    "lastUserInputTime": "2026-10-26T02:47:29.349430500Z",
+    "lastUserInputStepIndex": 0,
+    "annotations": {
+     "title": "Reading Tree File Code Word"
+    },
+    "trajectoryMetadata": {
+     "workspaces": [
+      {
+       "workspaceFolderAbsoluteUri": "file:///<wsB>",
+       "repository": {}
+      }
+     ],
+     "createdAt": "2026-10-26T02:47:28.797885400Z",
+     "initializationStateId": "UUID-12",
+     "rootConversationId": "UUID-08",
+     "workspaceUris": [
+      "file:///<wsB>"
+     ]
+    },
+    "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+    "latestExecutorTerminationReason": "EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL"
+   }
+  }
+ }
+}

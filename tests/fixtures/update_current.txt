@@ -1,0 +1,12 @@
+recorded: 2026-11-19, by hand on the recording machine, from PowerShell on the Windows PATH (System32 tar first), stdin closed (< NUL).
+how: `agy update` was run once on a CLI that was already current (it had just been updated by the same command), then `agy --version` was read for version.txt.
+command: agy update
+exit_code: 0
+seconds: 0
+asked_anything: no
+raised_rights: no
+program_time_changed: False
+version: 1.5.12
+--- output
+⟳ Checking for updates... (current version 1.5.12)
+✓ You are already on the latest version.

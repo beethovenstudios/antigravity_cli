@@ -1,0 +1,342 @@
+{
+ "capture": "L6: no model call. A conversation started with workspace <wsA> (not the process folder), a hand-written agentConfig (prompt LIMA, tools list_dir) and gemini-3.8-flash-medium's enum (not the host's), read back at once",
+ "agy": "1.4.7",
+ "scrubbed": "paths, ids, experiment ids, quota, response ids scrubbed; built-in prompt text and tool descriptions trimmed",
+ "start_body": {
+  "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+  "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+  "workspaceUris": [
+   "file:///<wsA>"
+  ],
+  "customAgentSpec": {
+   "agentConfig": {
+    "mixinConfig": {
+     "promptSections": [
+      {
+       "custom": {
+        "title": "System Prompt",
+        "content": "You are agent LIMA, a read-back probe. Your sign word is LIMA-SIGN."
+       }
+      },
+      {
+       "builtinName": "user_information"
+      },
+      {
+       "builtinName": "mcp_servers"
+      },
+      {
+       "builtinName": "user_rules"
+      },
+      {
+       "builtinName": "skills"
+      },
+      {
+       "builtinName": "messaging"
+      },
+      {
+       "builtinName": "artifacts"
+      },
+      {
+       "builtinName": "guidelines"
+      },
+      {
+       "builtinName": "communication_style"
+      }
+     ],
+     "tools": [
+      {
+       "name": "list_dir",
+       "builtin": true
+      }
+     ],
+     "postInvocationHooks": [
+      {
+       "name": "message_continue_check",
+       "builtin": true
+      },
+      {
+       "name": "terminal_step_check",
+       "builtin": true
+      },
+      {
+       "name": "max_generator_invocations_check",
+       "builtin": true
+      },
+      {
+       "name": "empty_output_continuation_check",
+       "builtin": true
+      },
+      {
+       "name": "force_invocation",
+       "builtin": true
+      },
+      {
+       "name": "no_tool_call_check",
+       "builtin": true
+      }
+     ]
+    },
+    "model": "MODEL_PLACEHOLDER_M319",
+    "customizationDiscovery": {
+     "skills": {
+      "inheritUser": true
+     },
+     "agents": {
+      "inheritUser": true
+     },
+     "plugins": {
+      "inheritUser": true
+     },
+     "rules": {
+      "inheritUser": true
+     },
+     "hooks": {
+      "inheritUser": true
+     }
+    }
+   }
+  }
+ },
+ "start_answer": {
+  "cascadeId": "UUID-01"
+ },
+ "GetCascadeTrajectory": {
+  "trajectory": {
+   "trajectoryId": "UUID-02",
+   "cascadeId": "UUID-01",
+   "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+   "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+   "metadata": {
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<wsA>",
+      "repository": {}
+     }
+    ],
+    "initializationStateId": "UUID-03",
+    "rootConversationId": "UUID-01",
+    "workspaceUris": [
+     "file:///<wsA>"
+    ],
+    "staticConfig": {
+     "agentConfig": {
+      "mixinConfig": {
+       "promptSections": [
+        {
+         "custom": {
+          "title": "System Prompt",
+          "content": "You are agent LIMA, a read-back probe. Your sign word is LIMA-SIGN."
+         }
+        },
+        {
+         "builtinName": "user_information"
+        },
+        {
+         "builtinName": "mcp_servers"
+        },
+        {
+         "builtinName": "user_rules"
+        },
+        {
+         "builtinName": "skills"
+        },
+        {
+         "builtinName": "messaging"
+        },
+        {
+         "builtinName": "artifacts"
+        },
+        {
+         "builtinName": "guidelines"
+        },
+        {
+         "builtinName": "communication_style"
+        }
+       ],
+       "tools": [
+        {
+         "name": "list_dir",
+         "builtin": true
+        }
+       ],
+       "postInvocationHooks": [
+        {
+         "name": "message_continue_check",
+         "builtin": true
+        },
+        {
+         "name": "terminal_step_check",
+         "builtin": true
+        },
+        {
+         "name": "max_generator_invocations_check",
+         "builtin": true
+        },
+        {
+         "name": "empty_output_continuation_check",
+         "builtin": true
+        },
+        {
+         "name": "force_invocation",
+         "builtin": true
+        },
+        {
+         "name": "no_tool_call_check",
+         "builtin": true
+        }
+       ]
+      },
+      "model": "MODEL_PLACEHOLDER_M319",
+      "customizationDiscovery": {
+       "skills": {
+        "inheritUser": true
+       },
+       "agents": {
+        "inheritUser": true
+       },
+       "plugins": {
+        "inheritUser": true
+       },
+       "rules": {
+        "inheritUser": true
+       },
+       "hooks": {
+        "inheritUser": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "status": "CASCADE_RUN_STATUS_IDLE"
+ },
+ "GetConversationMetadata": {
+  "metadata": {
+   "workspaces": [
+    {
+     "workspaceFolderAbsoluteUri": "file:///<wsA>",
+     "repository": {}
+    }
+   ],
+   "initializationStateId": "UUID-03",
+   "rootConversationId": "UUID-01",
+   "workspaceUris": [
+    "file:///<wsA>"
+   ],
+   "staticConfig": {
+    "agentConfig": {
+     "mixinConfig": {
+      "promptSections": [
+       {
+        "custom": {
+         "title": "System Prompt",
+         "content": "You are agent LIMA, a read-back probe. Your sign word is LIMA-SIGN."
+        }
+       },
+       {
+        "builtinName": "user_information"
+       },
+       {
+        "builtinName": "mcp_servers"
+       },
+       {
+        "builtinName": "user_rules"
+       },
+       {
+        "builtinName": "skills"
+       },
+       {
+        "builtinName": "messaging"
+       },
+       {
+        "builtinName": "artifacts"
+       },
+       {
+        "builtinName": "guidelines"
+       },
+       {
+        "builtinName": "communication_style"
+       }
+      ],
+      "tools": [
+       {
+        "name": "list_dir",
+        "builtin": true
+       }
+      ],
+      "postInvocationHooks": [
+       {
+        "name": "message_continue_check",
+        "builtin": true
+       },
+       {
+        "name": "terminal_step_check",
+        "builtin": true
+       },
+       {
+        "name": "max_generator_invocations_check",
+        "builtin": true
+       },
+       {
+        "name": "empty_output_continuation_check",
+        "builtin": true
+       },
+       {
+        "name": "force_invocation",
+        "builtin": true
+       },
+       {
+        "name": "no_tool_call_check",
+        "builtin": true
+       }
+      ]
+     },
+     "model": "MODEL_PLACEHOLDER_M319",
+     "customizationDiscovery": {
+      "skills": {
+       "inheritUser": true
+      },
+      "agents": {
+       "inheritUser": true
+      },
+      "plugins": {
+       "inheritUser": true
+      },
+      "rules": {
+       "inheritUser": true
+      },
+      "hooks": {
+       "inheritUser": true
+      }
+     }
+    }
+   }
+  },
+  "trajectoryId": "UUID-02"
+ },
+ "summary_in_GetAllCascadeTrajectories": {
+  "trajectoryId": "UUID-02",
+  "status": "CASCADE_RUN_STATUS_IDLE",
+  "workspaces": [
+   {
+    "workspaceFolderAbsoluteUri": "file:///<wsA>",
+    "repository": {}
+   }
+  ],
+  "trajectoryMetadata": {
+   "workspaces": [
+    {
+     "workspaceFolderAbsoluteUri": "file:///<wsA>",
+     "repository": {}
+    }
+   ],
+   "initializationStateId": "UUID-03",
+   "rootConversationId": "UUID-01",
+   "workspaceUris": [
+    "file:///<wsA>"
+   ]
+  },
+  "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE"
+ },
+ "GetCascadeTrajectorySteps": {}
+}

@@ -1,0 +1,75 @@
+{
+  "events": [
+    {
+      "call": {
+        "args": {
+          "Subagents": [
+            {
+              "Model": "inherit",
+              "Prompt": "T-a61b0001",
+              "Role": "T-a61b0001",
+              "TypeName": "bvn_1"
+            }
+          ],
+          "toolAction": "Starting subagent",
+          "toolSummary": "Start bvn_1 subagent"
+        },
+        "call_id": "2",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "invoke_subagent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Subagents": [
+            {
+              "Model": "inherit",
+              "Prompt": "T-a61b0001",
+              "Role": "T-a61b0001",
+              "TypeName": "bvn_1"
+            }
+          ],
+          "toolAction": "Starting subagent",
+          "toolSummary": "Start bvn_1 subagent"
+        },
+        "call_id": "4",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "invoke_subagent"
+      }
+    }
+  ],
+  "failure": "",
+  "learned": {},
+  "logged": [],
+  "state": {
+    "call_timeout_s": 0,
+    "calls": {},
+    "host": null,
+    "loopback": true,
+    "mode": "server",
+    "models": null,
+    "own": "",
+    "ready": {
+      "done": false,
+      "listed": false,
+      "probes": {}
+    },
+    "version": ""
+  },
+  "then": null
+}

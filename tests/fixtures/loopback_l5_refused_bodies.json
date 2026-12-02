@@ -1,0 +1,652 @@
+{
+ "capture": "L5: no model call. Three bodies the server must refuse (a JSON array, a field of the wrong type, broken JSON) posted to each method the plugin calls, two made-up method names, and the host's own conversation's source and trajectoryType",
+ "agy": "1.4.7",
+ "scrubbed": "paths, ids, experiment ids, quota, response ids scrubbed; built-in prompt text and tool descriptions trimmed",
+ "host": {
+  "summary": {
+   "trajectoryId": "UUID-01",
+   "status": "CASCADE_RUN_STATUS_IDLE",
+   "workspaces": [
+    {
+     "workspaceFolderAbsoluteUri": "file:///<session>",
+     "repository": {}
+    }
+   ],
+   "trajectoryMetadata": {
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<session>",
+      "repository": {}
+     }
+    ],
+    "initializationStateId": "UUID-02",
+    "rootConversationId": "UUID-03",
+    "workspaceUris": [
+     "file:///<session>"
+    ],
+    "agentScript": {
+     "name": "bvn"
+    },
+    "projectId": "default-cli-project"
+   },
+   "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE"
+  },
+  "trajectory_head": {
+   "trajectoryId": "UUID-01",
+   "cascadeId": "UUID-03",
+   "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+   "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+   "metadata": {
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<session>",
+      "repository": {}
+     }
+    ],
+    "initializationStateId": "UUID-02",
+    "rootConversationId": "UUID-03",
+    "workspaceUris": [
+     "file:///<session>"
+    ],
+    "staticConfig": {
+     "agentConfig": {
+      "mixinConfig": {
+       "promptSections": [
+        {
+         "custom": {
+          "title": "System Prompt",
+          "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+         }
+        },
+        {
+         "builtinName": "user_information"
+        },
+        {
+         "builtinName": "mcp_servers"
+        },
+        {
+         "builtinName": "user_rules"
+        },
+        {
+         "builtinName": "skills"
+        },
+        {
+         "builtinName": "messaging"
+        },
+        {
+         "builtinName": "artifacts"
+        },
+        {
+         "builtinName": "guidelines"
+        },
+        {
+         "builtinName": "communication_style"
+        }
+       ],
+       "tools": [
+        {
+         "name": "view_file",
+         "builtin": true
+        },
+        {
+         "name": "list_dir",
+         "builtin": true
+        }
+       ],
+       "postInvocationHooks": [
+        {
+         "name": "message_continue_check",
+         "builtin": true
+        },
+        {
+         "name": "terminal_step_check",
+         "builtin": true
+        },
+        {
+         "name": "max_generator_invocations_check",
+         "builtin": true
+        },
+        {
+         "name": "empty_output_continuation_check",
+         "builtin": true
+        },
+        {
+         "name": "force_invocation",
+         "builtin": true
+        },
+        {
+         "name": "no_tool_call_check",
+         "builtin": true
+        }
+       ]
+      },
+      "customizationDiscovery": {
+       "skills": {
+        "inheritUser": true
+       },
+       "agents": {
+        "inheritUser": true
+       },
+       "plugins": {
+        "inheritUser": true
+       },
+       "rules": {
+        "inheritUser": true
+       },
+       "hooks": {
+        "inheritUser": true
+       },
+       "agentPath": "file:///<session>/.agents/agents/bvn.md"
+      }
+     },
+     "customizationConfig": {
+      "agentPath": "file:///<session>/.agents/agents/bvn.md"
+     }
+    },
+    "agentScript": {
+     "name": "bvn",
+     "description": "A Beethoven test agent.",
+     "config": {
+      "agentConfig": {
+       "mixinConfig": {
+        "promptSections": [
+         {
+          "custom": {
+           "title": "System Prompt",
+           "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+          }
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         }
+        ],
+        "tools": [
+         {
+          "name": "view_file",
+          "builtin": true
+         },
+         {
+          "name": "list_dir",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         }
+        ]
+       },
+       "customizationDiscovery": {
+        "skills": {
+         "inheritUser": true
+        },
+        "agents": {
+         "inheritUser": true
+        },
+        "plugins": {
+         "inheritUser": true
+        },
+        "rules": {
+         "inheritUser": true
+        },
+        "hooks": {
+         "inheritUser": true
+        },
+        "agentPath": "file:///<session>/.agents/agents/bvn.md"
+       }
+      }
+     }
+    },
+    "projectId": "default-cli-project"
+   }
+  },
+  "trajectory_status": "CASCADE_RUN_STATUS_IDLE",
+  "metadata": {
+   "metadata": {
+    "workspaces": [
+     {
+      "workspaceFolderAbsoluteUri": "file:///<session>",
+      "repository": {}
+     }
+    ],
+    "initializationStateId": "UUID-02",
+    "rootConversationId": "UUID-03",
+    "workspaceUris": [
+     "file:///<session>"
+    ],
+    "staticConfig": {
+     "agentConfig": {
+      "mixinConfig": {
+       "promptSections": [
+        {
+         "custom": {
+          "title": "System Prompt",
+          "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+         }
+        },
+        {
+         "builtinName": "user_information"
+        },
+        {
+         "builtinName": "mcp_servers"
+        },
+        {
+         "builtinName": "user_rules"
+        },
+        {
+         "builtinName": "skills"
+        },
+        {
+         "builtinName": "messaging"
+        },
+        {
+         "builtinName": "artifacts"
+        },
+        {
+         "builtinName": "guidelines"
+        },
+        {
+         "builtinName": "communication_style"
+        }
+       ],
+       "tools": [
+        {
+         "name": "view_file",
+         "builtin": true
+        },
+        {
+         "name": "list_dir",
+         "builtin": true
+        }
+       ],
+       "postInvocationHooks": [
+        {
+         "name": "message_continue_check",
+         "builtin": true
+        },
+        {
+         "name": "terminal_step_check",
+         "builtin": true
+        },
+        {
+         "name": "max_generator_invocations_check",
+         "builtin": true
+        },
+        {
+         "name": "empty_output_continuation_check",
+         "builtin": true
+        },
+        {
+         "name": "force_invocation",
+         "builtin": true
+        },
+        {
+         "name": "no_tool_call_check",
+         "builtin": true
+        }
+       ]
+      },
+      "customizationDiscovery": {
+       "skills": {
+        "inheritUser": true
+       },
+       "agents": {
+        "inheritUser": true
+       },
+       "plugins": {
+        "inheritUser": true
+       },
+       "rules": {
+        "inheritUser": true
+       },
+       "hooks": {
+        "inheritUser": true
+       },
+       "agentPath": "file:///<session>/.agents/agents/bvn.md"
+      }
+     },
+     "customizationConfig": {
+      "agentPath": "file:///<session>/.agents/agents/bvn.md"
+     }
+    },
+    "agentScript": {
+     "name": "bvn",
+     "description": "A Beethoven test agent.",
+     "config": {
+      "agentConfig": {
+       "mixinConfig": {
+        "promptSections": [
+         {
+          "custom": {
+           "title": "System Prompt",
+           "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+          }
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         }
+        ],
+        "tools": [
+         {
+          "name": "view_file",
+          "builtin": true
+         },
+         {
+          "name": "list_dir",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         }
+        ]
+       },
+       "customizationDiscovery": {
+        "skills": {
+         "inheritUser": true
+        },
+        "agents": {
+         "inheritUser": true
+        },
+        "plugins": {
+         "inheritUser": true
+        },
+        "rules": {
+         "inheritUser": true
+        },
+        "hooks": {
+         "inheritUser": true
+        },
+        "agentPath": "file:///<session>/.agents/agents/bvn.md"
+       }
+      }
+     }
+    },
+    "projectId": "default-cli-project"
+   },
+   "trajectoryId": "UUID-01"
+  }
+ },
+ "refused": {
+  "GetCascadeModelConfigData": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetCascadeModelConfigDataRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 200,
+    "body": {
+     "_kept": "a 200 answer, its body cut to its keys",
+     "keys": [
+      "clientModelConfigs",
+      "clientModelSorts",
+      "defaultOverrideModelConfig"
+     ]
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetCascadeModelConfigDataRequest: proto: unexpected EOF"
+    }
+   }
+  },
+  "GetAllCascadeTrajectories": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetAllCascadeTrajectoriesRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 200,
+    "body": {
+     "_kept": "a 200 answer, its body cut to its keys",
+     "keys": [
+      "trajectorySummaries"
+     ]
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetAllCascadeTrajectoriesRequest: proto: unexpected EOF"
+    }
+   }
+  },
+  "GetCascadeTrajectory": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetCascadeTrajectoryRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetCascadeTrajectoryRequest: proto: (line 1:15): invalid value for string field cascadeId: 7"
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetCascadeTrajectoryRequest: proto: unexpected EOF"
+    }
+   }
+  },
+  "GetConversationMetadata": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetConversationMetadataRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetConversationMetadataRequest: proto: (line 1:36): invalid value for string field conversationId: 7"
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.GetConversationMetadataRequest: proto: unexpected EOF"
+    }
+   }
+  },
+  "StartCascade": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.StartCascadeRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.StartCascadeRequest: proto: (line 1:15): invalid value for string field cascadeId: 7"
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.StartCascadeRequest: proto: unexpected EOF"
+    }
+   }
+  },
+  "SendUserCascadeMessage": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.SendUserCascadeMessageRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.SendUserCascadeMessageRequest: proto: (line 1:15): invalid value for string field cascadeId: 7"
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.SendUserCascadeMessageRequest: proto: unexpected EOF"
+    }
+   }
+  },
+  "CancelCascadeInvocation": {
+   "array": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.CancelCascadeInvocationRequest: proto: syntax error (line 1:1): unexpected token ["
+    }
+   },
+   "wrong_type": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.CancelCascadeInvocationRequest: proto: (line 1:15): invalid value for string field cascadeId: 7"
+    }
+   },
+   "not_json": {
+    "status": 400,
+    "body": {
+     "code": "invalid_argument",
+     "message": "unmarshal message: unmarshal into *language_server_go_proto.CancelCascadeInvocationRequest: proto: unexpected EOF"
+    }
+   }
+  }
+ },
+ "unknown": {
+  "BvnNoSuchMethod": {
+   "array": {
+    "status": 404,
+    "body": "404 page not found\n"
+   },
+   "empty": {
+    "status": 404,
+    "body": "404 page not found\n"
+   }
+  },
+  "StartCascadeX": {
+   "array": {
+    "status": 404,
+    "body": "404 page not found\n"
+   },
+   "empty": {
+    "status": 404,
+    "body": "404 page not found\n"
+   }
+  }
+ },
+ "after": [
+  [
+   "UUID-03",
+   "CASCADE_RUN_STATUS_IDLE"
+  ]
+ ]
+}

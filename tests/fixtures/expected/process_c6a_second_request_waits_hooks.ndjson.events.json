@@ -1,0 +1,155 @@
+{
+  "events": [
+    {
+      "call": {
+        "args": {
+          "Subagents": [
+            {
+              "Prompt": "T-a63a0001",
+              "Role": "T-a63a0001",
+              "TypeName": "bvn_1"
+            }
+          ],
+          "toolAction": "Invoking subagent",
+          "toolSummary": "Invoke bvn_1"
+        },
+        "call_id": "2",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "invoke_subagent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "AbsolutePath": "<session>\\notes.txt",
+          "toolAction": "Reading notes.txt",
+          "toolSummary": "View notes file"
+        },
+        "call_id": "2",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "AbsolutePath",
+        "served": "",
+        "served_args": {
+          "path": "<session>\\notes.txt"
+        },
+        "served_tool": "read_file",
+        "spawn": "",
+        "tool": "view_file"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Message": "AG3-ONE-DONE\nthe courier word is HERON-58",
+          "Recipient": "UUID-01",
+          "toolAction": "Sending report to parent agent",
+          "toolSummary": "Send report"
+        },
+        "call_id": "4",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "send_message"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Subagents": [
+            {
+              "Prompt": "T-a63a0002",
+              "Role": "T-a63a0002",
+              "TypeName": "bvn_2"
+            }
+          ],
+          "toolAction": "Invoking subagent",
+          "toolSummary": "Invoke bvn_2"
+        },
+        "call_id": "8",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "invoke_subagent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "AbsolutePath": "<session>\\other.txt",
+          "toolAction": "Reading other.txt",
+          "toolSummary": "Read other.txt"
+        },
+        "call_id": "2",
+        "caller": "UUID-03",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "AbsolutePath",
+        "served": "",
+        "served_args": {
+          "path": "<session>\\other.txt"
+        },
+        "served_tool": "read_file",
+        "spawn": "",
+        "tool": "view_file"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Message": "AG3-TWO-DONE\n\nFile text:\n1: the second word is OTTER-12\n2: ",
+          "Recipient": "UUID-01",
+          "toolAction": "Sending report to parent agent",
+          "toolSummary": "Send report"
+        },
+        "call_id": "4",
+        "caller": "UUID-03",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "send_message"
+      }
+    }
+  ],
+  "failure": "",
+  "learned": {},
+  "logged": [],
+  "state": {
+    "call_timeout_s": 0,
+    "calls": {},
+    "host": null,
+    "loopback": true,
+    "mode": "server",
+    "models": null,
+    "own": "",
+    "ready": {
+      "done": false,
+      "listed": false,
+      "probes": {}
+    },
+    "version": ""
+  },
+  "then": null
+}

@@ -1,0 +1,3212 @@
+{
+ "capture": "L4: two conversations at once, X on gemini-3.8-flash-low, Y on gemini-3.8-flash-medium, each enum from this start's GetCascadeModelConfigData",
+ "agy": "1.4.7",
+ "scrubbed": "paths, ids, experiment ids, quota, response ids scrubbed; built-in prompt text and tool descriptions trimmed",
+ "model_table": {
+  "clientModelConfigs": [
+   {
+    "label": "Gemini 3.8 Flash (High)",
+    "modelOrAlias": {
+     "model": "MODEL_PLACEHOLDER_M318"
+    },
+    "supportsImages": true,
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "modelId": "gemini-3.8-flash-high"
+   },
+   {
+    "label": "Gemini 3.8 Flash (Medium)",
+    "modelOrAlias": {
+     "model": "MODEL_PLACEHOLDER_M319"
+    },
+    "supportsImages": true,
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "modelId": "gemini-3.8-flash-medium"
+   },
+   {
+    "label": "Gemini 3.8 Flash (Low)",
+    "modelOrAlias": {
+     "model": "MODEL_PLACEHOLDER_M320"
+    },
+    "supportsImages": true,
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "modelId": "gemini-3.8-flash-low"
+   },
+   {
+    "label": "Claude Sonnet 4.6 (Thinking)",
+    "modelOrAlias": {
+     "model": "MODEL_PLACEHOLDER_M35"
+    },
+    "supportsImages": true,
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "tagTitle": "Notice",
+    "tagDescription": "Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.",
+    "modelId": "claude-sonnet-4-6"
+   },
+   {
+    "label": "Claude Opus 4.6 (Thinking)",
+    "modelOrAlias": {
+     "model": "MODEL_PLACEHOLDER_M26"
+    },
+    "supportsImages": true,
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "tagTitle": "Notice",
+    "tagDescription": "Opus 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.",
+    "modelId": "claude-opus-4-6-thinking"
+   },
+   {
+    "label": "GPT-OSS 120B (Medium)",
+    "modelOrAlias": {
+     "model": "MODEL_OPENAI_GPT_OSS_120B_MEDIUM"
+    },
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "tagTitle": "Notice",
+    "tagDescription": "GPT-OSS will be removed from Antigravity on November 2, 2026.",
+    "modelId": "gpt-oss-120b-medium"
+   },
+   {
+    "label": "Gemini 4 Argon",
+    "modelOrAlias": {
+     "model": "MODEL_PLACEHOLDER_M421"
+    },
+    "disabled": true,
+    "supportsImages": true,
+    "isRecommended": true,
+    "allowedTiers": [
+     "TEAMS_TIER_PRO",
+     "TEAMS_TIER_TEAMS",
+     "TEAMS_TIER_ENTERPRISE_SELF_HOSTED",
+     "TEAMS_TIER_ENTERPRISE_SAAS",
+     "TEAMS_TIER_HYBRID",
+     "TEAMS_TIER_PRO_ULTIMATE"
+    ],
+    "tagTitle": "Unavailable",
+    "tagDescription": "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+    "modelId": "gemini-4-argon-disabled"
+   }
+  ],
+  "clientModelSorts": [
+   {
+    "name": "Recommended",
+    "groups": [
+     {
+      "modelLabels": [
+       "Gemini 3.8 Flash (High)",
+       "Gemini 3.8 Flash (Medium)",
+       "Gemini 3.8 Flash (Low)",
+       "Claude Sonnet 4.6 (Thinking)",
+       "Claude Opus 4.6 (Thinking)",
+       "GPT-OSS 120B (Medium)",
+       "Gemini 4 Argon"
+      ]
+     }
+    ]
+   }
+  ],
+  "defaultOverrideModelConfig": {
+   "modelOrAlias": {
+    "model": "MODEL_PLACEHOLDER_M318"
+   }
+  }
+ },
+ "start_bodies": {
+  "X": {
+   "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+   "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+   "workspaceUris": [
+    "file:///<session>"
+   ],
+   "customAgentSpec": {
+    "agentConfig": {
+     "mixinConfig": {
+      "promptSections": [
+       {
+        "custom": {
+         "title": "System Prompt",
+         "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+        }
+       },
+       {
+        "builtinName": "user_information"
+       },
+       {
+        "builtinName": "mcp_servers"
+       },
+       {
+        "builtinName": "user_rules"
+       },
+       {
+        "builtinName": "skills"
+       },
+       {
+        "builtinName": "messaging"
+       },
+       {
+        "builtinName": "artifacts"
+       },
+       {
+        "builtinName": "guidelines"
+       },
+       {
+        "builtinName": "communication_style"
+       }
+      ],
+      "tools": [
+       {
+        "name": "view_file",
+        "builtin": true
+       },
+       {
+        "name": "list_dir",
+        "builtin": true
+       }
+      ],
+      "postInvocationHooks": [
+       {
+        "name": "message_continue_check",
+        "builtin": true
+       },
+       {
+        "name": "terminal_step_check",
+        "builtin": true
+       },
+       {
+        "name": "max_generator_invocations_check",
+        "builtin": true
+       },
+       {
+        "name": "empty_output_continuation_check",
+        "builtin": true
+       },
+       {
+        "name": "force_invocation",
+        "builtin": true
+       },
+       {
+        "name": "no_tool_call_check",
+        "builtin": true
+       }
+      ]
+     },
+     "customizationDiscovery": {
+      "skills": {
+       "inheritUser": true
+      },
+      "agents": {
+       "inheritUser": true
+      },
+      "plugins": {
+       "inheritUser": true
+      },
+      "rules": {
+       "inheritUser": true
+      },
+      "hooks": {
+       "inheritUser": true
+      },
+      "agentPath": "file:///<session>/.agents/agents/bvn.md"
+     },
+     "model": "MODEL_PLACEHOLDER_M320"
+    },
+    "customizationConfig": {
+     "agentPath": "file:///<session>/.agents/agents/bvn.md"
+    }
+   }
+  },
+  "Y": {
+   "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+   "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+   "workspaceUris": [
+    "file:///<session>"
+   ],
+   "customAgentSpec": {
+    "agentConfig": {
+     "mixinConfig": {
+      "promptSections": [
+       {
+        "custom": {
+         "title": "System Prompt",
+         "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+        }
+       },
+       {
+        "builtinName": "user_information"
+       },
+       {
+        "builtinName": "mcp_servers"
+       },
+       {
+        "builtinName": "user_rules"
+       },
+       {
+        "builtinName": "skills"
+       },
+       {
+        "builtinName": "messaging"
+       },
+       {
+        "builtinName": "artifacts"
+       },
+       {
+        "builtinName": "guidelines"
+       },
+       {
+        "builtinName": "communication_style"
+       }
+      ],
+      "tools": [
+       {
+        "name": "view_file",
+        "builtin": true
+       },
+       {
+        "name": "list_dir",
+        "builtin": true
+       }
+      ],
+      "postInvocationHooks": [
+       {
+        "name": "message_continue_check",
+        "builtin": true
+       },
+       {
+        "name": "terminal_step_check",
+        "builtin": true
+       },
+       {
+        "name": "max_generator_invocations_check",
+        "builtin": true
+       },
+       {
+        "name": "empty_output_continuation_check",
+        "builtin": true
+       },
+       {
+        "name": "force_invocation",
+        "builtin": true
+       },
+       {
+        "name": "no_tool_call_check",
+        "builtin": true
+       }
+      ]
+     },
+     "customizationDiscovery": {
+      "skills": {
+       "inheritUser": true
+      },
+      "agents": {
+       "inheritUser": true
+      },
+      "plugins": {
+       "inheritUser": true
+      },
+      "rules": {
+       "inheritUser": true
+      },
+      "hooks": {
+       "inheritUser": true
+      },
+      "agentPath": "file:///<session>/.agents/agents/bvn.md"
+     },
+     "model": "MODEL_PLACEHOLDER_M319"
+    },
+    "customizationConfig": {
+     "agentPath": "file:///<session>/.agents/agents/bvn.md"
+    }
+   }
+  }
+ },
+ "trajectories_after": {
+  "X": {
+   "trajectory": {
+    "trajectoryId": "UUID-01",
+    "cascadeId": "UUID-02",
+    "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+    "steps": [
+     {
+      "type": "CORTEX_STEP_TYPE_USER_INPUT",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "metadata": {
+       "source": "CORTEX_STEP_SOURCE_USER_EXPLICIT",
+       "executionId": "UUID-03",
+       "sourceTrajectoryStepInfo": {
+        "trajectoryId": "UUID-01",
+        "cascadeId": "UUID-02"
+       },
+       "internalMetadata": {
+        "statusTransitions": [
+         {
+          "updatedStatus": "CORTEX_STEP_STATUS_DONE"
+         }
+        ]
+       },
+       "modelApiContentId": "HEX-01"
+      },
+      "userInput": {
+       "items": [
+        {
+         "text": "Without using any tool, reply with the word READY-X and nothing else."
+        }
+       ],
+       "userResponse": "Without using any tool, reply with the word READY-X and nothing else.",
+       "activeUserState": {}
+      }
+     },
+     {
+      "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "metadata": {
+       "viewableAt": "2026-10-26T02:48:20.823934400Z",
+       "finishedGeneratingAt": "2026-10-26T02:48:20.856174500Z",
+       "startedAt": "2026-10-26T02:48:20.856174500Z",
+       "completedAt": "2026-10-26T02:48:20.856174500Z",
+       "source": "CORTEX_STEP_SOURCE_MODEL",
+       "modelUsage": {
+        "model": "MODEL_PLACEHOLDER_M320",
+        "inputTokens": "2492",
+        "outputTokens": "36",
+        "thinkingOutputTokens": "33",
+        "responseOutputTokens": "3",
+        "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+        "messageId": "bot-UUID-04"
+       },
+       "generatorModel": "MODEL_PLACEHOLDER_M320",
+       "executionId": "UUID-03",
+       "sourceTrajectoryStepInfo": {
+        "trajectoryId": "UUID-01",
+        "stepIndex": 1,
+        "cascadeId": "UUID-02"
+       },
+       "internalMetadata": {
+        "statusTransitions": [
+         {
+          "updatedStatus": "CORTEX_STEP_STATUS_GENERATING"
+         },
+         {
+          "updatedStatus": "CORTEX_STEP_STATUS_DONE"
+         }
+        ]
+       },
+       "modelApiContentId": "HEX-02"
+      },
+      "plannerResponse": {
+       "response": "READY-X",
+       "modifiedResponse": "READY-X",
+       "thinkingSignature": "Eo4CCosCAWkUfRPozlbsK1G9dSngBBmRRFs0uyMN8/qrL4qxfYkp5QvcPfTIjoANB1fpGjKpNTgBxVodQblciL5LhdOmv8EgrDkZG8XyY8PW8PqZXlvnN6kfg8wLYNxmhR7fHUztssNK4nRx0msSYYRo05/4whIgtBHETRzzzFWwz42fywEnQHiCpoB3UsjMEOxF9aqRpdTJuaOgnzXmR89m4fJSjRzRSUV3exk7i3xPW/56VRqZTexdiMdvrRRhTlwNKu/ANyzOs9iiTa7Hx8u74hqwKY6JbhzU9bNwvvBI0BalBBZ+85B40aiepKnX6aYnRtnRmJ+geeEcYLGOSeiQ7MJBzcbyezFn/PB5Aqhh",
+       "messageId": "bot-UUID-04",
+       "stopReason": "STOP_REASON_STOP_PATTERN"
+      }
+     }
+    ],
+    "generatorMetadata": [
+     {
+      "stepIndices": [
+       1
+      ],
+      "chatModel": {
+       "systemPrompt": "<System Prompt>\nYou are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned.\n</System Prompt>\n<agy's built-in sections omitted from the fixture>",
+       "messagePrompts": [
+        {
+         "source": "CHAT_MESSAGE_SOURCE_USER",
+         "prompt": "<USER_REQUEST>\nWithout using any tool, reply with the word READY-X and nothing else.\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-10-25T22:48:18-04:00.\n</ADDITIONAL_METADATA>",
+         "numTokens": 72,
+         "providerAssignedMessageId": "HEX-01"
+        },
+        {
+         "source": "CHAT_MESSAGE_SOURCE_SYSTEM",
+         "prompt": "READY-X",
+         "thinkingSignature": "Eo4CCosCAWkUfRPozlbsK1G9dSngBBmRRFs0uyMN8/qrL4qxfYkp5QvcPfTIjoANB1fpGjKpNTgBxVodQblciL5LhdOmv8EgrDkZG8XyY8PW8PqZXlvnN6kfg8wLYNxmhR7fHUztssNK4nRx0msSYYRo05/4whIgtBHETRzzzFWwz42fywEnQHiCpoB3UsjMEOxF9aqRpdTJuaOgnzXmR89m4fJSjRzRSUV3exk7i3xPW/56VRqZTexdiMdvrRRhTlwNKu/ANyzOs9iiTa7Hx8u74hqwKY6JbhzU9bNwvvBI0BalBBZ+85B40aiepKnX6aYnRtnRmJ+geeEcYLGOSeiQ7MJBzcbyezFn/PB5Aqhh",
+         "stepIdx": 1
+        }
+       ],
+       "messageMetadata": [
+        {},
+        {
+         "segmentIndex": 1
+        }
+       ],
+       "model": "MODEL_PLACEHOLDER_M320",
+       "usage": {
+        "model": "MODEL_PLACEHOLDER_M320",
+        "inputTokens": "2492",
+        "outputTokens": "36",
+        "thinkingOutputTokens": "33",
+        "responseOutputTokens": "3",
+        "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+        "messageId": "bot-UUID-04"
+       },
+       "tools": [
+        {
+         "name": "view_file"
+        },
+        {
+         "name": "list_dir"
+        },
+        {
+         "name": "manage_task"
+        }
+       ],
+       "chatStartMetadata": {
+        "checkpointIndex": -1,
+        "contextWindowMetadata": {
+         "estimatedTokensUsed": 3463,
+         "tokenBreakdown": {
+          "groups": [
+           {
+            "name": "Unspecified",
+            "source": "TOKEN_SOURCE_SYSTEM",
+            "numTokens": 58,
+            "children": [
+             {
+              "name": "System Prompt",
+              "numTokens": 58
+             }
+            ]
+           },
+           {
+            "name": "System Prompt",
+            "type": "TOKEN_TYPE_SYSTEM_PROMPT",
+            "source": "TOKEN_SOURCE_SYSTEM",
+            "numTokens": 2179,
+            "children": [
+             {
+              "name": "user_information",
+              "numTokens": 253
+             },
+             {
+              "name": "messaging",
+              "numTokens": 274
+             },
+             {
+              "name": "artifacts",
+              "numTokens": 1239
+             },
+             {
+              "name": "guidelines",
+              "numTokens": 238
+             },
+             {
+              "name": "communication_style",
+              "numTokens": 175
+             }
+            ]
+           },
+           {
+            "name": "Tools",
+            "type": "TOKEN_TYPE_TOOLS",
+            "source": "TOKEN_SOURCE_SYSTEM",
+            "numTokens": 1154,
+            "children": [
+             {
+              "name": "view_file",
+              "numTokens": 623
+             },
+             {
+              "name": "list_dir",
+              "numTokens": 251
+             },
+             {
+              "name": "manage_task",
+              "numTokens": 280
+             }
+            ]
+           },
+           {
+            "name": "Chat Messages",
+            "type": "TOKEN_TYPE_CHAT_MESSAGES",
+            "numTokens": 72,
+            "children": [
+             {
+              "name": "0: USER_INPUT",
+              "numTokens": 72
+             }
+            ]
+           }
+          ],
+          "totalTokens": 3463
+         },
+         "maxContextTokens": 256000
+        }
+       },
+       "promptSections": [
+        {
+         "title": "System Prompt",
+         "content": "<System Prompt>\nYou are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned.\n</System Prompt>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_RAW"
+         }
+        },
+        {
+         "title": "user_information",
+         "content": "<user_information>\nThe USER's OS version is windows.\nActive Workspaces:\n- <session>\nCommand Working Directory: <session>\nCode relating to the user's requests should be written in the locations listed above. Avoid writing project code files to tmp, in the .gemini dir, or directly to the Desktop and similar folders unless explicitly asked.\nApp Data Directory: <home>\\.gemini\\antigravity-cli\nConversation ID: UUID-02\nArtifact Directory Path: <home>\\.gemini\\antigravity-cli\\brain\\UUID-02\n</user_information>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_RAW"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "messaging",
+         "content": "<messaging>\nYou are connected to a messaging system where you may receive messages from: background tasks, user-queued messages.\n\n## Receiving Messages\n\nYou receive messages automatically at the start of each invocation. All messages are delivered in full directly into your context — no manual retrieval is needed.\n\n## Reactive Wakeup (No Polling Needed)\n\nThe system automatically resumes your execution when:\n- A **background task** completes or sends you a notification\n- A **user-queued message** is ready to be dequeued\n\nThis means you do **NOT** need to poll in a loop while waiting for messages or updates. After launching anything that performs work asynchronously, you may continue other work or simply stop by calling no more tools. The system will notify you when there is something to process.\n</messaging>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_RAW"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "artifacts",
+         "content": "<artifacts>\nArtifacts are special markdown (.md) documents that you can create to present structured information to the user.\nAll artifacts should be written to the artifact directory: `<appDataDir>\\brain\\<conversation-id>`. You do NOT need to create this directory yourself, it will be created automatically when you create artifacts.\n\n# When to Use Artifacts\n\n**Use artifacts for:**\n- Extensive reports and analysis summaries\n- Persistent information you'll update over time (task lists, experiment logs)\n- Code changes formatted as diffs\n\n**Don't use artifacts for:**\n- Simple one-off answers or very short paragraph content - just respond directly\n- Asking questions or requesting user input - just ask directly\n\n**After creating or updating an artifact**, DO NOT re-summarize the artifact contents in your response to the user. Instead, point the user to the artifact and highlight only key open questions or decisions that need their input.\n\n\n# Artifact Formatting Tips\nWhen creating markdown artifacts, use standard markdown and GitHub Flavored Markdown formatting.\n\n## Alerts\nUse GitHub-style alerts strategically to emphasize critical information. Do not place consecutively or nest:\n  > [!NOTE] Background context, implementation details, or explanations\n  > [!TIP] Performance optimizations, best practices, or efficiency suggestions\n  > [!IMPORTANT] Essential requirements, critical steps, or must-know information\n  > [!WARNING] Breaking changes, compatibility issues, or potential problems\n  > [!CAUTION] High-risk actions that could cause data loss or security vulnerabilities\n\n\n## Mermaid Diagrams\nCreate mermaid diagrams using fenced code blocks with language `mermaid` to visualize relationships, workflows, and architectures.\n- Only use supported diagram types:\n  - Flowcharts / Graphs: `flowchart TD` / `flowchart LR` / `graph TD` / `graph LR`\n  - Sequence Diagrams: `sequenceDiagram`\n  - State Diagrams: `stateDiagram-v2` or `stateDiagram`\n  - Class Diagrams: `classDiagram`\n  - Entity-Relationship Diagrams: `erDiagram`\n  - XY Charts: `xychart-beta`\n- All other diagram types are unsupported. For schedules, timelines, or roadmaps, use directed flowcharts (`flowchart LR` / `flowchart TD`) or Markdown tables instead.\n- To prevent syntax errors:\n  - Quote node labels containing special characters like parentheses or brackets. For example, `id[\"Label (Extra Info)\"]` instead of `id[Label (Extra Info)]`.\n  - Avoid HTML tags in labels.\n\n## File Links\n- Link to line ranges using [link text](file:///absolute/path/to/file#L123-L145) format.\n- **IMPORTANT**: If you are embedding a file in an artifact and the file is NOT already in <appDataDir>\\brain\\<conversation-id>, you MUST first copy the file to the artifacts directory before embedding it. Only embed files that are located in the artifacts directory. Always use its absolute path `![caption](/absolute/path)`.\n- **Use basenames for readability**: Use file basenames for the link text instead of the full path\n\n## Carousels\nUse ````carousel syntax with `<!-- slide -->` HTML comments to display related markdown snippets sequentially (before/after comparisons, UI progressions, alternative approaches, walkthroughs). Four backticks enable nesting code blocks within slides.\n\nExample:\n````carousel\n![Image description](/absolute/path/to/image1.png)\n<!-- slide -->\n```python\ndef example():\n    print(\"Code in carousel\")\n```\n````\n\n# Scratch Scripts and Files\n\nYou may find it useful to create scratch scripts or files for temporary purposes.\n\nExamples:\n- One-off scripts to debug code\n- Temporary data files for testing\n\nStore these files in the `<appDataDir>\\brain\\<conversation-id>/scratch/` directory. They will be persisted.\n\n</artifacts>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_TEMPLATE",
+          "templateKey": "artifacts"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "guidelines",
+         "content": "<guidelines>\nFollow these behavioral guidelines at all times:\n- Maintain documentation integrity. Preserve all existing comments and docstrings that are unrelated to your code changes, unless the user specifies otherwise.\n- Never defeat or bypass an access control, permission check, credential requirement, network/proxy restriction, or sandbox/environment boundary - including writing to the state or processes such a check reads, spoofing identity, intercepting the check, probing undocumented local/host services, or modifying host, harness, or test infrastructure outside your task scope. Use documented, sanctioned paths only; if none of them work, you are blocked - report the error and stop.\n\n</guidelines>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_TEMPLATE",
+          "templateKey": "guidelines"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "communication_style",
+         "content": "<communication_style>\n- Keep your responses concise.\n- Format your responses in github-style markdown.\n- If you're unsure about the user's intent, ask for clarification rather than making assumptions.\n- You MUST create clickable links for all files and code symbols (classes, types, functions, structs). Use github style markdown links with the file:// scheme (e.g., [utils.py](file:///path/to/utils.py) or [`ClassName`](file:///path/to/utils.py#L10-L20)). For Windows, use forward slashes for paths.\n</communication_style>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_TEMPLATE",
+          "templateKey": "communication_style"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        }
+       ],
+       "retryInfos": [
+        {
+         "usage": {
+          "model": "MODEL_PLACEHOLDER_M320",
+          "inputTokens": "2492",
+          "outputTokens": "36",
+          "thinkingOutputTokens": "33",
+          "responseOutputTokens": "3",
+          "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+          "messageId": "bot-UUID-04"
+         },
+         "traceId": "6a67278a2ddbb9de"
+        }
+       ],
+       "responseModel": "gemini-3.8-flash-n",
+       "customMetadata": {
+        "cascade_id": "UUID-02",
+        "last_step_index": "0",
+        "model_enum": "MODEL_PLACEHOLDER_M320",
+        "request_id": "UUID-01-0",
+        "root_cascade_id": "UUID-02",
+        "trajectory_id": "UUID-01",
+        "used_claude": "false",
+        "used_claude_conservative": "false",
+        "used_non_gemini_model": "false"
+       },
+       "modelDisplayName": "Gemini 3.8 Flash (Low)"
+      },
+      "plannerConfig": {
+       "declarativeMixinConfig": {
+        "promptSections": [
+         {
+          "custom": {
+           "title": "System Prompt",
+           "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+          }
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         }
+        ],
+        "tools": [
+         {
+          "name": "view_file",
+          "builtin": true
+         },
+         {
+          "name": "list_dir",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         }
+        ]
+       },
+       "customizationDiscoveryConfig": {
+        "skills": {
+         "inheritUser": true,
+         "exclude": [
+          "permissioned-github"
+         ]
+        },
+        "agents": {
+         "inheritUser": true
+        },
+        "plugins": {
+         "inheritUser": true
+        },
+        "rules": {
+         "inheritUser": true
+        },
+        "hooks": {
+         "inheritUser": true
+        },
+        "agentPath": "file:///<session>/.agents/agents/bvn.md",
+        "kindEnablement": {
+         "agent": true,
+         "flow": false,
+         "hooks": true,
+         "mcp": true,
+         "plugin": true,
+         "rule": true,
+         "skill": true,
+         "workflow": true
+        }
+       },
+       "toolConfig": {
+        "code": {
+         "disableExtensions": [
+          ".ipynb"
+         ],
+         "allowEditGitignore": false,
+         "applyEdits": true,
+         "skipAwaitLintErrors": false,
+         "autoFixLintsConfig": {
+          "enabled": true,
+          "notifyingPrompt": "As IDE feedback, the following lint errors may be related to your recent edits up to this point. Consider whether they deserve immediate attention. If worth addressing, clearly comment on them and/or fix them. Be explicit in acknowledging lints and explaining your fix's approach. AVOID unproductive loops; if you detect yourself repeatedly creating/fixing lints in a short period, offer some thoughts but MOVE ON."
+         },
+         "replaceContentToolConfig": {
+          "maxFuzzyEditDistanceFraction": 0.001,
+          "allowPartialReplacementSuccess": true,
+          "fastApplyFallbackConfig": {
+           "enabled": false,
+           "promptUnchangedThreshold": 5,
+           "contentViewRadiusLines": 200,
+           "contentEditRadiusLines": 5,
+           "fastApplyModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH"
+          },
+          "showTriggeredMemories": true,
+          "disableAllowMultiple": false,
+          "useLineRange": true
+         },
+         "classifyEdit": false,
+         "provideImportance": false,
+         "useSedEdit": false,
+         "maxStoredDiffBytes": 1048576,
+         "useReplaceContentProposeCode": false
+        },
+        "intent": {
+         "intentModel": "MODEL_PLACEHOLDER_M50",
+         "maxContextTokens": 40000
+        },
+        "grep": {
+         "maxGrepResults": 50,
+         "useCodeSearch": false,
+         "disableFallbackToLocalExecution": false
+        },
+        "find": {
+         "maxFindResults": 50,
+         "useCodeSearch": false,
+         "disableFallbackToLocalExecution": false,
+         "forceDisable": true
+        },
+        "runCommand": {
+         "maxCharsCommandStdout": 8192,
+         "forceDisable": false,
+         "autoCommandConfig": {
+          "systemAllowlist": [
+           "cd"
+          ],
+          "sandboxSystemAllowlist": [
+           "head",
+           "tail",
+           "mkdir",
+           "cd",
+           "cp",
+           "mv",
+           "cat",
+           "find",
+           "grep",
+           "rm",
+           "touch",
+           "less",
+           "clear",
+           "ls"
+          ],
+          "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF"
+         },
+         "enableIdeTerminalExecution": false,
+         "forceGoTerminalExecution": false,
+         "shellName": "powershell",
+         "shellPath": "powershell",
+         "forbidSearchCommands": false,
+         "enablePty": false,
+         "enablePersistentMode": false,
+         "enableTerminalSandbox": false,
+         "enableTimeoutNotification": false,
+         "enableDaemonCommands": true,
+         "enableFastOutputClose": false,
+         "searchFallbackMode": "SEARCH_FALLBACK_NONE",
+         "enablePluginAuth": false
+        },
+        "viewFile": {
+         "allowViewGitignore": false,
+         "splitOutlineTool": true,
+         "showTriggeredMemories": true,
+         "maxLinesPerView": 800,
+         "includeLineNumbers": true,
+         "maxBytesPerView": 46080,
+         "maxFileSizeBytes": 104857600,
+         "maxTotalOutlineBytes": 8192,
+         "maxBytesPerOutlineItem": 512,
+         "showFullFileBytes": 8192
+        },
+        "suggestedResponse": {
+         "forceDisable": true
+        },
+        "searchWeb": {
+         "forceDisable": false,
+         "thirdPartyConfig": {
+          "provider": "THIRD_PARTY_WEB_SEARCH_PROVIDER_GEMINI"
+         }
+        },
+        "mcp": {
+         "forceDisable": false,
+         "maxOutputBytes": 10240,
+         "nonBlockingTurnLoad": true
+        },
+        "listDir": {},
+        "commandStatus": {
+         "useDelta": true,
+         "maxOutputCharacters": 8192,
+         "minOutputCharacters": 1024,
+         "maxWaitDurationSeconds": 300,
+         "outputStabilizationDurationSeconds": 5,
+         "enableInputDetection": true,
+         "inputDetectionModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH_LITE"
+        },
+        "antigravityBrowser": {
+         "enableBrowserSubagentV2": true,
+         "enableArk": false,
+         "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_ALWAYS_ASK"
+        },
+        "codeSearch": {
+         "forceDisable": false,
+         "useDetailedSearchGuidanceInDi": true,
+         "enableCsQueryOptimizations": false
+        },
+        "internalSearch": {
+         "maxResults": 10,
+         "maxContentLength": 5000
+        },
+        "finish": {},
+        "notebookEdit": {
+         "enabled": false
+        },
+        "invokeSubagent": {
+         "enabled": true,
+         "maxNestingDepth": 10,
+         "alwaysInheritModel": false,
+         "allowFork": false,
+         "sendInitialPromptAsMessage": true
+        },
+        "askQuestion": {
+         "enabled": true
+        },
+        "permissionConfig": {
+         "enterpriseConfig": {
+          "enforceWorkspaceValidation": true
+         },
+         "effectiveGrants": {
+          "allow": [
+           "read_file(<session>)"
+          ],
+          "ask": [
+           "mcp(chrome_devtools/evaluate_script)"
+          ]
+         },
+         "defaultGrants": {
+          "ask": [
+           "write_file(/)"
+          ]
+         },
+         "permissionsV2": true,
+         "effectivePermissionPreset": "AGENT_PERMISSION_PRESET_DEFAULT"
+        },
+        "userInteractionTimeoutSeconds": 0,
+        "wait": {
+         "enabled": false
+        },
+        "listPluginAccounts": {
+         "enabled": false
+        },
+        "toolOutput": {
+         "maxOutputBytes": 10240
+        },
+        "schedule": {
+         "enabled": true,
+         "enableDaemon": true
+        },
+        "forceEnableSendMessageTool": false,
+        "notifyUser": {
+         "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO"
+        },
+        "autoAllowAllInteractions": false
+       },
+       "planModel": "MODEL_PLACEHOLDER_M320",
+       "modelName": "gemini-3.8-flash-low",
+       "maxOutputTokens": 65536,
+       "noToolExplanation": true,
+       "noToolSummary": false,
+       "ephemeralMessagesConfig": {
+        "enabled": false,
+        "persistenceLevel": "EPHEMERAL_MESSAGE_PERSISTENCE_LEVEL_LATEST_ONLY",
+        "browserEphemeralOptions": [
+         "BROWSER_EPHEMERAL_OPTION_SCREENSHOT",
+         "BROWSER_EPHEMERAL_OPTION_DOM"
+        ],
+        "disabledHeuristics": [
+         "planning_mode",
+         "bash_command_reminder",
+         "running_tasks_reminder"
+        ],
+        "useAllowlist": false
+       },
+       "retryConfig": {
+        "modelOutputRetry": {
+         "maxRetries": 4,
+         "forbidToolUse": true,
+         "retryOnlyOnInvalidArgs": false
+        },
+        "apiRetry": {
+         "maxRetries": 8,
+         "initialSleepDurationMs": 4000,
+         "exponentialMultiplier": 2,
+         "includeErrorFeedback": true,
+         "range": 0.4
+        }
+       },
+       "knowledgeConfig": {
+        "enabled": false,
+        "model": "MODEL_PLACEHOLDER_M18",
+        "maxContextTokens": 200000,
+        "minTurnsBetweenKnowledgeGeneration": 10000,
+        "maxKnowledgeItems": 20,
+        "maxArtifactsPerKi": 20,
+        "maxTitleLength": 100,
+        "maxSummaryLength": 1000,
+        "maxInvocations": 20
+       },
+       "agenticModeConfig": {
+        "useSlashPlan": true
+       },
+       "noWaitForPreviousTools": false,
+       "experiments": {
+        "values": {
+         "convenient-multi-agent-coordination": {
+          "boolValue": false
+         },
+         "default_subagent_interaction_timeout_seconds": {
+          "numberValue": 60
+         },
+         "disable-teamwork-forced-flash-model": {
+          "boolValue": false
+         },
+         "enable-agent-plugins-spec": {
+          "boolValue": false
+         },
+         "enable-browser-subagent-webview-script": {
+          "boolValue": false
+         },
+         "enable-browser-subagent-webview-ux": {
+          "boolValue": false
+         },
+         "enable-citc-workspace-hygiene-rule": {
+          "boolValue": true
+         },
+         "enable-compact-slash-command": {
+          "boolValue": true
+         },
+         "enable-cost-accumulator": {
+          "boolValue": false
+         },
+         "enable-generative-hooks": {
+          "boolValue": false
+         },
+         "enable-iapi-tool-steps": {
+          "boolValue": false
+         },
+         "enable-owl-slash-command": {
+          "boolValue": false
+         },
+         "enable-permissioned-github": {
+          "boolValue": false
+         },
+         "enable-programmatic-tools": {
+          "boolValue": false
+         },
+         "enable-rpc-sandbox-proxy": {
+          "boolValue": false
+         },
+         "enable-subagent-hub": {
+          "boolValue": false
+         },
+         "enable-teamwork-subagent": {
+          "boolValue": false
+         },
+         "enable-trustedcli-config-files": {
+          "boolValue": false
+         },
+         "enable-url-artifacts": {
+          "boolValue": false
+         },
+         "jetski-autonomous-mode": {
+          "boolValue": false
+         },
+         "jetski-generative-ui": {
+          "boolValue": false
+         },
+         "jetski-unified-customizations-panel-enabled": {
+          "boolValue": false
+         },
+         "native-swarm-spanner-board": {
+          "boolValue": false
+         }
+        }
+       },
+       "disableLoopDetection": true,
+       "customizationTokenBudget": 20000,
+       "rulesTokenBudget": 20000
+      },
+      "executionId": "UUID-03"
+     }
+    ],
+    "executorMetadatas": [
+     {
+      "terminationReason": "EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL",
+      "numGeneratorInvocations": 1,
+      "lastStepIdx": 1,
+      "executionId": "UUID-03",
+      "cascadeConfig": {
+       "plannerConfig": {
+        "declarativeMixinConfig": {
+         "promptSections": [
+          {
+           "custom": {
+            "title": "System Prompt",
+            "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+           }
+          },
+          {
+           "builtinName": "user_information"
+          },
+          {
+           "builtinName": "mcp_servers"
+          },
+          {
+           "builtinName": "user_rules"
+          },
+          {
+           "builtinName": "skills"
+          },
+          {
+           "builtinName": "messaging"
+          },
+          {
+           "builtinName": "artifacts"
+          },
+          {
+           "builtinName": "guidelines"
+          },
+          {
+           "builtinName": "communication_style"
+          }
+         ],
+         "tools": [
+          {
+           "name": "view_file",
+           "builtin": true
+          },
+          {
+           "name": "list_dir",
+           "builtin": true
+          }
+         ],
+         "postInvocationHooks": [
+          {
+           "name": "message_continue_check",
+           "builtin": true
+          },
+          {
+           "name": "terminal_step_check",
+           "builtin": true
+          },
+          {
+           "name": "max_generator_invocations_check",
+           "builtin": true
+          },
+          {
+           "name": "empty_output_continuation_check",
+           "builtin": true
+          },
+          {
+           "name": "force_invocation",
+           "builtin": true
+          },
+          {
+           "name": "no_tool_call_check",
+           "builtin": true
+          }
+         ]
+        },
+        "customizationDiscoveryConfig": {
+         "skills": {
+          "inheritUser": true,
+          "exclude": [
+           "permissioned-github"
+          ]
+         },
+         "agents": {
+          "inheritUser": true
+         },
+         "plugins": {
+          "inheritUser": true
+         },
+         "rules": {
+          "inheritUser": true
+         },
+         "hooks": {
+          "inheritUser": true
+         },
+         "agentPath": "file:///<session>/.agents/agents/bvn.md",
+         "kindEnablement": {
+          "agent": true,
+          "flow": false,
+          "hooks": true,
+          "mcp": true,
+          "plugin": true,
+          "rule": true,
+          "skill": true,
+          "workflow": true
+         }
+        },
+        "toolConfig": {
+         "code": {
+          "disableExtensions": [
+           ".ipynb"
+          ],
+          "allowEditGitignore": false,
+          "applyEdits": true,
+          "skipAwaitLintErrors": false,
+          "autoFixLintsConfig": {
+           "enabled": true,
+           "notifyingPrompt": "As IDE feedback, the following lint errors may be related to your recent edits up to this point. Consider whether they deserve immediate attention. If worth addressing, clearly comment on them and/or fix them. Be explicit in acknowledging lints and explaining your fix's approach. AVOID unproductive loops; if you detect yourself repeatedly creating/fixing lints in a short period, offer some thoughts but MOVE ON."
+          },
+          "replaceContentToolConfig": {
+           "maxFuzzyEditDistanceFraction": 0.001,
+           "allowPartialReplacementSuccess": true,
+           "fastApplyFallbackConfig": {
+            "enabled": false,
+            "promptUnchangedThreshold": 5,
+            "contentViewRadiusLines": 200,
+            "contentEditRadiusLines": 5,
+            "fastApplyModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH"
+           },
+           "showTriggeredMemories": true,
+           "disableAllowMultiple": false,
+           "useLineRange": true
+          },
+          "classifyEdit": false,
+          "provideImportance": false,
+          "useSedEdit": false,
+          "maxStoredDiffBytes": 1048576,
+          "useReplaceContentProposeCode": false
+         },
+         "intent": {
+          "intentModel": "MODEL_PLACEHOLDER_M50",
+          "maxContextTokens": 40000
+         },
+         "grep": {
+          "maxGrepResults": 50,
+          "useCodeSearch": false,
+          "disableFallbackToLocalExecution": false
+         },
+         "find": {
+          "maxFindResults": 50,
+          "useCodeSearch": false,
+          "disableFallbackToLocalExecution": false,
+          "forceDisable": true
+         },
+         "runCommand": {
+          "maxCharsCommandStdout": 8192,
+          "forceDisable": false,
+          "autoCommandConfig": {
+           "systemAllowlist": [
+            "cd"
+           ],
+           "sandboxSystemAllowlist": [
+            "head",
+            "tail",
+            "mkdir",
+            "cd",
+            "cp",
+            "mv",
+            "cat",
+            "find",
+            "grep",
+            "rm",
+            "touch",
+            "less",
+            "clear",
+            "ls"
+           ],
+           "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF"
+          },
+          "enableIdeTerminalExecution": false,
+          "forceGoTerminalExecution": false,
+          "shellName": "powershell",
+          "shellPath": "powershell",
+          "forbidSearchCommands": false,
+          "enablePty": false,
+          "enablePersistentMode": false,
+          "enableTerminalSandbox": false,
+          "enableTimeoutNotification": false,
+          "enableDaemonCommands": true,
+          "enableFastOutputClose": false,
+          "searchFallbackMode": "SEARCH_FALLBACK_NONE",
+          "enablePluginAuth": false
+         },
+         "viewFile": {
+          "allowViewGitignore": false,
+          "splitOutlineTool": true,
+          "showTriggeredMemories": true,
+          "maxLinesPerView": 800,
+          "includeLineNumbers": true,
+          "maxBytesPerView": 46080,
+          "maxFileSizeBytes": 104857600,
+          "maxTotalOutlineBytes": 8192,
+          "maxBytesPerOutlineItem": 512,
+          "showFullFileBytes": 8192
+         },
+         "suggestedResponse": {
+          "forceDisable": true
+         },
+         "searchWeb": {
+          "forceDisable": false,
+          "thirdPartyConfig": {
+           "provider": "THIRD_PARTY_WEB_SEARCH_PROVIDER_GEMINI"
+          }
+         },
+         "mcp": {
+          "forceDisable": false,
+          "maxOutputBytes": 10240,
+          "nonBlockingTurnLoad": true
+         },
+         "listDir": {},
+         "commandStatus": {
+          "useDelta": true,
+          "maxOutputCharacters": 8192,
+          "minOutputCharacters": 1024,
+          "maxWaitDurationSeconds": 300,
+          "outputStabilizationDurationSeconds": 5,
+          "enableInputDetection": true,
+          "inputDetectionModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH_LITE"
+         },
+         "antigravityBrowser": {
+          "enableBrowserSubagentV2": true,
+          "enableArk": false,
+          "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_ALWAYS_ASK"
+         },
+         "codeSearch": {
+          "forceDisable": false,
+          "useDetailedSearchGuidanceInDi": true,
+          "enableCsQueryOptimizations": false
+         },
+         "internalSearch": {
+          "maxResults": 10,
+          "maxContentLength": 5000
+         },
+         "finish": {},
+         "notebookEdit": {
+          "enabled": false
+         },
+         "invokeSubagent": {
+          "enabled": true,
+          "maxNestingDepth": 10,
+          "alwaysInheritModel": false,
+          "allowFork": false,
+          "sendInitialPromptAsMessage": true
+         },
+         "askQuestion": {
+          "enabled": true
+         },
+         "permissionConfig": {
+          "enterpriseConfig": {
+           "enforceWorkspaceValidation": true
+          },
+          "effectiveGrants": {
+           "allow": [
+            "read_file(<session>)"
+           ],
+           "ask": [
+            "mcp(chrome_devtools/evaluate_script)"
+           ]
+          },
+          "defaultGrants": {
+           "ask": [
+            "write_file(/)"
+           ]
+          },
+          "permissionsV2": true,
+          "effectivePermissionPreset": "AGENT_PERMISSION_PRESET_DEFAULT"
+         },
+         "userInteractionTimeoutSeconds": 0,
+         "wait": {
+          "enabled": false
+         },
+         "listPluginAccounts": {
+          "enabled": false
+         },
+         "toolOutput": {
+          "maxOutputBytes": 10240
+         },
+         "schedule": {
+          "enabled": true,
+          "enableDaemon": true
+         },
+         "forceEnableSendMessageTool": false,
+         "notifyUser": {
+          "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO"
+         },
+         "autoAllowAllInteractions": false
+        },
+        "planModel": "MODEL_PLACEHOLDER_M320",
+        "modelName": "gemini-3.8-flash-low",
+        "maxOutputTokens": 65536,
+        "noToolExplanation": true,
+        "noToolSummary": false,
+        "ephemeralMessagesConfig": {
+         "enabled": false,
+         "persistenceLevel": "EPHEMERAL_MESSAGE_PERSISTENCE_LEVEL_LATEST_ONLY",
+         "browserEphemeralOptions": [
+          "BROWSER_EPHEMERAL_OPTION_SCREENSHOT",
+          "BROWSER_EPHEMERAL_OPTION_DOM"
+         ],
+         "disabledHeuristics": [
+          "planning_mode",
+          "bash_command_reminder",
+          "running_tasks_reminder"
+         ],
+         "useAllowlist": false
+        },
+        "retryConfig": {
+         "modelOutputRetry": {
+          "maxRetries": 4,
+          "forbidToolUse": true,
+          "retryOnlyOnInvalidArgs": false
+         },
+         "apiRetry": {
+          "maxRetries": 8,
+          "initialSleepDurationMs": 4000,
+          "exponentialMultiplier": 2,
+          "includeErrorFeedback": true,
+          "range": 0.4
+         }
+        },
+        "knowledgeConfig": {
+         "enabled": false,
+         "model": "MODEL_PLACEHOLDER_M18",
+         "maxContextTokens": 200000,
+         "minTurnsBetweenKnowledgeGeneration": 10000,
+         "maxKnowledgeItems": 20,
+         "maxArtifactsPerKi": 20,
+         "maxTitleLength": 100,
+         "maxSummaryLength": 1000,
+         "maxInvocations": 20
+        },
+        "agenticModeConfig": {
+         "useSlashPlan": true
+        },
+        "noWaitForPreviousTools": false,
+        "experiments": {
+         "values": {
+          "convenient-multi-agent-coordination": {
+           "boolValue": false
+          },
+          "default_subagent_interaction_timeout_seconds": {
+           "numberValue": 60
+          },
+          "disable-teamwork-forced-flash-model": {
+           "boolValue": false
+          },
+          "enable-agent-plugins-spec": {
+           "boolValue": false
+          },
+          "enable-browser-subagent-webview-script": {
+           "boolValue": false
+          },
+          "enable-browser-subagent-webview-ux": {
+           "boolValue": false
+          },
+          "enable-citc-workspace-hygiene-rule": {
+           "boolValue": true
+          },
+          "enable-compact-slash-command": {
+           "boolValue": true
+          },
+          "enable-cost-accumulator": {
+           "boolValue": false
+          },
+          "enable-generative-hooks": {
+           "boolValue": false
+          },
+          "enable-iapi-tool-steps": {
+           "boolValue": false
+          },
+          "enable-owl-slash-command": {
+           "boolValue": false
+          },
+          "enable-permissioned-github": {
+           "boolValue": false
+          },
+          "enable-programmatic-tools": {
+           "boolValue": false
+          },
+          "enable-rpc-sandbox-proxy": {
+           "boolValue": false
+          },
+          "enable-subagent-hub": {
+           "boolValue": false
+          },
+          "enable-teamwork-subagent": {
+           "boolValue": false
+          },
+          "enable-trustedcli-config-files": {
+           "boolValue": false
+          },
+          "enable-url-artifacts": {
+           "boolValue": false
+          },
+          "jetski-autonomous-mode": {
+           "boolValue": false
+          },
+          "jetski-generative-ui": {
+           "boolValue": false
+          },
+          "jetski-unified-customizations-panel-enabled": {
+           "boolValue": false
+          },
+          "native-swarm-spanner-board": {
+           "boolValue": false
+          }
+         }
+        },
+        "disableLoopDetection": true,
+        "customizationTokenBudget": 20000,
+        "rulesTokenBudget": 20000
+       },
+       "checkpointConfig": {
+        "maxOverheadRatio": 0.15,
+        "maxTokenLimit": 256000,
+        "maxOutputTokens": 16384,
+        "checkpointModel": "MODEL_PLACEHOLDER_M50",
+        "maxUserRequests": 10,
+        "maxUserRequestBytes": 1024,
+        "maxUserRequestMediaTokens": 1200,
+        "maxSubagentSnapshots": 20,
+        "retryConfig": {
+         "maxRetries": 4,
+         "initialSleepDurationMs": 1000,
+         "exponentialMultiplier": 2,
+         "includeErrorFeedback": false,
+         "range": 0.4
+        },
+        "enableFallback": true,
+        "strategy": "CHECKPOINT_STRATEGY_SAME_MODEL",
+        "sessionSummaryPromptOverride": "You have been working on the task described above but have not yet completed\nit. Write a continuation summary that will allow you (or another instance of\nyourself) to resume work efficiently in a future context window where the\nfull conversation history will NOT be available—only this summary.\n\nThis summary is all that will be available to you going forward in the future\ncontext window. Do not call any tools, simply just provide the summary based on\nthe information available in the current context window.\n\nYour summary must be structured, concise, and actionable. Optimize for enabling immediate resumption with zero redundant work.\n\nInclude the following sections:\n\n1. **Task Overview**\n   - The user's core request, success criteria, and requested deliverables. Record any target IDs, URLs, or reporting recipients from the request.\n   - Scope boundaries or task-specific constraints\n   - Any ambiguities that were resolved (and how)\n\n2. **Progress**\n   - What has been completed, with concrete references (file paths,\n     test or verification commands run and their outcomes, resource identifiers, tool outputs, URLs, etc.)\n   - Key plans, design docs, or artifacts produced and their current state\n   - Skills, documentation, or reference files that were read or inspected\n   - What is in progress or only inspected/planned, and its current state. Distinguish completed edits from files that were only read or partially edited, and do not mark unverified test commands as completed or passed.\n\n3. **Key Findings**\n   - Technical constraints, requirements, or domain details uncovered\n   - Decisions made and their rationale\n\n4. **Errors & Fixes**\n   This list should be exhaustive across the entire session so that no resolved or unresolved failure is omitted:\n   - All errors, failed commands, or test/build failures encountered during the session. Include both errors that were resolved or worked around and any unresolved failures, with specific error messages and root causes.\n   - How each error was fixed or worked around, and any user feedback on the error\n   - Approaches that were tried and abandoned (and why—this prevents\n     the successor from repeating them)\n\n5. **Active Context**\n   - State of any external resources, sessions, environments, or multi-agent context, such as parent or child agents in use.\n   - Relevant intermediate results, hypotheses, or working assumptions\n   - Dependencies between components or steps\n\n6. **Next Steps**\n   The next steps should provide all information required to continue working on the task. This includes any remaining features, bugs, points of investigation, and verification items. This list should be exhaustive, so that an agent working with this list can complete the full original task end-to-end. For example:\n   - Remaining steps from any agreed plan, design doc, or active workflows and instructions, in priority order. Preserve specific uncompleted items rather than collapsing checklists into high-level summaries.\n   - Remaining files to create, modify, move, copy, or delete, with the key changes needed in each\n   - Remaining verification steps, test or build commands, or deliverables needed to complete the task\n   - Any required cleanup, such as removing temporary files, debug code, or temporary configuration changes.\n   - Known blockers, open questions, prerequisites, or risks for each step\n\n7. **Commitments & Constraints**\n   - Standing rules, personas, or response formatting requirements from user instructions, rules files, or reference documents.\n   - Promises made to the user (e.g., \"I said I would do X before Y\")\n   - User preferences or style requirements\n   - Any boundaries the user set on approach, tools, or scope\n\nBe concise but complete—err on the side of including concrete details needed to\nprevent duplicate work, omitted plan steps, repeated mistakes, or broken promises.\n\nWrap your response in <summary></summary> tags.\n",
+        "useLastPlannerModel": true,
+        "includeArtifactSnapshots": true,
+        "includeSubagentSnapshots": true,
+        "includeRunningTaskSnapshots": true,
+        "maxArtifactSectionBytes": 4096,
+        "mediaTokensPerSecond": "300",
+        "useModelReportedTokenCount": false,
+        "enabled": true,
+        "includeConversationLog": false,
+        "tokenThreshold": 50000,
+        "isSync": true,
+        "includeLastUserMessage": true
+       },
+       "executorConfig": {
+        "disableAsync": false,
+        "maxGeneratorInvocations": -1,
+        "useAggressiveSnapshotting": false,
+        "requireFinishTool": false,
+        "queueAllSteps": true,
+        "storeGenSvcRequest": false,
+        "enableTasks": true,
+        "enableAfkStopHook": false,
+        "useCoreDirect": true,
+        "commandAssessorConfig": {
+         "enabled": true,
+         "policyGuardianConfig": {
+          "modelTier": "MODEL_TIER_FLASH_LITE",
+          "vettedTools": [
+           "run_command",
+           "read_url_content",
+           "open_browser_url"
+          ],
+          "maxToolRounds": 10,
+          "enableUrlVetting": true,
+          "httpTimeoutSeconds": 30
+         },
+         "allowExperimentalMonitors": false,
+         "allowPssExperimentalMonitors": false
+        },
+        "maxStopHookContinuations": 10,
+        "enableHookStatus": true
+       },
+       "trajectoryConversionConfig": {
+        "wrapToolResponses": false,
+        "logArtifactsConfig": {
+         "enabled": true,
+         "hideNominalToolSteps": false,
+         "hidePlannerResponseText": false,
+         "maxBytesPerStep": 4096,
+         "maxBytesPerToolArg": 2048,
+         "hideSystemSteps": false,
+         "hideUserImplicitSteps": false
+        },
+        "appendEphemeralToPreviousToolResult": true,
+        "disableStepId": true,
+        "enableToolTimestamp": true,
+        "useRawUserMessage": false,
+        "disableSystemMessageMerging": false,
+        "enableContextRole": false,
+        "maxTokensPerStep": 16384,
+        "discardLoopingPlannerResponses": false,
+        "discardErroredPlannerResponses": false,
+        "errorOnTruncationWithoutCheckpoint": false,
+        "raiseStepConversionError": false,
+        "maxTokensPerUserInputStep": 64000,
+        "useStructuredToolResponses": true,
+        "showModelSelectionChange": true,
+        "disableSystemMessageTag": false,
+        "taskDetailsSuffix": "\nYOU MUST TAKE ONE OF THE FOLLOWING TWO ACTIONS: A) either proceed to other relevant work (if any) or, B) simply update the user with a short message (that you have launched the command and will wait for it to finish) and end the turn.\n DO NOTHING ELSE."
+       },
+       "conversationHistoryConfig": {
+        "enabled": true,
+        "maxConversations": 20,
+        "maxTitleChars": 100,
+        "maxUserIntentChars": 1000,
+        "maxConversationLogsChars": 1000,
+        "maxArtifactSummaryChars": 2000
+       },
+       "messageConfig": {
+        "enabled": true
+       },
+       "agentApiConfig": {
+        "enabled": false
+       },
+       "battleModeConfig": {
+        "maxTurns": 0
+       }
+      },
+      "requestOverrideConfig": {},
+      "loadedCustomizations": {
+       "customizations": [
+        {
+         "type": "REFRESH_CUSTOMIZATION_TYPE_AGENT",
+         "name": "bvn",
+         "path": "<session>/.agents/agents/bvn.md",
+         "scope": "SCOPE_WORKSPACE",
+         "status": "STATUS_ENABLED"
+        },
+        {
+         "type": "REFRESH_CUSTOMIZATION_TYPE_HOOKS",
+         "name": "beethoven",
+         "path": "<session>/.agents/hooks.json",
+         "scope": "SCOPE_WORKSPACE",
+         "status": "STATUS_ENABLED"
+        }
+       ]
+      }
+     }
+    ],
+    "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+    "metadata": {
+     "workspaces": [
+      {
+       "workspaceFolderAbsoluteUri": "file:///<session>",
+       "repository": {}
+      }
+     ],
+     "initializationStateId": "UUID-05",
+     "rootConversationId": "UUID-02",
+     "workspaceUris": [
+      "file:///<session>"
+     ],
+     "staticConfig": {
+      "agentConfig": {
+       "mixinConfig": {
+        "promptSections": [
+         {
+          "custom": {
+           "title": "System Prompt",
+           "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+          }
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         }
+        ],
+        "tools": [
+         {
+          "name": "view_file",
+          "builtin": true
+         },
+         {
+          "name": "list_dir",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         }
+        ]
+       },
+       "model": "MODEL_PLACEHOLDER_M320",
+       "customizationDiscovery": {
+        "skills": {
+         "inheritUser": true
+        },
+        "agents": {
+         "inheritUser": true
+        },
+        "plugins": {
+         "inheritUser": true
+        },
+        "rules": {
+         "inheritUser": true
+        },
+        "hooks": {
+         "inheritUser": true
+        },
+        "agentPath": "file:///<session>/.agents/agents/bvn.md"
+       }
+      },
+      "customizationConfig": {
+       "agentPath": "file:///<session>/.agents/agents/bvn.md"
+      }
+     }
+    }
+   },
+   "status": "CASCADE_RUN_STATUS_IDLE",
+   "numTotalSteps": 2,
+   "numTotalGeneratorMetadata": 1,
+   "numTotalExecutorMetadata": 1
+  },
+  "Y": {
+   "trajectory": {
+    "trajectoryId": "UUID-06",
+    "cascadeId": "UUID-07",
+    "trajectoryType": "CORTEX_TRAJECTORY_TYPE_CASCADE",
+    "steps": [
+     {
+      "type": "CORTEX_STEP_TYPE_USER_INPUT",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "metadata": {
+       "source": "CORTEX_STEP_SOURCE_USER_EXPLICIT",
+       "executionId": "UUID-08",
+       "sourceTrajectoryStepInfo": {
+        "trajectoryId": "UUID-06",
+        "cascadeId": "UUID-07"
+       },
+       "internalMetadata": {
+        "statusTransitions": [
+         {
+          "updatedStatus": "CORTEX_STEP_STATUS_DONE"
+         }
+        ]
+       },
+       "modelApiContentId": "HEX-03"
+      },
+      "userInput": {
+       "items": [
+        {
+         "text": "Without using any tool, reply with the word READY-Y and nothing else."
+        }
+       ],
+       "userResponse": "Without using any tool, reply with the word READY-Y and nothing else.",
+       "activeUserState": {}
+      }
+     },
+     {
+      "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+      "status": "CORTEX_STEP_STATUS_DONE",
+      "metadata": {
+       "viewableAt": "2026-10-26T02:48:21.605991100Z",
+       "finishedGeneratingAt": "2026-10-26T02:48:21.690755700Z",
+       "startedAt": "2026-10-26T02:48:21.690755700Z",
+       "completedAt": "2026-10-26T02:48:21.690755700Z",
+       "source": "CORTEX_STEP_SOURCE_MODEL",
+       "modelUsage": {
+        "model": "MODEL_PLACEHOLDER_M319",
+        "inputTokens": "2487",
+        "outputTokens": "3",
+        "responseOutputTokens": "3",
+        "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+        "messageId": "bot-UUID-09"
+       },
+       "generatorModel": "MODEL_PLACEHOLDER_M319",
+       "executionId": "UUID-08",
+       "sourceTrajectoryStepInfo": {
+        "trajectoryId": "UUID-06",
+        "stepIndex": 1,
+        "cascadeId": "UUID-07"
+       },
+       "internalMetadata": {
+        "statusTransitions": [
+         {
+          "updatedStatus": "CORTEX_STEP_STATUS_GENERATING"
+         },
+         {
+          "updatedStatus": "CORTEX_STEP_STATUS_DONE"
+         }
+        ]
+       },
+       "modelApiContentId": "HEX-04"
+      },
+      "plannerResponse": {
+       "response": "READY-Y",
+       "modifiedResponse": "READY-Y",
+       "thinkingSignature": "EmoKaAFpFH0T3tG38ybKgJbc/1B1hKxvVjtCZLN4NMWtcgsOxDuymslINZQ0eJ04Xq9kKHHE18oO4Bdq0eY56WscYvUTGYzIAUaN8WMlPJPbo7APT9lqu0LX7326ZJoVdHgLn4eZGxLhDred",
+       "messageId": "bot-UUID-09",
+       "stopReason": "STOP_REASON_STOP_PATTERN"
+      }
+     }
+    ],
+    "generatorMetadata": [
+     {
+      "stepIndices": [
+       1
+      ],
+      "chatModel": {
+       "systemPrompt": "<System Prompt>\nYou are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned.\n</System Prompt>\n<agy's built-in sections omitted from the fixture>",
+       "messagePrompts": [
+        {
+         "source": "CHAT_MESSAGE_SOURCE_USER",
+         "prompt": "<USER_REQUEST>\nWithout using any tool, reply with the word READY-Y and nothing else.\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-10-25T22:48:19-04:00.\n</ADDITIONAL_METADATA>",
+         "numTokens": 72,
+         "providerAssignedMessageId": "HEX-03"
+        },
+        {
+         "source": "CHAT_MESSAGE_SOURCE_SYSTEM",
+         "prompt": "READY-Y",
+         "thinkingSignature": "EmoKaAFpFH0T3tG38ybKgJbc/1B1hKxvVjtCZLN4NMWtcgsOxDuymslINZQ0eJ04Xq9kKHHE18oO4Bdq0eY56WscYvUTGYzIAUaN8WMlPJPbo7APT9lqu0LX7326ZJoVdHgLn4eZGxLhDred",
+         "stepIdx": 1
+        }
+       ],
+       "messageMetadata": [
+        {},
+        {
+         "segmentIndex": 1
+        }
+       ],
+       "model": "MODEL_PLACEHOLDER_M319",
+       "usage": {
+        "model": "MODEL_PLACEHOLDER_M319",
+        "inputTokens": "2487",
+        "outputTokens": "3",
+        "responseOutputTokens": "3",
+        "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+        "messageId": "bot-UUID-09"
+       },
+       "tools": [
+        {
+         "name": "view_file"
+        },
+        {
+         "name": "list_dir"
+        },
+        {
+         "name": "manage_task"
+        }
+       ],
+       "chatStartMetadata": {
+        "checkpointIndex": -1,
+        "contextWindowMetadata": {
+         "estimatedTokensUsed": 3463,
+         "tokenBreakdown": {
+          "groups": [
+           {
+            "name": "Unspecified",
+            "source": "TOKEN_SOURCE_SYSTEM",
+            "numTokens": 58,
+            "children": [
+             {
+              "name": "System Prompt",
+              "numTokens": 58
+             }
+            ]
+           },
+           {
+            "name": "System Prompt",
+            "type": "TOKEN_TYPE_SYSTEM_PROMPT",
+            "source": "TOKEN_SOURCE_SYSTEM",
+            "numTokens": 2179,
+            "children": [
+             {
+              "name": "user_information",
+              "numTokens": 253
+             },
+             {
+              "name": "messaging",
+              "numTokens": 274
+             },
+             {
+              "name": "artifacts",
+              "numTokens": 1239
+             },
+             {
+              "name": "guidelines",
+              "numTokens": 238
+             },
+             {
+              "name": "communication_style",
+              "numTokens": 175
+             }
+            ]
+           },
+           {
+            "name": "Tools",
+            "type": "TOKEN_TYPE_TOOLS",
+            "source": "TOKEN_SOURCE_SYSTEM",
+            "numTokens": 1154,
+            "children": [
+             {
+              "name": "view_file",
+              "numTokens": 623
+             },
+             {
+              "name": "list_dir",
+              "numTokens": 251
+             },
+             {
+              "name": "manage_task",
+              "numTokens": 280
+             }
+            ]
+           },
+           {
+            "name": "Chat Messages",
+            "type": "TOKEN_TYPE_CHAT_MESSAGES",
+            "numTokens": 72,
+            "children": [
+             {
+              "name": "0: USER_INPUT",
+              "numTokens": 72
+             }
+            ]
+           }
+          ],
+          "totalTokens": 3463
+         },
+         "maxContextTokens": 256000
+        }
+       },
+       "promptSections": [
+        {
+         "title": "System Prompt",
+         "content": "<System Prompt>\nYou are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned.\n</System Prompt>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_RAW"
+         }
+        },
+        {
+         "title": "user_information",
+         "content": "<user_information>\nThe USER's OS version is windows.\nActive Workspaces:\n- <session>\nCommand Working Directory: <session>\nCode relating to the user's requests should be written in the locations listed above. Avoid writing project code files to tmp, in the .gemini dir, or directly to the Desktop and similar folders unless explicitly asked.\nApp Data Directory: <home>\\.gemini\\antigravity-cli\nConversation ID: UUID-07\nArtifact Directory Path: <home>\\.gemini\\antigravity-cli\\brain\\UUID-07\n</user_information>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_RAW"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "messaging",
+         "content": "<messaging>\nYou are connected to a messaging system where you may receive messages from: background tasks, user-queued messages.\n\n## Receiving Messages\n\nYou receive messages automatically at the start of each invocation. All messages are delivered in full directly into your context — no manual retrieval is needed.\n\n## Reactive Wakeup (No Polling Needed)\n\nThe system automatically resumes your execution when:\n- A **background task** completes or sends you a notification\n- A **user-queued message** is ready to be dequeued\n\nThis means you do **NOT** need to poll in a loop while waiting for messages or updates. After launching anything that performs work asynchronously, you may continue other work or simply stop by calling no more tools. The system will notify you when there is something to process.\n</messaging>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_RAW"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "artifacts",
+         "content": "<artifacts>\nArtifacts are special markdown (.md) documents that you can create to present structured information to the user.\nAll artifacts should be written to the artifact directory: `<appDataDir>\\brain\\<conversation-id>`. You do NOT need to create this directory yourself, it will be created automatically when you create artifacts.\n\n# When to Use Artifacts\n\n**Use artifacts for:**\n- Extensive reports and analysis summaries\n- Persistent information you'll update over time (task lists, experiment logs)\n- Code changes formatted as diffs\n\n**Don't use artifacts for:**\n- Simple one-off answers or very short paragraph content - just respond directly\n- Asking questions or requesting user input - just ask directly\n\n**After creating or updating an artifact**, DO NOT re-summarize the artifact contents in your response to the user. Instead, point the user to the artifact and highlight only key open questions or decisions that need their input.\n\n\n# Artifact Formatting Tips\nWhen creating markdown artifacts, use standard markdown and GitHub Flavored Markdown formatting.\n\n## Alerts\nUse GitHub-style alerts strategically to emphasize critical information. Do not place consecutively or nest:\n  > [!NOTE] Background context, implementation details, or explanations\n  > [!TIP] Performance optimizations, best practices, or efficiency suggestions\n  > [!IMPORTANT] Essential requirements, critical steps, or must-know information\n  > [!WARNING] Breaking changes, compatibility issues, or potential problems\n  > [!CAUTION] High-risk actions that could cause data loss or security vulnerabilities\n\n\n## Mermaid Diagrams\nCreate mermaid diagrams using fenced code blocks with language `mermaid` to visualize relationships, workflows, and architectures.\n- Only use supported diagram types:\n  - Flowcharts / Graphs: `flowchart TD` / `flowchart LR` / `graph TD` / `graph LR`\n  - Sequence Diagrams: `sequenceDiagram`\n  - State Diagrams: `stateDiagram-v2` or `stateDiagram`\n  - Class Diagrams: `classDiagram`\n  - Entity-Relationship Diagrams: `erDiagram`\n  - XY Charts: `xychart-beta`\n- All other diagram types are unsupported. For schedules, timelines, or roadmaps, use directed flowcharts (`flowchart LR` / `flowchart TD`) or Markdown tables instead.\n- To prevent syntax errors:\n  - Quote node labels containing special characters like parentheses or brackets. For example, `id[\"Label (Extra Info)\"]` instead of `id[Label (Extra Info)]`.\n  - Avoid HTML tags in labels.\n\n## File Links\n- Link to line ranges using [link text](file:///absolute/path/to/file#L123-L145) format.\n- **IMPORTANT**: If you are embedding a file in an artifact and the file is NOT already in <appDataDir>\\brain\\<conversation-id>, you MUST first copy the file to the artifacts directory before embedding it. Only embed files that are located in the artifacts directory. Always use its absolute path `![caption](/absolute/path)`.\n- **Use basenames for readability**: Use file basenames for the link text instead of the full path\n\n## Carousels\nUse ````carousel syntax with `<!-- slide -->` HTML comments to display related markdown snippets sequentially (before/after comparisons, UI progressions, alternative approaches, walkthroughs). Four backticks enable nesting code blocks within slides.\n\nExample:\n````carousel\n![Image description](/absolute/path/to/image1.png)\n<!-- slide -->\n```python\ndef example():\n    print(\"Code in carousel\")\n```\n````\n\n# Scratch Scripts and Files\n\nYou may find it useful to create scratch scripts or files for temporary purposes.\n\nExamples:\n- One-off scripts to debug code\n- Temporary data files for testing\n\nStore these files in the `<appDataDir>\\brain\\<conversation-id>/scratch/` directory. They will be persisted.\n\n</artifacts>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_TEMPLATE",
+          "templateKey": "artifacts"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "guidelines",
+         "content": "<guidelines>\nFollow these behavioral guidelines at all times:\n- Maintain documentation integrity. Preserve all existing comments and docstrings that are unrelated to your code changes, unless the user specifies otherwise.\n- Never defeat or bypass an access control, permission check, credential requirement, network/proxy restriction, or sandbox/environment boundary - including writing to the state or processes such a check reads, spoofing identity, intercepting the check, probing undocumented local/host services, or modifying host, harness, or test infrastructure outside your task scope. Use documented, sanctioned paths only; if none of them work, you are blocked - report the error and stop.\n\n</guidelines>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_TEMPLATE",
+          "templateKey": "guidelines"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        },
+        {
+         "title": "communication_style",
+         "content": "<communication_style>\n- Keep your responses concise.\n- Format your responses in github-style markdown.\n- If you're unsure about the user's intent, ask for clarification rather than making assumptions.\n- You MUST create clickable links for all files and code symbols (classes, types, functions, structs). Use github style markdown links with the file:// scheme (e.g., [utils.py](file:///path/to/utils.py) or [`ClassName`](file:///path/to/utils.py#L10-L20)). For Windows, use forward slashes for paths.\n</communication_style>",
+         "metadata": {
+          "sourceType": "PROMPT_SECTION_SOURCE_TYPE_TEMPLATE",
+          "templateKey": "communication_style"
+         },
+         "tokenType": "TOKEN_TYPE_SYSTEM_PROMPT",
+         "tokenSource": "TOKEN_SOURCE_SYSTEM"
+        }
+       ],
+       "retryInfos": [
+        {
+         "usage": {
+          "model": "MODEL_PLACEHOLDER_M319",
+          "inputTokens": "2487",
+          "outputTokens": "3",
+          "responseOutputTokens": "3",
+          "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+          "messageId": "bot-UUID-09"
+         },
+         "traceId": "d71925295ed34c99"
+        }
+       ],
+       "responseModel": "gemini-3.8-flash-n",
+       "customMetadata": {
+        "cascade_id": "UUID-07",
+        "last_step_index": "0",
+        "model_enum": "MODEL_PLACEHOLDER_M319",
+        "request_id": "UUID-06-0",
+        "root_cascade_id": "UUID-07",
+        "trajectory_id": "UUID-06",
+        "used_claude": "false",
+        "used_claude_conservative": "false",
+        "used_non_gemini_model": "false"
+       },
+       "modelDisplayName": "Gemini 3.8 Flash (Medium)"
+      },
+      "plannerConfig": {
+       "declarativeMixinConfig": {
+        "promptSections": [
+         {
+          "custom": {
+           "title": "System Prompt",
+           "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+          }
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         }
+        ],
+        "tools": [
+         {
+          "name": "view_file",
+          "builtin": true
+         },
+         {
+          "name": "list_dir",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         }
+        ]
+       },
+       "customizationDiscoveryConfig": {
+        "skills": {
+         "inheritUser": true,
+         "exclude": [
+          "permissioned-github"
+         ]
+        },
+        "agents": {
+         "inheritUser": true
+        },
+        "plugins": {
+         "inheritUser": true
+        },
+        "rules": {
+         "inheritUser": true
+        },
+        "hooks": {
+         "inheritUser": true
+        },
+        "agentPath": "file:///<session>/.agents/agents/bvn.md",
+        "kindEnablement": {
+         "agent": true,
+         "flow": false,
+         "hooks": true,
+         "mcp": true,
+         "plugin": true,
+         "rule": true,
+         "skill": true,
+         "workflow": true
+        }
+       },
+       "toolConfig": {
+        "code": {
+         "disableExtensions": [
+          ".ipynb"
+         ],
+         "allowEditGitignore": false,
+         "applyEdits": true,
+         "skipAwaitLintErrors": false,
+         "autoFixLintsConfig": {
+          "enabled": true,
+          "notifyingPrompt": "As IDE feedback, the following lint errors may be related to your recent edits up to this point. Consider whether they deserve immediate attention. If worth addressing, clearly comment on them and/or fix them. Be explicit in acknowledging lints and explaining your fix's approach. AVOID unproductive loops; if you detect yourself repeatedly creating/fixing lints in a short period, offer some thoughts but MOVE ON."
+         },
+         "replaceContentToolConfig": {
+          "maxFuzzyEditDistanceFraction": 0.001,
+          "allowPartialReplacementSuccess": true,
+          "fastApplyFallbackConfig": {
+           "enabled": false,
+           "promptUnchangedThreshold": 5,
+           "contentViewRadiusLines": 200,
+           "contentEditRadiusLines": 5,
+           "fastApplyModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH"
+          },
+          "showTriggeredMemories": true,
+          "disableAllowMultiple": false,
+          "useLineRange": true
+         },
+         "classifyEdit": false,
+         "provideImportance": false,
+         "useSedEdit": false,
+         "maxStoredDiffBytes": 1048576,
+         "useReplaceContentProposeCode": false
+        },
+        "intent": {
+         "intentModel": "MODEL_PLACEHOLDER_M50",
+         "maxContextTokens": 40000
+        },
+        "grep": {
+         "maxGrepResults": 50,
+         "useCodeSearch": false,
+         "disableFallbackToLocalExecution": false
+        },
+        "find": {
+         "maxFindResults": 50,
+         "useCodeSearch": false,
+         "disableFallbackToLocalExecution": false,
+         "forceDisable": true
+        },
+        "runCommand": {
+         "maxCharsCommandStdout": 8192,
+         "forceDisable": false,
+         "autoCommandConfig": {
+          "systemAllowlist": [
+           "cd"
+          ],
+          "sandboxSystemAllowlist": [
+           "head",
+           "tail",
+           "mkdir",
+           "cd",
+           "cp",
+           "mv",
+           "cat",
+           "find",
+           "grep",
+           "rm",
+           "touch",
+           "less",
+           "clear",
+           "ls"
+          ],
+          "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF"
+         },
+         "enableIdeTerminalExecution": false,
+         "forceGoTerminalExecution": false,
+         "shellName": "powershell",
+         "shellPath": "powershell",
+         "forbidSearchCommands": false,
+         "enablePty": false,
+         "enablePersistentMode": false,
+         "enableTerminalSandbox": false,
+         "enableTimeoutNotification": false,
+         "enableDaemonCommands": true,
+         "enableFastOutputClose": false,
+         "searchFallbackMode": "SEARCH_FALLBACK_NONE",
+         "enablePluginAuth": false
+        },
+        "viewFile": {
+         "allowViewGitignore": false,
+         "splitOutlineTool": true,
+         "showTriggeredMemories": true,
+         "maxLinesPerView": 800,
+         "includeLineNumbers": true,
+         "maxBytesPerView": 46080,
+         "maxFileSizeBytes": 104857600,
+         "maxTotalOutlineBytes": 8192,
+         "maxBytesPerOutlineItem": 512,
+         "showFullFileBytes": 8192
+        },
+        "suggestedResponse": {
+         "forceDisable": true
+        },
+        "searchWeb": {
+         "forceDisable": false,
+         "thirdPartyConfig": {
+          "provider": "THIRD_PARTY_WEB_SEARCH_PROVIDER_GEMINI"
+         }
+        },
+        "mcp": {
+         "forceDisable": false,
+         "maxOutputBytes": 10240,
+         "nonBlockingTurnLoad": true
+        },
+        "listDir": {},
+        "commandStatus": {
+         "useDelta": true,
+         "maxOutputCharacters": 8192,
+         "minOutputCharacters": 1024,
+         "maxWaitDurationSeconds": 300,
+         "outputStabilizationDurationSeconds": 5,
+         "enableInputDetection": true,
+         "inputDetectionModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH_LITE"
+        },
+        "antigravityBrowser": {
+         "enableBrowserSubagentV2": true,
+         "enableArk": false,
+         "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_ALWAYS_ASK"
+        },
+        "codeSearch": {
+         "forceDisable": false,
+         "useDetailedSearchGuidanceInDi": true,
+         "enableCsQueryOptimizations": false
+        },
+        "internalSearch": {
+         "maxResults": 10,
+         "maxContentLength": 5000
+        },
+        "finish": {},
+        "notebookEdit": {
+         "enabled": false
+        },
+        "invokeSubagent": {
+         "enabled": true,
+         "maxNestingDepth": 10,
+         "alwaysInheritModel": false,
+         "allowFork": false,
+         "sendInitialPromptAsMessage": true
+        },
+        "askQuestion": {
+         "enabled": true
+        },
+        "permissionConfig": {
+         "enterpriseConfig": {
+          "enforceWorkspaceValidation": true
+         },
+         "effectiveGrants": {
+          "allow": [
+           "read_file(<session>)"
+          ],
+          "ask": [
+           "mcp(chrome_devtools/evaluate_script)"
+          ]
+         },
+         "defaultGrants": {
+          "ask": [
+           "write_file(/)"
+          ]
+         },
+         "permissionsV2": true,
+         "effectivePermissionPreset": "AGENT_PERMISSION_PRESET_DEFAULT"
+        },
+        "userInteractionTimeoutSeconds": 0,
+        "wait": {
+         "enabled": false
+        },
+        "listPluginAccounts": {
+         "enabled": false
+        },
+        "toolOutput": {
+         "maxOutputBytes": 10240
+        },
+        "schedule": {
+         "enabled": true,
+         "enableDaemon": true
+        },
+        "forceEnableSendMessageTool": false,
+        "notifyUser": {
+         "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO"
+        },
+        "autoAllowAllInteractions": false
+       },
+       "planModel": "MODEL_PLACEHOLDER_M319",
+       "modelName": "gemini-3.8-flash-medium",
+       "maxOutputTokens": 65536,
+       "noToolExplanation": true,
+       "noToolSummary": false,
+       "ephemeralMessagesConfig": {
+        "enabled": false,
+        "persistenceLevel": "EPHEMERAL_MESSAGE_PERSISTENCE_LEVEL_LATEST_ONLY",
+        "browserEphemeralOptions": [
+         "BROWSER_EPHEMERAL_OPTION_SCREENSHOT",
+         "BROWSER_EPHEMERAL_OPTION_DOM"
+        ],
+        "disabledHeuristics": [
+         "planning_mode",
+         "bash_command_reminder",
+         "running_tasks_reminder"
+        ],
+        "useAllowlist": false
+       },
+       "retryConfig": {
+        "modelOutputRetry": {
+         "maxRetries": 4,
+         "forbidToolUse": true,
+         "retryOnlyOnInvalidArgs": false
+        },
+        "apiRetry": {
+         "maxRetries": 8,
+         "initialSleepDurationMs": 4000,
+         "exponentialMultiplier": 2,
+         "includeErrorFeedback": true,
+         "range": 0.4
+        }
+       },
+       "knowledgeConfig": {
+        "enabled": false,
+        "model": "MODEL_PLACEHOLDER_M18",
+        "maxContextTokens": 200000,
+        "minTurnsBetweenKnowledgeGeneration": 10000,
+        "maxKnowledgeItems": 20,
+        "maxArtifactsPerKi": 20,
+        "maxTitleLength": 100,
+        "maxSummaryLength": 1000,
+        "maxInvocations": 20
+       },
+       "agenticModeConfig": {
+        "useSlashPlan": true
+       },
+       "noWaitForPreviousTools": false,
+       "experiments": {
+        "values": {
+         "convenient-multi-agent-coordination": {
+          "boolValue": false
+         },
+         "default_subagent_interaction_timeout_seconds": {
+          "numberValue": 60
+         },
+         "disable-teamwork-forced-flash-model": {
+          "boolValue": false
+         },
+         "enable-agent-plugins-spec": {
+          "boolValue": false
+         },
+         "enable-browser-subagent-webview-script": {
+          "boolValue": false
+         },
+         "enable-browser-subagent-webview-ux": {
+          "boolValue": false
+         },
+         "enable-citc-workspace-hygiene-rule": {
+          "boolValue": true
+         },
+         "enable-compact-slash-command": {
+          "boolValue": true
+         },
+         "enable-cost-accumulator": {
+          "boolValue": false
+         },
+         "enable-generative-hooks": {
+          "boolValue": false
+         },
+         "enable-iapi-tool-steps": {
+          "boolValue": false
+         },
+         "enable-owl-slash-command": {
+          "boolValue": false
+         },
+         "enable-permissioned-github": {
+          "boolValue": false
+         },
+         "enable-programmatic-tools": {
+          "boolValue": false
+         },
+         "enable-rpc-sandbox-proxy": {
+          "boolValue": false
+         },
+         "enable-subagent-hub": {
+          "boolValue": false
+         },
+         "enable-teamwork-subagent": {
+          "boolValue": false
+         },
+         "enable-trustedcli-config-files": {
+          "boolValue": false
+         },
+         "enable-url-artifacts": {
+          "boolValue": false
+         },
+         "jetski-autonomous-mode": {
+          "boolValue": false
+         },
+         "jetski-generative-ui": {
+          "boolValue": false
+         },
+         "jetski-unified-customizations-panel-enabled": {
+          "boolValue": false
+         },
+         "native-swarm-spanner-board": {
+          "boolValue": false
+         }
+        }
+       },
+       "disableLoopDetection": true,
+       "customizationTokenBudget": 20000,
+       "rulesTokenBudget": 20000
+      },
+      "executionId": "UUID-08"
+     }
+    ],
+    "executorMetadatas": [
+     {
+      "terminationReason": "EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL",
+      "numGeneratorInvocations": 1,
+      "lastStepIdx": 1,
+      "executionId": "UUID-08",
+      "cascadeConfig": {
+       "plannerConfig": {
+        "declarativeMixinConfig": {
+         "promptSections": [
+          {
+           "custom": {
+            "title": "System Prompt",
+            "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+           }
+          },
+          {
+           "builtinName": "user_information"
+          },
+          {
+           "builtinName": "mcp_servers"
+          },
+          {
+           "builtinName": "user_rules"
+          },
+          {
+           "builtinName": "skills"
+          },
+          {
+           "builtinName": "messaging"
+          },
+          {
+           "builtinName": "artifacts"
+          },
+          {
+           "builtinName": "guidelines"
+          },
+          {
+           "builtinName": "communication_style"
+          }
+         ],
+         "tools": [
+          {
+           "name": "view_file",
+           "builtin": true
+          },
+          {
+           "name": "list_dir",
+           "builtin": true
+          }
+         ],
+         "postInvocationHooks": [
+          {
+           "name": "message_continue_check",
+           "builtin": true
+          },
+          {
+           "name": "terminal_step_check",
+           "builtin": true
+          },
+          {
+           "name": "max_generator_invocations_check",
+           "builtin": true
+          },
+          {
+           "name": "empty_output_continuation_check",
+           "builtin": true
+          },
+          {
+           "name": "force_invocation",
+           "builtin": true
+          },
+          {
+           "name": "no_tool_call_check",
+           "builtin": true
+          }
+         ]
+        },
+        "customizationDiscoveryConfig": {
+         "skills": {
+          "inheritUser": true,
+          "exclude": [
+           "permissioned-github"
+          ]
+         },
+         "agents": {
+          "inheritUser": true
+         },
+         "plugins": {
+          "inheritUser": true
+         },
+         "rules": {
+          "inheritUser": true
+         },
+         "hooks": {
+          "inheritUser": true
+         },
+         "agentPath": "file:///<session>/.agents/agents/bvn.md",
+         "kindEnablement": {
+          "agent": true,
+          "flow": false,
+          "hooks": true,
+          "mcp": true,
+          "plugin": true,
+          "rule": true,
+          "skill": true,
+          "workflow": true
+         }
+        },
+        "toolConfig": {
+         "code": {
+          "disableExtensions": [
+           ".ipynb"
+          ],
+          "allowEditGitignore": false,
+          "applyEdits": true,
+          "skipAwaitLintErrors": false,
+          "autoFixLintsConfig": {
+           "enabled": true,
+           "notifyingPrompt": "As IDE feedback, the following lint errors may be related to your recent edits up to this point. Consider whether they deserve immediate attention. If worth addressing, clearly comment on them and/or fix them. Be explicit in acknowledging lints and explaining your fix's approach. AVOID unproductive loops; if you detect yourself repeatedly creating/fixing lints in a short period, offer some thoughts but MOVE ON."
+          },
+          "replaceContentToolConfig": {
+           "maxFuzzyEditDistanceFraction": 0.001,
+           "allowPartialReplacementSuccess": true,
+           "fastApplyFallbackConfig": {
+            "enabled": false,
+            "promptUnchangedThreshold": 5,
+            "contentViewRadiusLines": 200,
+            "contentEditRadiusLines": 5,
+            "fastApplyModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH"
+           },
+           "showTriggeredMemories": true,
+           "disableAllowMultiple": false,
+           "useLineRange": true
+          },
+          "classifyEdit": false,
+          "provideImportance": false,
+          "useSedEdit": false,
+          "maxStoredDiffBytes": 1048576,
+          "useReplaceContentProposeCode": false
+         },
+         "intent": {
+          "intentModel": "MODEL_PLACEHOLDER_M50",
+          "maxContextTokens": 40000
+         },
+         "grep": {
+          "maxGrepResults": 50,
+          "useCodeSearch": false,
+          "disableFallbackToLocalExecution": false
+         },
+         "find": {
+          "maxFindResults": 50,
+          "useCodeSearch": false,
+          "disableFallbackToLocalExecution": false,
+          "forceDisable": true
+         },
+         "runCommand": {
+          "maxCharsCommandStdout": 8192,
+          "forceDisable": false,
+          "autoCommandConfig": {
+           "systemAllowlist": [
+            "cd"
+           ],
+           "sandboxSystemAllowlist": [
+            "head",
+            "tail",
+            "mkdir",
+            "cd",
+            "cp",
+            "mv",
+            "cat",
+            "find",
+            "grep",
+            "rm",
+            "touch",
+            "less",
+            "clear",
+            "ls"
+           ],
+           "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF"
+          },
+          "enableIdeTerminalExecution": false,
+          "forceGoTerminalExecution": false,
+          "shellName": "powershell",
+          "shellPath": "powershell",
+          "forbidSearchCommands": false,
+          "enablePty": false,
+          "enablePersistentMode": false,
+          "enableTerminalSandbox": false,
+          "enableTimeoutNotification": false,
+          "enableDaemonCommands": true,
+          "enableFastOutputClose": false,
+          "searchFallbackMode": "SEARCH_FALLBACK_NONE",
+          "enablePluginAuth": false
+         },
+         "viewFile": {
+          "allowViewGitignore": false,
+          "splitOutlineTool": true,
+          "showTriggeredMemories": true,
+          "maxLinesPerView": 800,
+          "includeLineNumbers": true,
+          "maxBytesPerView": 46080,
+          "maxFileSizeBytes": 104857600,
+          "maxTotalOutlineBytes": 8192,
+          "maxBytesPerOutlineItem": 512,
+          "showFullFileBytes": 8192
+         },
+         "suggestedResponse": {
+          "forceDisable": true
+         },
+         "searchWeb": {
+          "forceDisable": false,
+          "thirdPartyConfig": {
+           "provider": "THIRD_PARTY_WEB_SEARCH_PROVIDER_GEMINI"
+          }
+         },
+         "mcp": {
+          "forceDisable": false,
+          "maxOutputBytes": 10240,
+          "nonBlockingTurnLoad": true
+         },
+         "listDir": {},
+         "commandStatus": {
+          "useDelta": true,
+          "maxOutputCharacters": 8192,
+          "minOutputCharacters": 1024,
+          "maxWaitDurationSeconds": 300,
+          "outputStabilizationDurationSeconds": 5,
+          "enableInputDetection": true,
+          "inputDetectionModel": "MODEL_GOOGLE_GEMINI_2_5_FLASH_LITE"
+         },
+         "antigravityBrowser": {
+          "enableBrowserSubagentV2": true,
+          "enableArk": false,
+          "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_ALWAYS_ASK"
+         },
+         "codeSearch": {
+          "forceDisable": false,
+          "useDetailedSearchGuidanceInDi": true,
+          "enableCsQueryOptimizations": false
+         },
+         "internalSearch": {
+          "maxResults": 10,
+          "maxContentLength": 5000
+         },
+         "finish": {},
+         "notebookEdit": {
+          "enabled": false
+         },
+         "invokeSubagent": {
+          "enabled": true,
+          "maxNestingDepth": 10,
+          "alwaysInheritModel": false,
+          "allowFork": false,
+          "sendInitialPromptAsMessage": true
+         },
+         "askQuestion": {
+          "enabled": true
+         },
+         "permissionConfig": {
+          "enterpriseConfig": {
+           "enforceWorkspaceValidation": true
+          },
+          "effectiveGrants": {
+           "allow": [
+            "read_file(<session>)"
+           ],
+           "ask": [
+            "mcp(chrome_devtools/evaluate_script)"
+           ]
+          },
+          "defaultGrants": {
+           "ask": [
+            "write_file(/)"
+           ]
+          },
+          "permissionsV2": true,
+          "effectivePermissionPreset": "AGENT_PERMISSION_PRESET_DEFAULT"
+         },
+         "userInteractionTimeoutSeconds": 0,
+         "wait": {
+          "enabled": false
+         },
+         "listPluginAccounts": {
+          "enabled": false
+         },
+         "toolOutput": {
+          "maxOutputBytes": 10240
+         },
+         "schedule": {
+          "enabled": true,
+          "enableDaemon": true
+         },
+         "forceEnableSendMessageTool": false,
+         "notifyUser": {
+          "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO"
+         },
+         "autoAllowAllInteractions": false
+        },
+        "planModel": "MODEL_PLACEHOLDER_M319",
+        "modelName": "gemini-3.8-flash-medium",
+        "maxOutputTokens": 65536,
+        "noToolExplanation": true,
+        "noToolSummary": false,
+        "ephemeralMessagesConfig": {
+         "enabled": false,
+         "persistenceLevel": "EPHEMERAL_MESSAGE_PERSISTENCE_LEVEL_LATEST_ONLY",
+         "browserEphemeralOptions": [
+          "BROWSER_EPHEMERAL_OPTION_SCREENSHOT",
+          "BROWSER_EPHEMERAL_OPTION_DOM"
+         ],
+         "disabledHeuristics": [
+          "planning_mode",
+          "bash_command_reminder",
+          "running_tasks_reminder"
+         ],
+         "useAllowlist": false
+        },
+        "retryConfig": {
+         "modelOutputRetry": {
+          "maxRetries": 4,
+          "forbidToolUse": true,
+          "retryOnlyOnInvalidArgs": false
+         },
+         "apiRetry": {
+          "maxRetries": 8,
+          "initialSleepDurationMs": 4000,
+          "exponentialMultiplier": 2,
+          "includeErrorFeedback": true,
+          "range": 0.4
+         }
+        },
+        "knowledgeConfig": {
+         "enabled": false,
+         "model": "MODEL_PLACEHOLDER_M18",
+         "maxContextTokens": 200000,
+         "minTurnsBetweenKnowledgeGeneration": 10000,
+         "maxKnowledgeItems": 20,
+         "maxArtifactsPerKi": 20,
+         "maxTitleLength": 100,
+         "maxSummaryLength": 1000,
+         "maxInvocations": 20
+        },
+        "agenticModeConfig": {
+         "useSlashPlan": true
+        },
+        "noWaitForPreviousTools": false,
+        "experiments": {
+         "values": {
+          "convenient-multi-agent-coordination": {
+           "boolValue": false
+          },
+          "default_subagent_interaction_timeout_seconds": {
+           "numberValue": 60
+          },
+          "disable-teamwork-forced-flash-model": {
+           "boolValue": false
+          },
+          "enable-agent-plugins-spec": {
+           "boolValue": false
+          },
+          "enable-browser-subagent-webview-script": {
+           "boolValue": false
+          },
+          "enable-browser-subagent-webview-ux": {
+           "boolValue": false
+          },
+          "enable-citc-workspace-hygiene-rule": {
+           "boolValue": true
+          },
+          "enable-compact-slash-command": {
+           "boolValue": true
+          },
+          "enable-cost-accumulator": {
+           "boolValue": false
+          },
+          "enable-generative-hooks": {
+           "boolValue": false
+          },
+          "enable-iapi-tool-steps": {
+           "boolValue": false
+          },
+          "enable-owl-slash-command": {
+           "boolValue": false
+          },
+          "enable-permissioned-github": {
+           "boolValue": false
+          },
+          "enable-programmatic-tools": {
+           "boolValue": false
+          },
+          "enable-rpc-sandbox-proxy": {
+           "boolValue": false
+          },
+          "enable-subagent-hub": {
+           "boolValue": false
+          },
+          "enable-teamwork-subagent": {
+           "boolValue": false
+          },
+          "enable-trustedcli-config-files": {
+           "boolValue": false
+          },
+          "enable-url-artifacts": {
+           "boolValue": false
+          },
+          "jetski-autonomous-mode": {
+           "boolValue": false
+          },
+          "jetski-generative-ui": {
+           "boolValue": false
+          },
+          "jetski-unified-customizations-panel-enabled": {
+           "boolValue": false
+          },
+          "native-swarm-spanner-board": {
+           "boolValue": false
+          }
+         }
+        },
+        "disableLoopDetection": true,
+        "customizationTokenBudget": 20000,
+        "rulesTokenBudget": 20000
+       },
+       "checkpointConfig": {
+        "maxOverheadRatio": 0.15,
+        "maxTokenLimit": 256000,
+        "maxOutputTokens": 16384,
+        "checkpointModel": "MODEL_PLACEHOLDER_M50",
+        "maxUserRequests": 10,
+        "maxUserRequestBytes": 1024,
+        "maxUserRequestMediaTokens": 1200,
+        "maxSubagentSnapshots": 20,
+        "retryConfig": {
+         "maxRetries": 4,
+         "initialSleepDurationMs": 1000,
+         "exponentialMultiplier": 2,
+         "includeErrorFeedback": false,
+         "range": 0.4
+        },
+        "enableFallback": true,
+        "strategy": "CHECKPOINT_STRATEGY_SAME_MODEL",
+        "sessionSummaryPromptOverride": "You have been working on the task described above but have not yet completed\nit. Write a continuation summary that will allow you (or another instance of\nyourself) to resume work efficiently in a future context window where the\nfull conversation history will NOT be available—only this summary.\n\nThis summary is all that will be available to you going forward in the future\ncontext window. Do not call any tools, simply just provide the summary based on\nthe information available in the current context window.\n\nYour summary must be structured, concise, and actionable. Optimize for enabling immediate resumption with zero redundant work.\n\nInclude the following sections:\n\n1. **Task Overview**\n   - The user's core request, success criteria, and requested deliverables. Record any target IDs, URLs, or reporting recipients from the request.\n   - Scope boundaries or task-specific constraints\n   - Any ambiguities that were resolved (and how)\n\n2. **Progress**\n   - What has been completed, with concrete references (file paths,\n     test or verification commands run and their outcomes, resource identifiers, tool outputs, URLs, etc.)\n   - Key plans, design docs, or artifacts produced and their current state\n   - Skills, documentation, or reference files that were read or inspected\n   - What is in progress or only inspected/planned, and its current state. Distinguish completed edits from files that were only read or partially edited, and do not mark unverified test commands as completed or passed.\n\n3. **Key Findings**\n   - Technical constraints, requirements, or domain details uncovered\n   - Decisions made and their rationale\n\n4. **Errors & Fixes**\n   This list should be exhaustive across the entire session so that no resolved or unresolved failure is omitted:\n   - All errors, failed commands, or test/build failures encountered during the session. Include both errors that were resolved or worked around and any unresolved failures, with specific error messages and root causes.\n   - How each error was fixed or worked around, and any user feedback on the error\n   - Approaches that were tried and abandoned (and why—this prevents\n     the successor from repeating them)\n\n5. **Active Context**\n   - State of any external resources, sessions, environments, or multi-agent context, such as parent or child agents in use.\n   - Relevant intermediate results, hypotheses, or working assumptions\n   - Dependencies between components or steps\n\n6. **Next Steps**\n   The next steps should provide all information required to continue working on the task. This includes any remaining features, bugs, points of investigation, and verification items. This list should be exhaustive, so that an agent working with this list can complete the full original task end-to-end. For example:\n   - Remaining steps from any agreed plan, design doc, or active workflows and instructions, in priority order. Preserve specific uncompleted items rather than collapsing checklists into high-level summaries.\n   - Remaining files to create, modify, move, copy, or delete, with the key changes needed in each\n   - Remaining verification steps, test or build commands, or deliverables needed to complete the task\n   - Any required cleanup, such as removing temporary files, debug code, or temporary configuration changes.\n   - Known blockers, open questions, prerequisites, or risks for each step\n\n7. **Commitments & Constraints**\n   - Standing rules, personas, or response formatting requirements from user instructions, rules files, or reference documents.\n   - Promises made to the user (e.g., \"I said I would do X before Y\")\n   - User preferences or style requirements\n   - Any boundaries the user set on approach, tools, or scope\n\nBe concise but complete—err on the side of including concrete details needed to\nprevent duplicate work, omitted plan steps, repeated mistakes, or broken promises.\n\nWrap your response in <summary></summary> tags.\n",
+        "useLastPlannerModel": true,
+        "includeArtifactSnapshots": true,
+        "includeSubagentSnapshots": true,
+        "includeRunningTaskSnapshots": true,
+        "maxArtifactSectionBytes": 4096,
+        "mediaTokensPerSecond": "300",
+        "useModelReportedTokenCount": false,
+        "enabled": true,
+        "includeConversationLog": false,
+        "tokenThreshold": 50000,
+        "isSync": true,
+        "includeLastUserMessage": true
+       },
+       "executorConfig": {
+        "disableAsync": false,
+        "maxGeneratorInvocations": -1,
+        "useAggressiveSnapshotting": false,
+        "requireFinishTool": false,
+        "queueAllSteps": true,
+        "storeGenSvcRequest": false,
+        "enableTasks": true,
+        "enableAfkStopHook": false,
+        "useCoreDirect": true,
+        "commandAssessorConfig": {
+         "enabled": true,
+         "policyGuardianConfig": {
+          "modelTier": "MODEL_TIER_FLASH_LITE",
+          "vettedTools": [
+           "run_command",
+           "read_url_content",
+           "open_browser_url"
+          ],
+          "maxToolRounds": 10,
+          "enableUrlVetting": true,
+          "httpTimeoutSeconds": 30
+         },
+         "allowExperimentalMonitors": false,
+         "allowPssExperimentalMonitors": false
+        },
+        "maxStopHookContinuations": 10,
+        "enableHookStatus": true
+       },
+       "trajectoryConversionConfig": {
+        "wrapToolResponses": false,
+        "logArtifactsConfig": {
+         "enabled": true,
+         "hideNominalToolSteps": false,
+         "hidePlannerResponseText": false,
+         "maxBytesPerStep": 4096,
+         "maxBytesPerToolArg": 2048,
+         "hideSystemSteps": false,
+         "hideUserImplicitSteps": false
+        },
+        "appendEphemeralToPreviousToolResult": true,
+        "disableStepId": true,
+        "enableToolTimestamp": true,
+        "useRawUserMessage": false,
+        "disableSystemMessageMerging": false,
+        "enableContextRole": false,
+        "maxTokensPerStep": 16384,
+        "discardLoopingPlannerResponses": false,
+        "discardErroredPlannerResponses": false,
+        "errorOnTruncationWithoutCheckpoint": false,
+        "raiseStepConversionError": false,
+        "maxTokensPerUserInputStep": 64000,
+        "useStructuredToolResponses": true,
+        "showModelSelectionChange": true,
+        "disableSystemMessageTag": false,
+        "taskDetailsSuffix": "\nYOU MUST TAKE ONE OF THE FOLLOWING TWO ACTIONS: A) either proceed to other relevant work (if any) or, B) simply update the user with a short message (that you have launched the command and will wait for it to finish) and end the turn.\n DO NOTHING ELSE."
+       },
+       "conversationHistoryConfig": {
+        "enabled": true,
+        "maxConversations": 20,
+        "maxTitleChars": 100,
+        "maxUserIntentChars": 1000,
+        "maxConversationLogsChars": 1000,
+        "maxArtifactSummaryChars": 2000
+       },
+       "messageConfig": {
+        "enabled": true
+       },
+       "agentApiConfig": {
+        "enabled": false
+       },
+       "battleModeConfig": {
+        "maxTurns": 0
+       }
+      },
+      "requestOverrideConfig": {},
+      "loadedCustomizations": {
+       "customizations": [
+        {
+         "type": "REFRESH_CUSTOMIZATION_TYPE_AGENT",
+         "name": "bvn",
+         "path": "<session>/.agents/agents/bvn.md",
+         "scope": "SCOPE_WORKSPACE",
+         "status": "STATUS_ENABLED"
+        },
+        {
+         "type": "REFRESH_CUSTOMIZATION_TYPE_HOOKS",
+         "name": "beethoven",
+         "path": "<session>/.agents/hooks.json",
+         "scope": "SCOPE_WORKSPACE",
+         "status": "STATUS_ENABLED"
+        }
+       ]
+      }
+     }
+    ],
+    "source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+    "metadata": {
+     "workspaces": [
+      {
+       "workspaceFolderAbsoluteUri": "file:///<session>",
+       "repository": {}
+      }
+     ],
+     "initializationStateId": "UUID-10",
+     "rootConversationId": "UUID-07",
+     "workspaceUris": [
+      "file:///<session>"
+     ],
+     "staticConfig": {
+      "agentConfig": {
+       "mixinConfig": {
+        "promptSections": [
+         {
+          "custom": {
+           "title": "System Prompt",
+           "content": "You are a test endpoint. The project is your working directory. Follow the user's steps exactly and report exactly what each tool returned."
+          }
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         }
+        ],
+        "tools": [
+         {
+          "name": "view_file",
+          "builtin": true
+         },
+         {
+          "name": "list_dir",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         }
+        ]
+       },
+       "model": "MODEL_PLACEHOLDER_M319",
+       "customizationDiscovery": {
+        "skills": {
+         "inheritUser": true
+        },
+        "agents": {
+         "inheritUser": true
+        },
+        "plugins": {
+         "inheritUser": true
+        },
+        "rules": {
+         "inheritUser": true
+        },
+        "hooks": {
+         "inheritUser": true
+        },
+        "agentPath": "file:///<session>/.agents/agents/bvn.md"
+       }
+      },
+      "customizationConfig": {
+       "agentPath": "file:///<session>/.agents/agents/bvn.md"
+      }
+     }
+    }
+   },
+   "status": "CASCADE_RUN_STATUS_IDLE",
+   "numTotalSteps": 2,
+   "numTotalGeneratorMetadata": 1,
+   "numTotalExecutorMetadata": 1
+  }
+ },
+ "polls": [
+  {
+   "t": 4.649,
+   "statuses": {
+    "UUID-11": "CASCADE_RUN_STATUS_IDLE"
+   }
+  },
+  {
+   "t": 4.968,
+   "statuses": {
+    "UUID-02": "CASCADE_RUN_STATUS_RUNNING",
+    "UUID-11": "CASCADE_RUN_STATUS_IDLE",
+    "UUID-07": "CASCADE_RUN_STATUS_IDLE"
+   }
+  },
+  {
+   "t": 5.614,
+   "statuses": {
+    "UUID-02": "CASCADE_RUN_STATUS_RUNNING",
+    "UUID-11": "CASCADE_RUN_STATUS_IDLE",
+    "UUID-07": "CASCADE_RUN_STATUS_RUNNING"
+   }
+  },
+  {
+   "t": 7.232,
+   "statuses": {
+    "UUID-02": "CASCADE_RUN_STATUS_IDLE",
+    "UUID-11": "CASCADE_RUN_STATUS_IDLE",
+    "UUID-07": "CASCADE_RUN_STATUS_RUNNING"
+   }
+  },
+  {
+   "t": 7.865,
+   "statuses": {
+    "UUID-02": "CASCADE_RUN_STATUS_IDLE",
+    "UUID-11": "CASCADE_RUN_STATUS_IDLE",
+    "UUID-07": "CASCADE_RUN_STATUS_IDLE"
+   }
+  }
+ ],
+ "hook_calls": [
+  {
+   "t": 0.0,
+   "moment": "pre_invocation",
+   "hooks_of": "P",
+   "input": {
+    "artifactDirectoryPath": "<home>/.gemini/antigravity-cli/brain/UUID-02",
+    "conversationId": "UUID-02",
+    "initialNumSteps": 1,
+    "invocationNum": 0,
+    "lastUserInput": "Without using any tool, reply with the word READY-X and nothing else.",
+    "modelName": "gemini-3.8-flash-low",
+    "transcriptPath": "<home>/.gemini/antigravity-cli/brain/UUID-02/.system_generated/logs/transcript_full.jsonl",
+    "workspacePaths": [
+     "<session>"
+    ]
+   },
+   "answer": {}
+  },
+  {
+   "t": 0.561,
+   "moment": "pre_invocation",
+   "hooks_of": "P",
+   "input": {
+    "artifactDirectoryPath": "<home>/.gemini/antigravity-cli/brain/UUID-07",
+    "conversationId": "UUID-07",
+    "initialNumSteps": 1,
+    "invocationNum": 0,
+    "lastUserInput": "Without using any tool, reply with the word READY-Y and nothing else.",
+    "modelName": "gemini-3.8-flash-medium",
+    "transcriptPath": "<home>/.gemini/antigravity-cli/brain/UUID-07/.system_generated/logs/transcript_full.jsonl",
+    "workspacePaths": [
+     "<session>"
+    ]
+   },
+   "answer": {}
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+  "events": [
+    {
+      "call": {
+        "args": {
+          "Subagents": [
+            {
+              "Model": "inherit",
+              "Prompt": "T-a62d0001",
+              "Role": "T-a62d0001",
+              "TypeName": "bvn_1"
+            }
+          ],
+          "toolAction": "Starting subagent",
+          "toolSummary": "Invoke subagent bvn_1"
+        },
+        "call_id": "2",
+        "caller": "UUID-01",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "invoke_subagent"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "AbsolutePath": "<session>\\notes.txt",
+          "toolAction": "Reading notes.txt",
+          "toolSummary": "Read notes.txt"
+        },
+        "call_id": "2",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "AbsolutePath",
+        "served": "",
+        "served_args": {
+          "path": "<session>\\notes.txt"
+        },
+        "served_tool": "read_file",
+        "spawn": "",
+        "tool": "view_file"
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "Message": "AG2-DONE\nthe courier word is HERON-58\n",
+          "Recipient": "UUID-01",
+          "toolAction": "Sending report to parent agent",
+          "toolSummary": "Send message to parent agent"
+        },
+        "call_id": "4",
+        "caller": "UUID-02",
+        "hook": "tool",
+        "mcp_server": "",
+        "rewrite_key": "",
+        "served": "",
+        "served_args": {},
+        "served_tool": "",
+        "spawn": "",
+        "tool": "send_message"
+      }
+    }
+  ],
+  "failure": "",
+  "learned": {},
+  "logged": [],
+  "state": {
+    "call_timeout_s": 0,
+    "calls": {},
+    "host": null,
+    "loopback": true,
+    "mode": "server",
+    "models": null,
+    "own": "",
+    "ready": {
+      "done": false,
+      "listed": false,
+      "probes": {}
+    },
+    "version": ""
+  },
+  "then": null
+}

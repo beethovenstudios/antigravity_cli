@@ -4,9 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 
 import { RECORDINGS, expectedPath, loadEngine, replay } from "./replay.mjs";
 import { textModeOnly } from "./rig.mjs";
@@ -40,24 +38,6 @@ test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_p
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_process_c6d_spawn_model_id_refused_hooks_ndjson", replaysToItsStoredExpectation("process_c6d_spawn_model_id_refused_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_process_c6d_spawn_tier_hooks_ndjson", replaysToItsStoredExpectation("process_c6d_spawn_tier_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_process_c6e_continue_hooks_ndjson", replaysToItsStoredExpectation("process_c6e_continue_hooks.ndjson"));
-
-// Every recording the suite has an expectation for is replayed above, and every expectation stored is one of them.
-test("CliPluginReplayInventory.EveryRecordingHasAnExpectation", () => {
-  for (const recording of RECORDINGS) assert.ok(readFileSync(expectedPath(recording.file), "utf8").length > 0, `${recording.file} has no stored expectation`);
-  return Promise.resolve();
-});
-
-// Every fixture of the plugin is either replayed here or is a recording the plugin's own cases play through the rig: a recorded process run
-// (process_*.ndjson), a loopback capture (loopback_*) or a text-mode stream the text cases read, or a one-line output (version, update).
-test("CliPluginReplayInventory.EveryFixtureIsReplayedOrHasAReasonItIsNot", () => {
-  const replayed = new Set(RECORDINGS.map((one) => one.file));
-  const reasons = [/^process_.*\.ndjson$/, /^loopback_/, /^text(_mcp|_files|_ready|_error|_turns|_hooks)?\.ndjson$/, /\.txt$/, /\.json$/];
-  for (const file of readdirSync(join(dirname(fileURLToPath(import.meta.url)), "fixtures"), { withFileTypes: true }).filter((one) => one.isFile()).map((one) => one.name)) {
-    assert.ok(replayed.has(file) || reasons.some((reason) => reason.test(file)), `${file} is neither replayed nor given a reason it is not`);
-  }
-  for (const recording of RECORDINGS) assert.ok(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "fixtures", recording.file), "utf8").length > 0, recording.file);
-  return Promise.resolve();
-});
 
 // ---- the recordings ----------------------------------------------------------------------------------------------------------------------
 

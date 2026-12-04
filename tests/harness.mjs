@@ -10,9 +10,6 @@ import { facts as pluginFacts, loadProduct, manifest, pluginDir } from "./cli_se
 export { manifest, pluginDir, pluginFacts };
 
 export const ID = "antigravity_cli";
-/** The committed text of a file of the plugin, and the same parsed. */
-export const pluginText = (relative) => readFileSync(join(pluginDir, relative), "utf8");
-export const pluginJson = (relative) => JSON.parse(pluginText(relative));
 /** The committed recording @p file of the plugin as text; empty when there is none. */
 export function recording(file) {
   try { return readFileSync(join(pluginDir, "tests", "fixtures", file), "utf8"); } catch (failure) {

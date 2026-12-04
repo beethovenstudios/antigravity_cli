@@ -266,7 +266,7 @@ export async function withLoop(options, body) {
     child.listen(KPORT);
     spawnedAll.push(child);
     // A child the library kills ends with its kill.
-    child.awaitStdin((one) => one.killed).then(() => { if (!child.exited) child.exit(0); }, () => {});
+    child.onKilled(() => { if (!child.exited) child.exit(0); });
     engine.poke();
   });
   const sends = [];

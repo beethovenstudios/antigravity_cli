@@ -41,16 +41,3 @@ export async function runVendor(engine, source) {
   return answer.value;
 }
 
-/** What the plugin's module gives for the JavaScript expression @p expression, run in a fresh engine. */
-export async function said(expression) {
-  let value;
-  await withAgy({}, async ({ engine }) => { value = await runVendor(engine, `globalThis.bvnCase = JSON.stringify(${expression});`); });
-  return value;
-}
-
-/** The text a writer of the library gives: @p body leaves it in `text`, after @p imports. */
-export async function textOf(imports, body) {
-  let value;
-  await withAgy({}, async ({ engine }) => { value = await runVendor(engine, `${imports}\nlet text;\n${body}\nglobalThis.bvnCase = JSON.stringify(text);\n`); });
-  return value;
-}

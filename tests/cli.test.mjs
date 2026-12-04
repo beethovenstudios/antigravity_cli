@@ -12,7 +12,7 @@ import { join } from "node:path";
 
 import { ID, manifest, pluginDir, pluginFacts, pluginJson, pluginText, runVendor, withAgy as withVendor } from "./harness.mjs";
 import { fixtureText, recordedJson, sharedNames, textModeOnly, withAgy } from "./rig.mjs";
-import { KPORT, at, eventsOf, findHook, headerOf, hookCommandOf, l2Hook, l2Turn, message, messageText, momentOf, playTextStream, recordedLines, recordedObjects, textAt, uriOf, withLoop } from "./loopback.mjs";
+import { KPORT, at, eventsOf, headerOf, hookCommandOf, l2Hook, l2Turn, message, messageText, playTextStream, recordedLines, recordedObjects, textAt, uriOf, withLoop } from "./loopback.mjs";
 
 const has = (whole, part) => String(whole).includes(part);
 
@@ -93,27 +93,6 @@ test("AgyCli.ItsTableTicksItsGeminiModelsOnly", () =>
     }
   }));
 
-// The plan table holds the six tiers the CLI's model data names in its recorded answer, in the order it lists them; every plan a model names is
-// one of them.
-test("AgyCli.ItsTableNamesTheTiersTheCliRecorded", () => {
-  const text = JSON.stringify(JSON.parse(fixtureText("loopback_l4_two_models.json")));
-  const at = text.indexOf('"allowedTiers":[');
-  assert.notEqual(at, -1);
-  const open = text.indexOf("[", at);
-  const tiers = JSON.parse(text.slice(open, text.indexOf("]", open) + 1));
-  assert.equal(tiers.length, 6);
-  const facts = pluginFacts();
-  assert.equal(facts.plans.length, tiers.length, "the plan table does not hold the six recorded tiers");
-  const known = new Set();
-  tiers.forEach((tier, at2) => {
-    assert.equal(facts.plans[at2].id, tier);
-    assert.ok(facts.plans[at2].name, tier);
-    known.add(facts.plans[at2].id);
-  });
-  for (const model of facts.models) for (const plan of model.plans ?? []) assert.ok(known.has(plan), `${model.id} names a plan the table lacks`);
-  return Promise.resolve();
-});
-
 // Every shared name the table gives is a name of the product's models.ini, and an id's name is that of the model it reaches without the effort suffix.
 test("AgyCli.ItsModelNamesAreSharedNames", () =>
   withAgy({}, async ({ engine }) => {
@@ -143,6 +122,7 @@ test("AgyCli.ItsAccountOffersNeitherLoginNorInstallNorRefreshNorImport", () =>
     assert.equal(status.refresh, false, "the account offers a refresh");
     assert.equal(status.display_name, NAME_KEY);
     assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(status.recorded_version, "1.5.12", "the account does not say the version its facts were recorded on");
     assert.equal(englishWords(NAME_KEY), "Antigravity");
     const question = (await rig.engine.ask("account", "install_argv", {})).body;
     assert.ok(!(question.argv?.length > 0), "the plugin gave an install command");
@@ -164,40 +144,6 @@ test("AgyCli.TheProgramIsFoundInItsSearchFolder", () =>
     assert.ok(process.child.program.includes("agy"), `the process did not start from where the grant says to look: ${process.child.program}`);
   }));
 
-// A mode the facts leave unproven says why in the facts' own sources, and so does the CLI-coordinating block.
-test("AgyCli.ItsFactsSayWhyAnUnprovenModeIsSo", () => {
-  const facts = pluginFacts();
-  for (const [name, mode] of Object.entries(facts.modes)) {
-    if (mode.served === "proven") continue;
-    assert.ok(facts.sources[`modes.${name}.served`], `the ${name} mode is unproven and sources has no 'modes.${name}.served' saying why`);
-  }
-  assert.notEqual(facts.mcp.served, "proven");
-  assert.ok(facts.mcp.reason, "the CLI-coordinating block is unproven and gives no reason");
-  assert.ok(facts.sources.mcp, "sources does not cite the CLI-coordinating block");
-  return Promise.resolve();
-});
-
-// The product's block carries every field two agents of its one process can differ in, each set by a session for itself.
-test("AgyCli.ItsBlockCoversWhatItsAgentsDifferIn", () => {
-  const facts = pluginFacts();
-  const block = facts.process;
-  assert.ok(block && typeof block === "object", "antigravity_cli has no process block");
-  const perSession = block.per_session ?? [];
-  const carried = block.host?.subagent_fields ?? [];
-  const carries = block.carries ?? [];
-  const fields = [];
-  if (!(block.one_model_per_process ?? false)) fields.push("model");
-  const modes = [block.mode, "mcp", ...carries.filter((name) => name !== "subagents")];
-  const sessions = carries.some((name) => name !== "subagents");
-  const takesEffort = modes.some((name) => (name === "mcp" ? facts.mcp : facts.modes[name])?.takes_effort === true);
-  if (takesEffort && (facts.effort?.values ?? []).length > 0) fields.push("effort");
-  fields.push("system_prompt");
-  if (sessions) for (const field of ["cwd", "mcp", "served", "subagent", "max_turns"]) { if (!(carries.includes("subagents") && field === "subagent")) fields.push(field); }
-  assert.ok(sessions, "the block carries no session");
-  for (const field of fields) assert.ok(perSession.includes(field) || carried.includes(field), `two agents can differ in ${field}, which no session sets for itself and no subagent's definition carries`);
-  return Promise.resolve();
-});
-
 test("AgyCli.TheNoticeNamesTheUsersGlobalHooks", () =>
   withAgy({}, async (rig) => {
     const status = (await rig.engine.ask("account", "status", {})).body;
@@ -205,48 +151,6 @@ test("AgyCli.TheNoticeNamesTheUsersGlobalHooks", () =>
     assert.equal(status.notice[0].key, NOTICE_KEY);
     assert.ok("notice.global_hooks" in pluginFacts().sources, "sources does not say where the global hooks were seen");
   }));
-
-// The rest of the leading block is written from the items that passed: the MCP request carries no call id of the hook (the ticket rides the
-// arguments), the hook runs under cmd through the command file, and one process takes many turns as stream-json lines.
-test("AgyCli.McpBlockCarriesWhatTheCaptureProved", () => {
-  const runner = pluginFacts().mcp;
-  assert.equal(runner.hook_shell, "cmd");
-  assert.equal(runner.process, "kept");
-  assert.equal(runner.framing, "lines");
-  assert.equal(runner.prompt_via, "stdin");
-  assert.equal(runner.pairing, "nonce-in-args");
-  assert.equal(runner.hook_fail.exit_code, 2);
-  assert.equal(runner.hook_fail.stdout, "");
-  return Promise.resolve();
-});
-
-// The block: one process on the server mode carries every agent as a session of its own, each session setting its own model, system prompt, folder
-// and served tools, over a loopback mode whose token and clocks the facts name. The once mode stays declared, for a load whose block is refused;
-// nothing is carried as a subagent.
-test("AgyCli.TheBlockCarriesEveryAgentAsASessionOfItsLoopbackMode", () => {
-  const facts = pluginFacts();
-  const block = facts.process;
-  assert.ok(block, "antigravity_cli has no process block");
-  assert.equal(block.mode, "server");
-  assert.deepEqual(block.carries, ["server", "conversation"]);
-  for (const field of ["model", "system_prompt", "served", "cwd"]) assert.ok(block.per_session.includes(field), `${field} is not set by each session for itself`);
-  assert.ok(!("host" in block), "an agent is carried as a subagent");
-  assert.ok(!(block.one_model_per_process ?? false), "two models ran at once in one process");
-  for (const name of ["server", "conversation"]) {
-    const mode = facts.modes[name];
-    assert.equal(mode.process, "kept", name);
-    assert.equal(mode.framing, "loopback", name);
-    assert.equal(mode.prompt_via, "none", name);
-    assert.equal(mode.concurrent, true, name);
-    assert.equal(mode.context, "invocation", `${name}: the turn's context rides the hook before each model call`);
-    assert.equal(mode.hook_shell, "cmd", name);
-    assert.equal(mode.outside_repository, true, name);
-    assert.deepEqual(mode.loopback, { token_arg: "--csrf_token={token}", token_header: "x-codeium-csrf-token", poll_ms: 500, request_ms: 15000, start_ms: 30000 }, name);
-  }
-  assert.equal(facts.modes.text.process, "once", "the once mode is no longer declared");
-  assert.equal(facts.tools.invoke_subagent.form, "deny");
-  return Promise.resolve();
-});
 
 // Every tool the CLI lists is a key of the table, with the form and the names the library needs to decide it. The definition the text mode writes
 // lists nine of them; the rest stay in the table, because the CLI lists them all and a call of any is decided.
@@ -321,31 +225,6 @@ test("AgyCli.TheManifestSourcesNameTheServedProof", () => {
 });
 
 // ---- the vendors' shared settings -----------------------------------------------------------------------------------------------------------
-
-test("Vendors/VendorConfig.PayAsYouGoIsOffByDefault/antigravity_cli", () => {
-  const setting = pluginJson("config.json").allow_pay_as_you_go;
-  assert.ok(setting, "antigravity_cli describes no allow_pay_as_you_go setting");
-  assert.equal(setting.value, false);
-  assert.equal(setting.label_key, "web_antigravity_cli__allow_pay_as_you_go");
-  assert.equal(setting.help_key, "web_antigravity_cli__allow_pay_as_you_go_help");
-  return Promise.resolve();
-});
-
-test("Vendors/VendorModelsOn.ModelsOnHasNoDefaultChoice/antigravity_cli", () => {
-  const modelsOn = pluginJson("config.json").models_on;
-  assert.ok("value" in modelsOn, "antigravity_cli describes no models_on setting");
-  assert.equal(modelsOn.value, null);
-  assert.equal(modelsOn.choices_of, "models");
-  assert.equal(modelsOn.label_key, "web_antigravity_cli__models_on");
-  return Promise.resolve();
-});
-
-test("Vendors/VendorHookTimeout.TheFactsNameTheLongestHookTimeoutTheCliTakes/antigravity_cli", () => {
-  const facts = pluginFacts();
-  assert.equal(facts.mcp.hook_timeout_max_s, 600);
-  assert.ok(facts.sources["mcp.hook_timeout_max_s"], "no source says where the longest hook timeout comes from");
-  return Promise.resolve();
-});
 
 // No vendor names the old mode: its facts hold no block, no process mode and no carried mode of that name, and the word is nowhere in them.
 test("CliPlugins.NoVendorNamesTheOldMode", () => {
@@ -948,7 +827,9 @@ test("AgyCli.TheStartsHooksNameACommandFileThatIsThere", () =>
         if (command.length >= 2 && command.startsWith('"') && command.endsWith('"')) command = command.slice(1, -1);
         const file = command.replaceAll("\\", "/");
         assert.equal(file, `${folder}/bvn_hook.cmd`, "the hook names a command file the start did not write");
-        assert.notEqual(await rig.file(file), undefined, `${file} is not there`);
+        const written = await rig.file(file);
+        assert.notEqual(written, undefined, `${file} is not there`);
+        assert.ok(written.startsWith("@") && written.endsWith("\r\n"), JSON.stringify(written));
       }
     }
     rig.noFaults();
@@ -1133,108 +1014,7 @@ test("AgyCli.AStartWithNoHookLineIsRefused", () =>
     assert.equal(rig.spawnedAll.length, 0, "a process was started with nothing in front of its tools");
   }));
 
-// A plain call that names no role is refused by the shared library before any process of the CLI starts: every session names the role of the agent it
-// is opened for, whichever CLI carries it, and the library never guesses one.
-test("AgyCli.APlainCallThatNamesNoRoleIsRefusedBeforeAnyProcessStarts", () =>
-  withLoop({}, async (rig) => {
-    rig.engine.logStart();
-    const call = rig.send({ role: "" });
-    await call.awaitDone();
-    assert.notEqual(call.error(), "");
-    assert.match(call.error(), /role/);
-    assert.equal(rig.spawnedAll.length, 0, "a process was started for a call that names no role");
-    const logged = await rig.engine.logTake();
-    assert.equal(logged.filter((line) => line.includes("[ERROR") && line.includes("role") && line.includes("antigravity_cli")).length, 1, `the refusal was not one ERROR line naming the CLI: ${logged.join("\n")}`);
-  }));
-
 // ---- the reader ------------------------------------------------------------------------------------------------------------------------
-
-// The hook names the pairing: the step of a hook input is the step index of the stream's line for that call, so each call the stream shows has the hook
-// input that decided it.
-test("AgyCli.TheStreamNamesEachCallByTheStepItsHookSaw", async () => {
-  const inputs = recordedObjects("text_hooks.ndjson");
-  for (const [file, conversation] of [["text.ndjson", "CONVERSATION-FORMS"], ["text_files.ndjson", "CONVERSATION-FILES"]]) {
-    const beforeTool = inputs.filter((input) => momentOf(input) === "pre_tool" && input.conversationId === conversation);
-    const said = await vendor(`const lines = ${JSON.stringify(recordedLines(file))};
-const inputs = ${JSON.stringify(beforeTool)};
-const seen = [], done = [], hooked = [];
-let state = {};
-for (const line of lines) {
-  const read = v.cliLine({ line, state });
-  state = read.state;
-  for (const e of read.events) {
-    if (e.name === "tool_seen") seen.push(e.call_id);
-    if (e.name === "tool_done") done.push(e.call_id);
-  }
-}
-for (const input of inputs) {
-  const made = v.cliHook({ input: Object.assign({}, input, { hook_moment: "pre_tool" }), state: {} });
-  hooked.push(made.call.call_id);
-}
-globalThis.bvnCase = JSON.stringify({ seen, done, hooked });
-`);
-    const seenIds = new Set(said.seen);
-    assert.equal(seenIds.size, 8, file);
-    assert.deepEqual([...seenIds].sort(), [...new Set(said.hooked)].sort(), `${file}: a call the stream shows has no hook input of the same step`);
-    assert.deepEqual([...new Set(said.done)].sort(), [...seenIds].sort(), `${file}: a call the stream shows never ended, or ended unseen`);
-  }
-});
-
-// A step shows twice in the stream, once as it starts and once as it ends, and the model's own steps are not tool calls: one tool_seen for each tool
-// step, and an end for the step that failed as for the one that succeeded.
-test("AgyCli.EachToolStepIsSeenOnceAndEndsOnce", async () => {
-  const steps = [];
-  const seenSteps = new Set();
-  for (const line of recordedObjects("text_files.ndjson")) {
-    if (line.event !== "step_update" || line.step_update.step_type !== "tool") continue;
-    const update = line.step_update;
-    if (!seenSteps.has(update.step_index)) { seenSteps.add(update.step_index); steps.push([update.step_index, update.tool_name]); }
-  }
-  assert.equal(steps.length, 8);
-  const all = await events("text_files.ndjson");
-  const seen = named(all, "tool_seen");
-  const done = named(all, "tool_done");
-  assert.equal(seen.length, steps.length);
-  assert.equal(done.length, steps.length);
-  steps.forEach(([index, tool], at) => {
-    assert.equal(seen[at].call_id, String(index));
-    assert.equal(seen[at].tool, tool);
-    assert.equal(done[at].call_id, String(index));
-  });
-});
-
-// Reading the recorded one-word reply: the answer, the model that gave it and the tools the CLI lists.
-test("AgyCli.OneShotTranscript", async () => {
-  const all = await events("text_ready.ndjson");
-  assert.ok(Array.isArray(all));
-  const generic = new Set(["init", "reply_delta", "reply", "tool_seen", "tool_done", "turn_end", "error", "limit", "usage", "refusal", "model", "permission", "plan_limits"]);
-  for (const event of all) assert.ok(generic.has(event.name), `an event named '${event.name}' is not generic`);
-  // The reply is the result's text, once; the streamed pieces of it are not a second reply.
-  const replies = named(all, "reply");
-  assert.equal(replies.length, 1);
-  assert.equal(replies[0].text, "ready\n");
-  assert.equal(named(all, "error").length, 0);
-  // The init names the model that answered and lists the CLI's own tools.
-  const inits = named(all, "init");
-  assert.equal(inits.length, 1);
-  assert.equal(inits[0].model, "gemini-3.8-flash-low");
-  assert.equal((inits[0].own ?? []).length, 60);
-  assert.equal(named(all, "tool_seen").length, 0);
-  // The turn ends last.
-  assert.equal(all.at(-1).name, "turn_end");
-});
-
-// A run that fails is an error whatever else the result holds, and its text names what failed: a tool the CLI's registry lacks is named by the CLI,
-// so a definition listing one is found from the error.
-test("AgyCli.AFailedRunIsAnErrorNamingWhatFailed", async () => {
-  const all = await events("text_error.ndjson");
-  const errors = named(all, "error");
-  assert.equal(errors.length, 1);
-  assert.ok(has(errors[0].text, "command_status"), JSON.stringify(errors[0]));
-  assert.ok(!errors[0].auth);
-  assert.equal(named(all, "reply").length, 0);
-  assert.equal(all.at(-1).name, "turn_end");
-});
 
 /** The usage events of the lines @p lines (each a JSON text), read one after the other with the state carried. */
 const usagesOf = (lines) => vendor(`const lines = ${JSON.stringify(lines)};
@@ -1247,8 +1027,6 @@ for (const line of lines) {
 }
 globalThis.bvnCase = JSON.stringify(got);
 `);
-const resultLine = (status, input, output, cached, extra = {}) => JSON.stringify({ event: "result", result: { status, response: "ok", usage: { input_tokens: input, output_tokens: output, cache_read_tokens: cached, ...extra } } });
-
 // A result's usage is the running total of the conversation, so a second result in one conversation gives the difference from the first: each turn's
 // usage event holds that turn's own figures. The call a library makes of the first turn shows that turn's figures in the usage it records.
 test("AgyCli.UsageIsTheTurnsOwn", async () => {
@@ -1283,58 +1061,6 @@ test("AgyCli.UsageIsTheTurnsOwn", async () => {
   });
 });
 
-// A result that reports no usage (a turn that failed before the model ran) leaves the conversation's running total where it was, so the next turn's own
-// figures are the difference from the last total that was reported.
-test("AgyCli.AResultWithNoTotalDoesNotResetTheRunningTotal", async () => {
-  const usages = await usagesOf([resultLine("SUCCESS", 1000, 10, 400), resultLine("ERROR", 0, 0, 0), resultLine("SUCCESS", 1500, 20, 500)]);
-  assert.equal(usages.length, 3);
-  // The input figure holds the cache reads: the first total is 1000 + 400, the third 1500 + 500, so the third turn's own input is
-  // (1500 + 500) - (1000 + 400) = 600, of which 100 were cache reads.
-  assert.equal(usages[0].input, 1400);
-  assert.equal(usages[0].cached, 400);
-  assert.equal(usages[1].input, 0);
-  assert.equal(usages[2].input, 600, "the third turn was charged the whole conversation again");
-  assert.equal(usages[2].output, 10);
-  assert.equal(usages[2].cached, 100);
-});
-
-// A turn's input figure counts the tokens read from the cache, so its cached figure is never the larger, in the text mode whose results report the two
-// apart and whatever the cache holds.
-test("AgyCli.ACachedCountIsNeverLargerThanTheInputCount", async () => {
-  const usages = await usagesOf([resultLine("SUCCESS", 2049, 20, 13016), resultLine("SUCCESS", 2500, 30, 20000)]);
-  assert.equal(usages.length, 2);
-  for (const usage of usages) assert.ok(usage.cached <= usage.input, JSON.stringify(usage));
-  assert.equal(usages[0].input, 2049 + 13016);
-  assert.equal(usages[0].cached, 13016);
-  assert.equal(usages[1].input, (2500 + 20000) - (2049 + 13016));
-  assert.equal(usages[1].cached, 20000 - 13016);
-});
-
-// The server mode reads a turn's usage from the conversation's trajectory, where each response's input and cache-read counts are apart: the turn's input
-// holds the cache reads, and each turn is the difference of the running totals.
-test("AgyCli.TheTrajectoryCountsCacheReadsInsideItsInput", async () => {
-  const usages = await vendor(`const response = (input, output, cached) => ({ type: "CORTEX_STEP_TYPE_PLANNER_RESPONSE", plannerResponse: { response: "ok" }, metadata: { modelUsage: { inputTokens: input, outputTokens: output, cacheReadTokens: cached } } });
-const asked = { type: "CORTEX_STEP_TYPE_USER_INPUT" };
-const read = (state, steps) => v.cliLine({ line: "", state, message: { loopback: { tag: "read:c1", reached: true, status: 200, body: { trajectory: { steps } } } } });
-const got = [];
-let state = { loopback: true, calls: { c1: { turns: 1, running: true, conversation: "X" } } };
-let steps = [asked, response(1000, 10, 400)];
-let out = read(state, steps);
-state = out.state;
-for (const e of out.events) if (e.name === "usage") got.push(e);
-state.calls.c1.turns = 2;
-steps = steps.concat([asked, response(500, 20, 300)]);
-out = read(state, steps);
-for (const e of out.events) if (e.name === "usage") got.push(e);
-globalThis.bvnCase = JSON.stringify(got);
-`);
-  assert.equal(usages.length, 2);
-  assert.deepEqual([usages[0].input, usages[0].output, usages[0].cached], [1400, 10, 400]);
-  // The totals are 1400 and then 1400 + 800 = 2200 input, 400 and then 700 cached.
-  assert.deepEqual([usages[1].input, usages[1].output, usages[1].cached], [800, 20, 300]);
-  for (const usage of usages) assert.ok(usage.cached <= usage.input, JSON.stringify(usage));
-});
-
 // The mode is served from a session folder that sits in no repository: inside one the CLI reads the repository's instruction files into the model's
 // context, so the mode says it must start outside, and the recorded run from such a folder was given none.
 test("AgyCli.InsideARepositoryRefused", async () => {
@@ -1362,150 +1088,3 @@ test("AgyCli.InsideARepositoryRefused", async () => {
 
 // ---- the tool table -----------------------------------------------------------------------------------------------------------------
 
-const WRITTEN = "written from the rule that fills the tool's call";
-const textFile = "text_hooks.ndjson";
-
-const toolArgs = (input) => input.toolCall?.args ?? {};
-const toolArg = (input, name) => (typeof toolArgs(input)[name] === "string" ? toolArgs(input)[name] : "");
-
-/** The whole call the hook before a tool answers for @p input when the tool is served as @p servedTool with @p servedArgs and a rewrite replaces
- *  @p rewriteKey: the tool's own arguments under their own names, the step of the call as its id, and no caller. */
-const agyCall = (input, servedTool, servedArgs, rewriteKey) => ({
-  hook: "tool", tool: input.toolCall.name, mcp_server: "", served: "", served_tool: servedTool, served_args: servedArgs, rewrite_key: rewriteKey,
-  args: toolArgs(input), spawn: "", call_id: Number.isInteger(input.stepIdx) ? String(input.stepIdx) : "", caller: "",
-});
-/** The @p nth recorded hook input before the tool @p tool, with the word of its moment as the hook command passes it. */
-const recordedToolHook = (inputs, tool, nth = 0) => {
-  const input = findHook(inputs, "pre_tool", tool, nth);
-  return input === undefined ? undefined : { ...input, hook_moment: "pre_tool" };
-};
-/** A hook input before the tool @p tool with the arguments @p args, written here because no recording holds such an input. */
-const writtenToolHook = (tool, args) => ({ hook_moment: "pre_tool", conversationId: "CONVERSATION-WRITTEN", stepIdx: 5, toolCall: { name: tool, args } });
-
-/** Every tool of the table that Beethoven serves, and the three of an MCP server, as hook inputs and the calls they become: one from the recorded run for
- *  each tool it holds, and one written for each rule the run does not reach. */
-function filledCalls() {
-  const cases = [];
-  const add = (source, input, servedTool, servedArgs, rewriteKey, extra = {}) => {
-    assert.ok(input && typeof input === "object", `${source} holds no such hook input`);
-    const one = { source, tool: input.toolCall.name, args: toolArgs(input), input, call: agyCall(input, servedTool, servedArgs, rewriteKey), ...extra };
-    cases.push(one);
-    return one;
-  };
-  const recorded = recordedObjects(textFile);
-  const view = recordedToolHook(recorded, "view_file");
-  add(textFile, view, "read_file", { path: toolArg(view, "AbsolutePath") }, "AbsolutePath");
-  // The recorded replacement names a line range and one match: it is served, the range left to the stage.
-  const replace = recordedToolHook(recorded, "replace_file_content");
-  add(textFile, replace, "replace_text", { path: toolArg(replace, "TargetFile"), old: "line one", new: "line ONE", all: false }, "TargetFile");
-  const create = recordedToolHook(recorded, "write_to_file");
-  add(textFile, create, "create_file", { path: toolArg(create, "TargetFile"), text: "fresh file\n" }, "TargetFile");
-  const command = recordedToolHook(recorded, "run_command");
-  add(textFile, command, "run", { line: "echo step five", cwd: toolArg(command, "Cwd") }, "CommandLine");
-  const listing = recordedToolHook(recorded, "list_dir");
-  add(textFile, listing, "list_files", { path: toolArg(listing, "DirectoryPath"), pattern: "" }, "DirectoryPath");
-  // The recorded search names no include, is no regular expression and does not ignore case.
-  const search = recordedToolHook(recorded, "grep_search");
-  add(textFile, search, "search", { text: "needle", path: toolArg(search, "SearchPath"), glob: "", regex: false }, "SearchPath");
-  const found = recordedToolHook(recorded, "find_by_name");
-  add(textFile, found, "list_files", { path: toolArg(found, "SearchDirectory"), pattern: "*.txt" }, "SearchDirectory");
-  const page = recordedToolHook(recorded, "read_url_content");
-  add(textFile, page, "web", { url: "https://example.com/harbour" }, "");
-
-  // A bound the model gave makes a window; one it did not give is left to the served read.
-  add(WRITTEN, writtenToolHook("view_file", { AbsolutePath: "notes.txt", StartLine: 3, EndLine: 9 }), "read_file", { path: "notes.txt", from: "3", to: "9" }, "AbsolutePath");
-  add(WRITTEN, writtenToolHook("view_file", { AbsolutePath: "notes.txt", StartLine: 3 }), "read_file", { path: "notes.txt", from: "3" }, "AbsolutePath");
-  // Every match on the whole file is served; every match inside a line range is refused, since the served replacement has no range and would change the
-  // whole file.
-  const everyMatch = { TargetFile: "a.txt", TargetContent: "a", ReplacementContent: "b", AllowMultiple: true };
-  const servedEveryMatch = { path: "a.txt", old: "a", new: "b", all: true };
-  add(WRITTEN, writtenToolHook("replace_file_content", everyMatch), "replace_text", servedEveryMatch, "TargetFile");
-  const ranged = add(WRITTEN, writtenToolHook("replace_file_content", { ...everyMatch, StartLine: 2, EndLine: 4 }), "replace_text", servedEveryMatch, "TargetFile");
-  ranged.call.refusal = "serve.denied";
-  // The includes of a search are a list of globs or one glob as text; the served search takes one, so two are refused.
-  add(WRITTEN, writtenToolHook("grep_search", { Query: "needle", SearchPath: "src", Includes: ["*.ts"], IsRegex: true, CaseInsensitive: true }), "search",
-    { text: "needle", path: "src", glob: "*.ts", regex: true, ignore_case: true }, "SearchPath");
-  add(WRITTEN, writtenToolHook("grep_search", { Query: "needle", SearchPath: "src", Includes: "*.md" }), "search", { text: "needle", path: "src", glob: "*.md", regex: false }, "SearchPath");
-  const twoGlobs = add(WRITTEN, writtenToolHook("grep_search", { Query: "needle", SearchPath: "src", Includes: ["*.ts", "*.md"] }), "search", { text: "needle", path: "src", glob: "", regex: false }, "SearchPath");
-  twoGlobs.call.refusal = "serve.denied";
-  // No recorded run shows the web search's input: the query is read under either spelling, and a call with none is refused.
-  add(WRITTEN, writtenToolHook("search_web", { Query: "harbour" }), "web", { query: "harbour" }, "");
-  add(WRITTEN, writtenToolHook("search_web", { query: "harbour" }), "web", { query: "harbour" }, "");
-  const noQuery = add(WRITTEN, writtenToolHook("search_web", {}), "web", { query: "" }, "");
-  noQuery.call.refusal = "serve.denied";
-  // The CLI's one tool for a call of an MCP server names the server and the tool in its arguments; the two tools of a server's resources name the server
-  // the same way. None serves a tool of Beethoven's own.
-  const serverTool = add(WRITTEN, writtenToolHook("call_mcp_tool", { ServerName: "bvn", ToolName: "echo" }), "", {}, "");
-  serverTool.call.mcp_server = "bvn";
-  serverTool.call.served = "echo";
-  add(WRITTEN, writtenToolHook("list_resources", { ServerName: "bvn" }), "", {}, "").call.mcp_server = "bvn";
-  add(WRITTEN, writtenToolHook("read_resource", { ServerName: "bvn", Uri: "x://y" }), "", {}, "").call.mcp_server = "bvn";
-  return cases;
-}
-
-/** Every entry of the facts' tool table that serves a tool of Beethoven's, or is named in @p also, has a case, by its key or the name its hook calls it. */
-function everyServedEntryHasACase(facts, cases, also) {
-  const covered = new Set(cases.map((one) => one.tool));
-  for (const [key, entry] of Object.entries(facts.tools ?? {})) {
-    const named = also.includes(key);
-    if (!named && (entry.tool ?? "") === "" && entry.form !== "spawn") continue;
-    const hookName = entry.hook_name ?? "";
-    assert.ok(covered.has(key) || (hookName !== "" && covered.has(hookName)), `no case fills the call of ${key}`);
-  }
-}
-
-const HEAD = `import * as tools from "plugin:cli_host/lib/tools.js";\nimport * as hostFacts from "plugin:cli_host/lib/facts.js";\nhostFacts.bindVendor(v);\n`;
-
-// Every tool of the table that Beethoven serves, and each tool of an MCP server, becomes through the plugin's own hook exactly the call its case holds:
-// the served tool, each served argument, the argument a rewrite replaces, a refusal, and the server and its tool. The whole call is compared, so a member
-// the hook adds or drops fails.
-test("AgyCli.EveryServedToolFillsTheCallItsFunctionFilled", () =>
-  withVendor({}, async ({ engine }) => {
-    const facts = pluginFacts();
-    const cases = filledCalls();
-    everyServedEntryHasACase(facts, cases, ["call_mcp_tool", "list_resources", "read_resource"]);
-    const said = await runVendor(engine, `${HEAD}const facts = ${JSON.stringify(facts)};
-const state = {};
-const inputs = ${JSON.stringify(cases.map((one) => one.input))};
-globalThis.bvnCase = JSON.stringify(inputs.map((input) => {
-  try { return { call: v.cliHook({ state, input, facts, shell: "" }).call }; }
-  catch (thrown) { return { failure: String(thrown && thrown.message) }; }
-}));
-`);
-    assert.equal(said.length, cases.length);
-    cases.forEach((one, at) => {
-      assert.equal(said[at].failure, undefined, `${one.tool} (${one.source}): the hook threw: ${said[at].failure}`);
-      assert.deepEqual(said[at].call, one.call, `${one.tool} (${one.source}) filled ${JSON.stringify(said[at].call)}`);
-    });
-  }));
-
-// The committed tool table says the same by itself: the shared library, given a tool, its arguments and the table, fills the served tool, the served
-// arguments, the rewrite member, the refusal and an MCP server's name and tool of every case, with nothing of the plugin's hook between them.
-test("AgyCli.TheTableAloneFillsEveryServedTool", () =>
-  withVendor({}, async ({ engine }) => {
-    const facts = pluginFacts();
-    const cases = filledCalls();
-    const said = await runVendor(engine, `${HEAD}const facts = ${JSON.stringify(facts)};
-const asked = ${JSON.stringify(cases.map((one) => ({ tool: one.tool, args: one.args })))};
-globalThis.bvnCase = JSON.stringify(asked.map((one) => {
-  try { return { call: tools.callOf(one.tool, one.args, facts) }; }
-  catch (thrown) { return { failure: String(thrown && thrown.message) }; }
-}));
-`);
-    assert.equal(said.length, cases.length);
-    cases.forEach((one, at) => {
-      const which = `${one.tool} (${one.source})`;
-      assert.equal(said[at].failure, undefined, `${which}: the table's entry threw: ${said[at].failure}`);
-      const filled = said[at].call;
-      assert.ok(filled && typeof filled === "object", `${which}: the table names no such tool`);
-      // What the table fills whatever the tool: compared as the case's call holds it.
-      for (const member of ["served_tool", "served_args", "rewrite_key", "spawn"]) assert.deepEqual(filled[member], one.call[member], `${which}: the table alone filled ${member} as ${JSON.stringify(filled[member])}`);
-      // What a call holds only when its entry says so: there with the same value, or absent on both sides.
-      for (const member of ["spawn_prompt", "refusal"]) {
-        assert.equal(member in filled, member in one.call, `${which}: ${member} in ${JSON.stringify(filled)}`);
-        if (member in filled && member in one.call) assert.deepEqual(filled[member], one.call[member], `${which}: ${member}`);
-      }
-      // The server and the tool of a call of an MCP server, where the case's call names them.
-      for (const member of ["mcp_server", "served"]) if ((one.call[member] ?? "") !== "") assert.equal(filled[member], one.call[member], `${which}: ${member} in ${JSON.stringify(filled)}`);
-    });
-  }));

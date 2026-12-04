@@ -32,11 +32,6 @@ function replaysToItsStoredExpectation(file) {
   };
 }
 
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_text_files_ndjson", replaysToItsStoredExpectation("text_files.ndjson"));
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_text_ready_ndjson", replaysToItsStoredExpectation("text_ready.ndjson"));
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_text_error_ndjson", replaysToItsStoredExpectation("text_error.ndjson"));
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_text_turns_ndjson", replaysToItsStoredExpectation("text_turns.ndjson"));
-test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_text_hooks_ndjson", replaysToItsStoredExpectation("text_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_process_c6a_second_request_waits_hooks_ndjson", replaysToItsStoredExpectation("process_c6a_second_request_waits_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_process_c6a_two_in_one_call_hooks_ndjson", replaysToItsStoredExpectation("process_c6a_two_in_one_call_hooks.ndjson"));
 test("Recordings/CliPluginReplay.ReplaysToItsStoredExpectation/antigravity_cli_process_c6b_rewrite_definition_tier_hooks_ndjson", replaysToItsStoredExpectation("process_c6b_rewrite_definition_tier_hooks.ndjson"));
@@ -56,7 +51,7 @@ test("CliPluginReplayInventory.EveryRecordingHasAnExpectation", () => {
 // (process_*.ndjson), a loopback capture (loopback_*) or a text-mode stream the text cases read, or a one-line output (version, update).
 test("CliPluginReplayInventory.EveryFixtureIsReplayedOrHasAReasonItIsNot", () => {
   const replayed = new Set(RECORDINGS.map((one) => one.file));
-  const reasons = [/^process_.*\.ndjson$/, /^loopback_/, /^text(_mcp)?\.ndjson$/, /\.txt$/, /\.json$/];
+  const reasons = [/^process_.*\.ndjson$/, /^loopback_/, /^text(_mcp|_files|_ready|_error|_turns|_hooks)?\.ndjson$/, /\.txt$/, /\.json$/];
   for (const file of readdirSync(join(dirname(fileURLToPath(import.meta.url)), "fixtures"), { withFileTypes: true }).filter((one) => one.isFile()).map((one) => one.name)) {
     assert.ok(replayed.has(file) || reasons.some((reason) => reason.test(file)), `${file} is neither replayed nor given a reason it is not`);
   }

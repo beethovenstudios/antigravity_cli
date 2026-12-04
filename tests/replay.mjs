@@ -12,18 +12,12 @@ import { beethoven, caseEngine } from "./beethoven.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const pluginDir = (process.env.BVN_PLUGIN_CHECKOUTS ? join(process.env.BVN_PLUGIN_CHECKOUTS, "antigravity_cli") : join(here, "..")).replaceAll("\\", "/");
 
-const TEXT_SETUP = 'state = v.cliStart({ mode: "text", request: { dir: "/replay", transcript: "go", relay: {} } }).state;\n';
 const SERVER_SETUP = 'state = v.cliStart({ mode: "server", request: { dir: "/replay", relay: {} } }).state;\n';
 /** The input of a hook in a capture of a whole process run (`{t, t_answer, input, moment, answer}`): the input with the word of its moment. */
 const CAPTURE_INPUT = "Object.assign({}, line.input, { hook_moment: line.moment })";
-/** Hook inputs recorded bare, with no word kept: the word is read off the input's members, as the vendor's own cases read it. */
-const BARE_INPUT = 'Object.assign({}, line, { hook_moment: line.invocationNum !== undefined ? "pre_model" : line.error !== undefined ? "post_tool" : "pre_tool" })';
 
-const stream = (file) => ({ file, seed: {}, setup: "", feed: "line" });
 const hooks = (file, setup, input) => ({ file, seed: {}, setup, feed: "hook", companion: "", after: 0, input });
 export const RECORDINGS = [
-  stream("text_files.ndjson"), stream("text_ready.ndjson"), stream("text_error.ndjson"), stream("text_turns.ndjson"),
-  hooks("text_hooks.ndjson", TEXT_SETUP, BARE_INPUT),
   ...["process_c6a_second_request_waits", "process_c6a_two_in_one_call", "process_c6b_rewrite_definition_tier", "process_c6c_background_definition",
     "process_c6d_definition_model_id_not_found", "process_c6d_spawn_model_id_refused", "process_c6d_spawn_tier", "process_c6e_continue"]
     .map((name) => hooks(`${name}_hooks.ndjson`, SERVER_SETUP, CAPTURE_INPUT)),

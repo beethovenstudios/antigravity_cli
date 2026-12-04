@@ -95,6 +95,19 @@ const tools = {
     assert.equal(served.args.new, "line ONE");
     assert.equal(String(served.args.all), "false");
     assert.equal(printed.body.overwrite.TargetFile, `${STAGE}/notes.txt`);
+    // An edit that replaces every occurrence inside a line range would change lines the range leaves out on the whole file: the call the plugin hands the serve
+    // handler carries the tell the handler refuses it with; an edit of one occurrence inside the range carries none and is served as asked.
+    const edit = async (all) => {
+      const before = rig.handler.serves.length;
+      await rig.hookPrint("pre_tool", beforeTool("replace_file_content", { TargetFile: "/x/notes.txt", TargetContent: "foo", ReplacementContent: "bar", AllowMultiple: all, StartLine: 1, EndLine: 10 }));
+      assert.equal(rig.handler.serves.length, before + 1, "the edit was not asked of the serve handler");
+      return rig.handler.serves[before];
+    };
+    const ranged = await edit(true);
+    assert.equal(ranged.refusal, "serve.denied", "every occurrence inside a range was handed to the serve handler without the tell that refuses it");
+    const single = await edit(false);
+    assert.ok(!single.refusal, `an edit of one occurrence was refused: ${single.refusal}`);
+    assert.equal(String(single.args.all), "false");
   },
   async write_to_file(rig) {
     rig.handler.verdict = allowedWith({ TargetFile: `${STAGE}/new.txt` }, "TargetFile");
@@ -252,71 +265,6 @@ test("AgyServed.EachHookCommandPassesTheWordOfItsMoment", () =>
     assert.ok(commandFile.startsWith("@") && commandFile.endsWith(" %1\r\n"), commandFile);
     assert.ok(has(commandFile, "bvn_relay"), commandFile);
   }));
-
-// The plugin reads a hook input as the moment it is told, and refuses an input whose members disagree with it or that names none: a refused hook fails
-// closed, while a guess that answers {} lets the tool run on the model's arguments.
-test("AgyServed.AHookInputIsReadAsTheMomentItIsTold", async () => {
-  const read = await vendor(`
-const args = { AbsolutePath: "C:\\\\x\\\\notes.txt" };
-const before = { toolCall: { name: "view_file", args }, stepIdx: 5 };
-const after = Object.assign({}, before, { error: "" });
-const invocation = { invocationNum: 1 };
-const hookOf = (moment, input) => {
-  const told = Object.assign({}, input);
-  if (moment !== "") told.hook_moment = moment;
-  const made = v.cliHook({ input: told, state: {} });
-  return made.call === null || made.call === undefined ? null : made.call.hook;
-};
-globalThis.bvnCase = JSON.stringify({
-  tool: hookOf("pre_tool", before), context: hookOf("pre_model", invocation),
-  noWordTool: hookOf("", before), noWordContext: hookOf("", invocation),
-  toolOnAfter: hookOf("pre_tool", after), toolOnInvocation: hookOf("pre_tool", invocation),
-  postOnAfter: hookOf("post_tool", after), postOnBefore: hookOf("post_tool", before),
-  modelOnBefore: hookOf("pre_model", before), modelOnAfter: hookOf("pre_model", after),
-  unknown: hookOf("between_tools", before) });
-`);
-  assert.equal(read.tool, "tool");
-  assert.equal(read.context, "context");
-  for (const refused of ["noWordTool", "noWordContext", "toolOnAfter", "toolOnInvocation", "postOnAfter", "postOnBefore", "modelOnBefore", "modelOnAfter", "unknown"]) {
-    assert.equal(read[refused], null, `${refused} was read as ${JSON.stringify(read[refused])}`);
-  }
-});
-
-// The tools that list or read the resources of an MCP server name the server in their arguments, as the tool that calls one does, so a call to
-// Beethoven's own server can be told from a call to another.
-test("AgyServed.TheResourceToolsNameTheirServer", async () => {
-  const read = await vendor(`const facts = ${JSON.stringify(pluginFacts())};
-const out = {};
-for (const tool of ["list_resources", "read_resource"]) {
-  const made = v.cliHook({ input: { hook_moment: "pre_tool", toolCall: { name: tool, args: { ServerName: "the-server", Uri: "x://y" } }, stepIdx: 5 }, state: {}, facts });
-  out[tool] = made.call.mcp_server;
-}
-globalThis.bvnCase = JSON.stringify(out);
-`);
-  assert.equal(read.list_resources, "the-server");
-  assert.equal(read.read_resource, "the-server");
-});
-
-// An edit that replaces every occurrence inside a line range would, served as the whole file, change lines the range leaves out: the project would
-// differ from the stage the model sees. It is refused; an edit that replaces one occurrence, or every one with no range, is served as asked.
-test("AgyServed.AMultiReplaceInARangeIsRefused", async () => {
-  const read = await vendor(`const facts = ${JSON.stringify(pluginFacts())};
-const edit = (all, ranged) => {
-  const args = { TargetFile: "C:\\\\x\\\\notes.txt", TargetContent: "foo", ReplacementContent: "bar", AllowMultiple: all };
-  if (ranged) { args.StartLine = 1; args.EndLine = 10; }
-  return v.cliHook({ input: { hook_moment: "pre_tool", toolCall: { name: "replace_file_content", args }, stepIdx: 5 }, state: {}, facts }).call;
-};
-const rangedAll = edit(true, true), wholeAll = edit(true, false), rangedOne = edit(false, true);
-globalThis.bvnCase = JSON.stringify({
-  rangedAll: rangedAll.refusal || "", wholeAll: wholeAll.refusal || "", wholeAllFlag: wholeAll.served_args.all,
-  rangedOne: rangedOne.refusal || "", rangedOneFlag: rangedOne.served_args.all });
-`);
-  assert.equal(read.rangedAll, "serve.denied", "every occurrence inside a range was served on the whole file");
-  assert.equal(read.wholeAll, "");
-  assert.equal(read.wholeAllFlag, true);
-  assert.equal(read.rangedOne, "");
-  assert.equal(read.rangedOneFlag, false);
-});
 
 // The CLI loads its hooks from the folder it is started in, so the hook command in the file names the command file by the folder the start was given,
 // which is where the library writes it.

@@ -1,0 +1,26 @@
+# The plugin's exemptions of the banned-word check. Columns, tab-separated:
+#   path    a file, or a directory prefix ending in /
+#   word    the one word this line excuses (case-insensitive)
+#   text    exact text, matched case-sensitively anywhere in the line; only the hits inside it
+#           are excused. Empty: the whole file.
+#   reason  why the text stays
+LICENSE	kind	ANY KIND, either express or	the Apache-2.0 licence's own legal text
+cli.json	ports	random ports of 127.0.0.1	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+cli.json	port	random port at N for HTTP	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+cli.json	port	the port is named	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+cli.json	port	the port is known	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	names the HTTP port ("Language	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	random port at N for HTTP	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	names the port 1.2-2.4	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	the port is known	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	process's port, the close	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	reads it for the port and hands it to cliPort	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'; cliPort is the vendor hook cli_host calls for it
+lib/vendor.js	port	process's own port.	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	// The port the log names	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	The port is the one a line	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	function cliPort(m)	cliPort is the vendor hook cli_host's loopback library calls to read the language server's TCP port from its log
+lib/vendor.js	port	let port = 0;	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	random port at (\d+) for HTTP$	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	port = Number(found[1]);	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	return { port, state: s };	the `port` field of the answer cliPort gives cli_host: a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'
+lib/vendor.js	port	An answer from the port, read	a TCP port: the HTTP port the CLI's language server listens on, named by its log line 'Language server listening on random port at N for HTTP'

@@ -7,6 +7,8 @@
         "web_antigravity_cli__models_on": "Modelle, die Antigravity beantwortet",
         "web_antigravity_cli__models_on_help": "Nur für ein angehaktes Modell wird eine Route angelegt. Zunächst sind die Gemini-Modelle angehakt; die Claude- und GPT-Modelle beginnen nicht angehakt. Ein Modell, das später neu erscheint, beginnt nicht angehakt. Ihre eigenen Routen bleiben erhalten, egal was angehakt ist.",
         "web_antigravity_cli__allow_pay_as_you_go": "Nutzungsabhängige Abrechnung erlauben",
-        "web_antigravity_cli__allow_pay_as_you_go_help": "Ein Modell nutzen, dessen Tarif abgelaufen ist, abgerechnet pro Nutzung. Aus: Ein Modell mit abgelaufenem Tarif wird nicht angeboten. Gilt ab dem nächsten Laden."
+        "web_antigravity_cli__allow_pay_as_you_go_help": "Ein Modell nutzen, dessen Tarif abgelaufen ist, abgerechnet pro Nutzung. Aus: Ein Modell mit abgelaufenem Tarif wird nicht angeboten. Gilt ab dem nächsten Laden.",
+        "web_antigravity_cli__display_name": "Antigravity",
+        "web_antigravity_cli__notice": "Diese CLI speichert das Protokoll jeder Unterhaltung in Ihrem Home-Ordner, unter ~/.gemini/antigravity-cli/brain/, und hat keinen Schalter, um das abzustellen. Eigene Hooks von Ihnen in ~/.gemini/config/hooks.json laufen nach denen von Beethoven und haben bei jedem Aufruf das letzte Wort."
     }
 }

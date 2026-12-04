@@ -7,6 +7,8 @@
         "web_antigravity_cli__models_on": "Modèles auxquels répond Antigravity",
         "web_antigravity_cli__models_on_help": "Une route n'est créée que pour un modèle coché. Les modèles Gemini sont cochés au départ ; les modèles Claude et GPT démarrent décochés. Un modèle qui apparaît plus tard démarre décoché. Vos propres routes sont conservées quoi qu'il soit coché.",
         "web_antigravity_cli__allow_pay_as_you_go": "Autoriser le paiement à l'usage",
-        "web_antigravity_cli__allow_pay_as_you_go_help": "Utiliser un modèle dont l'abonnement a expiré, facturé à l'usage. Désactivé : un modèle dont l'abonnement a expiré n'est pas proposé. Pris en compte dès le prochain chargement."
+        "web_antigravity_cli__allow_pay_as_you_go_help": "Utiliser un modèle dont l'abonnement a expiré, facturé à l'usage. Désactivé : un modèle dont l'abonnement a expiré n'est pas proposé. Pris en compte dès le prochain chargement.",
+        "web_antigravity_cli__display_name": "Antigravity",
+        "web_antigravity_cli__notice": "Cette CLI conserve la transcription de chaque conversation dans votre dossier personnel, sous ~/.gemini/antigravity-cli/brain/, et n'a aucun réglage pour le désactiver. Vos propres hooks dans ~/.gemini/config/hooks.json s'exécutent après ceux de Beethoven et ont le dernier mot sur chaque appel."
     }
 }

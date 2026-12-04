@@ -7,6 +7,8 @@
         "web_antigravity_cli__models_on": "Modelos a que o Antigravity responde",
         "web_antigravity_cli__models_on_help": "Só é criada uma rota para um modelo marcado. No início estão marcados os modelos Gemini; os modelos Claude e GPT começam sem marca. Um modelo que surja mais tarde começa sem marca. As suas próprias rotas mantêm-se, seja o que for que esteja marcado.",
         "web_antigravity_cli__allow_pay_as_you_go": "Permitir pagamento por uso",
-        "web_antigravity_cli__allow_pay_as_you_go_help": "Usar um modelo cujo plano expirou, cobrado por uso. Desligado: um modelo cujo plano expirou não é oferecido. Vale a partir do próximo carregamento."
+        "web_antigravity_cli__allow_pay_as_you_go_help": "Usar um modelo cujo plano expirou, cobrado por uso. Desligado: um modelo cujo plano expirou não é oferecido. Vale a partir do próximo carregamento.",
+        "web_antigravity_cli__display_name": "Antigravity",
+        "web_antigravity_cli__notice": "Esta CLI guarda a transcrição de cada conversa na sua pasta pessoal, em ~/.gemini/antigravity-cli/brain/, e não tem nenhum interruptor para desativar isso. Os hooks que você tiver em ~/.gemini/config/hooks.json são executados depois dos do Beethoven e têm a última palavra sobre cada chamada."
     }
 }

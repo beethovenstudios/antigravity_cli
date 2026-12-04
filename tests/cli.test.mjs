@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { ID, manifest, pluginDir, pluginFacts, pluginJson, pluginText, runVendor, withAgy as withVendor } from "./harness.mjs";
@@ -15,6 +15,13 @@ import { fixtureText, recordedJson, sharedNames, textModeOnly, withAgy } from ".
 import { KPORT, at, eventsOf, findHook, headerOf, hookCommandOf, l2Hook, l2Turn, message, messageText, momentOf, playTextStream, recordedLines, recordedObjects, textAt, uriOf, withLoop } from "./loopback.mjs";
 
 const has = (whole, part) => String(whole).includes(part);
+
+/** Every language folder of the plugin's packs, each with what its web.json holds under the key (undefined: the key is missing). */
+const packWords = (key) => readdirSync(join(pluginDir, "localization")).map((lang) => [lang, JSON.parse(readFileSync(join(pluginDir, "localization", lang, "web.json"), "utf8")).web?.[key]]);
+const NOTICE_KEY = `web_${ID}__notice`;
+const NAME_KEY = `web_${ID}__display_name`;
+/** The English words of one key of the plugin's pack. */
+const englishWords = (key) => packWords(key).find(([lang]) => lang === "en")[1];
 
 // ---- the plugin on the library ----------------------------------------------------------------------------------------------------------
 
@@ -134,8 +141,9 @@ test("AgyCli.ItsAccountOffersNeitherLoginNorInstallNorRefreshNorImport", () =>
     assert.equal(status.login, false, "the account offers a login");
     assert.equal(status.install, false, "the account offers an install");
     assert.equal(status.refresh, false, "the account offers a refresh");
-    assert.equal(status.display_name, "Antigravity");
-    assert.equal(status.notice, facts.notice);
+    assert.equal(status.display_name, NAME_KEY);
+    assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(englishWords(NAME_KEY), "Antigravity");
     const question = (await rig.engine.ask("account", "install_argv", {})).body;
     assert.ok(!(question.argv?.length > 0), "the plugin gave an install command");
     for (const route of await rig.routes()) {
@@ -193,7 +201,8 @@ test("AgyCli.ItsBlockCoversWhatItsAgentsDifferIn", () => {
 test("AgyCli.TheNoticeNamesTheUsersGlobalHooks", () =>
   withAgy({}, async (rig) => {
     const status = (await rig.engine.ask("account", "status", {})).body;
-    for (const word of ["~/.gemini/config/hooks.json", "last word", "transcript", "~/.gemini/antigravity-cli/brain/"]) assert.ok(status.notice.includes(word), `${word}: ${status.notice}`);
+    for (const word of ["~/.gemini/config/hooks.json", "last word", "transcript", "~/.gemini/antigravity-cli/brain/"]) assert.ok(englishWords(NOTICE_KEY)?.includes(word), `${word}: ${englishWords(NOTICE_KEY)}`);
+    assert.equal(status.notice[0].key, NOTICE_KEY);
     assert.ok("notice.global_hooks" in pluginFacts().sources, "sources does not say where the global hooks were seen");
   }));
 
@@ -977,8 +986,12 @@ test("AgyCli.TheManifestSaysTheEffortIsInTheIdAndDeclaresItsNotice", () =>
     for (const entry of facts.models) {
       assert.ok(Object.values(facts.effort_in_model_id).some((tail) => entry.id.length > tail.length && entry.id.endsWith(tail)), `${entry.id} carries no effort suffix`);
     }
-    assert.ok(has(facts.notice, "transcript"), facts.notice);
-    assert.ok(has(facts.notice, "~/.gemini/antigravity-cli/brain/"), facts.notice);
+    assert.equal(facts.notice, true);
+    for (const [lang, text] of packWords(NOTICE_KEY)) {
+      assert.ok(typeof text === "string" && has(text, "~/.gemini/antigravity-cli/brain/"), `${lang}: ${text}`);
+    }
+    assert.ok(has(englishWords(NOTICE_KEY), "transcript"), englishWords(NOTICE_KEY));
+    for (const [lang, text] of packWords(NAME_KEY)) assert.ok(typeof text === "string" && text.length > 0, `${lang} pack holds no display name`);
 
     rig.srv.giveIds(["UUID-02"]);
     const picks = [["claude-opus-5-5-high", "medium", "claude-opus-5-5-medium"], ["gemini-4-argon-medium", "low", "gemini-4-argon-low"], ["gpt-oss-120b-medium", "high", "gpt-oss-120b-medium"]];

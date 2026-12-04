@@ -7,6 +7,8 @@
         "web_antigravity_cli__models_on": "Models Antigravity answers",
         "web_antigravity_cli__models_on_help": "A route is made only for a ticked model. The Gemini models are ticked at first; the Claude and GPT models start unticked. A model that first appears later starts unticked. Your own routes are kept whatever is ticked.",
         "web_antigravity_cli__allow_pay_as_you_go": "Allow pay as you go",
-        "web_antigravity_cli__allow_pay_as_you_go_help": "Use a model whose plan has lapsed, billed per use. Off: a model whose plan lapsed is not offered. Takes effect from the next load."
+        "web_antigravity_cli__allow_pay_as_you_go_help": "Use a model whose plan has lapsed, billed per use. Off: a model whose plan lapsed is not offered. Takes effect from the next load.",
+        "web_antigravity_cli__display_name": "Antigravity",
+        "web_antigravity_cli__notice": "This CLI keeps every conversation's transcript under your home folder, in ~/.gemini/antigravity-cli/brain/, and has no switch to turn that off. Any hooks of your own in ~/.gemini/config/hooks.json run after Beethoven's and have the last word over every call."
     }
 }

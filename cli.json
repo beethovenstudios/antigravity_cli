@@ -9,7 +9,7 @@
   "update_args": ["update"],
   "update_auto": true,
   "search_dirs": { "windows": ["%LOCALAPPDATA%\\agy\\bin"] },
-  "notice": "This CLI keeps every conversation's transcript under your home folder, in ~/.gemini/antigravity-cli/brain/, and has no switch to turn that off. Any hooks of your own in ~/.gemini/config/hooks.json run after Beethoven's and have the last word over every call.",
+  "notice": true,
   "effort_in_model_id": { "low": "-low", "medium": "-medium", "high": "-high" },
   "login_args": [],
   "status_args": [],

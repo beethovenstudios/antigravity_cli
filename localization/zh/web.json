@@ -7,6 +7,8 @@
         "web_antigravity_cli__models_on": "Antigravity 响应的模型",
         "web_antigravity_cli__models_on_help": "只为已勾选的模型创建路由。起初勾选的是 Gemini 模型；Claude 和 GPT 模型起初未勾选。之后才出现的模型起初未勾选。无论勾选什么，您自己的路由都会保留。",
         "web_antigravity_cli__allow_pay_as_you_go": "允许按量付费",
-        "web_antigravity_cli__allow_pay_as_you_go_help": "使用套餐已失效的模型，按用量计费。关闭时，套餐已失效的模型不会提供。下次加载起生效。"
+        "web_antigravity_cli__allow_pay_as_you_go_help": "使用套餐已失效的模型，按用量计费。关闭时，套餐已失效的模型不会提供。下次加载起生效。",
+        "web_antigravity_cli__display_name": "Antigravity",
+        "web_antigravity_cli__notice": "此 CLI 会把每次对话的记录保存在您的主文件夹中的 ~/.gemini/antigravity-cli/brain/ 下，并且没有关闭它的开关。您在 ~/.gemini/config/hooks.json 中自己的钩子会在 Beethoven 的钩子之后运行，并对每次调用拥有最终决定权。"
     }
 }

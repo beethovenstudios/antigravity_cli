@@ -7,6 +7,8 @@
         "web_antigravity_cli__models_on": "Antigravity が応答するモデル",
         "web_antigravity_cli__models_on_help": "ルートはチェックされたモデルにだけ作られます。最初は Gemini のモデルがチェックされ、Claude と GPT のモデルはチェックなしで始まります。後から現れたモデルはチェックなしで始まります。独自のルートは、チェックに関係なく保持されます。",
         "web_antigravity_cli__allow_pay_as_you_go": "従量課金を許可",
-        "web_antigravity_cli__allow_pay_as_you_go_help": "プランが失効したモデルを従量課金で使います。オフの場合、プランが失効したモデルは提供されません。次回の読み込みから反映されます。"
+        "web_antigravity_cli__allow_pay_as_you_go_help": "プランが失効したモデルを従量課金で使います。オフの場合、プランが失効したモデルは提供されません。次回の読み込みから反映されます。",
+        "web_antigravity_cli__display_name": "Antigravity",
+        "web_antigravity_cli__notice": "この CLI はすべての会話の記録をホームフォルダーの ~/.gemini/antigravity-cli/brain/ に保存し、それを止めるスイッチはありません。~/.gemini/config/hooks.json にあるご自身のフックは Beethoven のフックの後に実行され、すべての呼び出しで最終的な決定権を持ちます。"
     }
 }

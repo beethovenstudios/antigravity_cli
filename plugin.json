@@ -23,6 +23,7 @@
     "relay": {},
     "serve": {},
     "clock": {},
+    "events": { "hears": ["engine.role_routes"] },
     "usage": {},
     "config": {},
     "prompts": {},

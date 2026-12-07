@@ -49,7 +49,7 @@ export async function withAgy(options, body) {
   const rig = {
     engine, vendor, servers, id: vendor.id,
     post(text, extra = {}) {
-      const call = engine.post(turn(vendor, text, { model: "gemini-3.8-flash-high", ...extra }));
+      const call = engine.post(turn(vendor, text, { model: "gemini-4-hydrogen-high", ...extra }));
       call.catch(() => {});
       return call;
     },

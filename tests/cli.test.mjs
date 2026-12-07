@@ -336,7 +336,7 @@ test("AgyCli.TwoConversationsAtOnceEachReadTheirOwnTurn", () =>
     const server = rig.srv;
     server.giveIds(["UUID-02", "UUID-08"]);
     const a = await rig.sendAndOpen({ system: "read the fruit", text: "fruit", route: "route_a" }, 1);
-    const b = await rig.sendAndOpen({ system: "read the tree", text: "tree", model: "gemini-3.8-flash-medium", route: "route_b" }, 2);
+    const b = await rig.sendAndOpen({ system: "read the tree", text: "tree", model: "gemini-4-hydrogen-medium", route: "route_b" }, 2);
     const starts = server.starts();
     assert.equal(starts.length, 2);
     assert.equal(at(starts[0], ["customAgentSpec", "agentConfig", "model"]), "MODEL_PLACEHOLDER_M320");
@@ -529,9 +529,9 @@ test("AgyCli.ARoleEffortPicksTheModelIdOfThatEffort", () =>
   withLoop({}, async (rig) => {
     // UUID-03 is the CLI's own conversation in the recording, so no started conversation is given it.
     rig.srv.giveIds(["UUID-01", "UUID-02", "UUID-04", "UUID-05"]);
-    // The recorded table: gemini-3.8-flash-high is M318, -medium M319 and -low M320.
-    const asked = [["gemini-3.8-flash-high", "low", "MODEL_PLACEHOLDER_M320"], ["gemini-3.8-flash-low", "medium", "MODEL_PLACEHOLDER_M319"],
-      ["gemini-3.8-flash-medium", "high", "MODEL_PLACEHOLDER_M318"], ["gemini-3.8-flash-medium", "", "MODEL_PLACEHOLDER_M319"]];
+    // The recorded table: gemini-4-hydrogen-high is M318, -medium M319 and -low M320.
+    const asked = [["gemini-4-hydrogen-high", "low", "MODEL_PLACEHOLDER_M320"], ["gemini-4-hydrogen-low", "medium", "MODEL_PLACEHOLDER_M319"],
+      ["gemini-4-hydrogen-medium", "high", "MODEL_PLACEHOLDER_M318"], ["gemini-4-hydrogen-medium", "", "MODEL_PLACEHOLDER_M319"]];
     let nth = 0;
     for (const [model, effort, enumOf] of asked) {
       nth += 1;
@@ -548,11 +548,11 @@ test("AgyCli.ARoleEffortPicksTheModelIdOfThatEffort", () =>
 test("AgyCli.ARoleEffortOnTheRouteBindingPicksTheModelIdOfThatEffort", () =>
   withLoop({}, async (rig) => {
     rig.srv.giveIds(["UUID-02"]);
-    await rig.sendAndOpen({ model: "gemini-3.8-flash-low", role: "file_worker", effort: "medium" }, 1);
+    await rig.sendAndOpen({ model: "gemini-4-hydrogen-low", role: "file_worker", effort: "medium" }, 1);
     const args = rig.spawnedAll[0].argv;
     const model = args.indexOf("--model");
     assert.notEqual(model, -1, "the process was started on no model");
-    assert.equal(args[model + 1], "gemini-3.8-flash-medium", "the process was started on another effort's id");
+    assert.equal(args[model + 1], "gemini-4-hydrogen-medium", "the process was started on another effort's id");
     const starts = rig.srv.starts();
     assert.equal(starts.length, 1);
     assert.equal(at(starts[0], ["customAgentSpec", "agentConfig", "model"]), "MODEL_PLACEHOLDER_M319");
@@ -643,13 +643,13 @@ test("AgyCli.ASessionWorksInItsOwnFolder", () =>
   }));
 
 // The effort of a model is in its id: the facts say so and every id of the table carries its suffix, with the notice that tells the user where the CLI
-// keeps its transcripts. The id each effort picks is the one the server is asked to start: the recorded server's table lists the Flash ids and
-// gpt-oss-120b-medium, so a model it does not list is refused in words that name the id the library chose.
+// keeps its transcripts (an orchestrator's id has none: it has no effort). The id each effort picks is the one the server is asked to start: the recorded server's
+// table lists the Hydrogen ids, so a model it does not list is refused in words that name the id the library chose.
 test("AgyCli.TheManifestSaysTheEffortIsInTheIdAndDeclaresItsNotice", () =>
   withLoop({}, async (rig) => {
     const facts = pluginFacts();
-    assert.deepEqual(facts.effort_in_model_id, { low: "-low", medium: "-medium", high: "-high" });
-    for (const entry of facts.models) {
+    assert.deepEqual(facts.effort_in_model_id, { low: "-low", medium: "-medium", high: "-high", xhigh: "-xhigh" });
+    for (const entry of facts.models.filter((one) => !one.id.startsWith("gemini-pro-orchestrator"))) {
       assert.ok(Object.values(facts.effort_in_model_id).some((tail) => entry.id.length > tail.length && entry.id.endsWith(tail)), `${entry.id} carries no effort suffix`);
     }
     assert.equal(facts.notice, true);
@@ -660,11 +660,11 @@ test("AgyCli.TheManifestSaysTheEffortIsInTheIdAndDeclaresItsNotice", () =>
     for (const [lang, text] of packWords(NAME_KEY)) assert.ok(typeof text === "string" && text.length > 0, `${lang} pack holds no display name`);
 
     rig.srv.giveIds(["UUID-02"]);
-    const picks = [["claude-opus-5-5-high", "medium", "claude-opus-5-5-medium"], ["gemini-4-argon-medium", "low", "gemini-4-argon-low"], ["gpt-oss-120b-medium", "high", "gpt-oss-120b-medium"]];
+    const picks = [["claude-opus-5-5-high", "medium", "claude-opus-5-5-medium"], ["gemini-4-neon-medium", "low", "gemini-4-neon-medium"], ["gemini-4-hydrogen-medium", "high", "gemini-4-hydrogen-high"]];
     const calls = picks.map(([model, effort, id]) => rig.send({ model, effort, route: `route_${id}` }));
     await rig.up(0);
-    // The first two ids are not in the table, so their calls end refused; the third id is in it (as the one id of its model, so an effort asked of it leaves it
-    // as it is), so its conversation is started and runs on: it ends with the case.
+    // The first two ids are not in the recorded server's table, so their calls end refused; the third is in it (the effort asked picks its id), so its
+    // conversation is started and runs on: it ends with the case.
     assert.ok(await rig.drive(() => calls[0].done() && calls[1].done() && rig.srv.acted("StartCascade") >= 1));
     picks.slice(0, 2).forEach(([model, , id], at) => {
       assert.notEqual(calls[at].error(), "", model);
@@ -672,7 +672,7 @@ test("AgyCli.TheManifestSaysTheEffortIsInTheIdAndDeclaresItsNotice", () =>
     });
     assert.equal(calls[2].done(), false, "a model the table offers was refused");
     assert.equal(rig.srv.acted("StartCascade"), 1);
-    assert.equal(at(rig.srv.lastObject("StartCascade"), ["customAgentSpec", "agentConfig", "model"]), "MODEL_OPENAI_GPT_OSS_120B_MEDIUM", "the effort changed the id of a model that has one");
+    assert.equal(at(rig.srv.lastObject("StartCascade"), ["customAgentSpec", "agentConfig", "model"]), "MODEL_PLACEHOLDER_M318", "the effort did not pick the id of the model");
   }));
 
 // ---- the text mode and the reader ----------------------------------------------------------------------------------------------------
@@ -721,7 +721,7 @@ test("AgyCli.ServedStartArgs", () =>
     // The writer thread closes stdin after the queued prompt, so a closed stdin means the line is written.
     await child.awaitStdin((one) => one.stdinClosed);
     // The prompt comes last as the value of -p, which is empty: the prompt itself rides stdin.
-    assert.deepEqual(child.argv, textArgs("gemini-3.8-flash-low"));
+    assert.deepEqual(child.argv, textArgs("gemini-4-hydrogen-low"));
     for (const gone of ["--dangerously-skip-permissions", "--mode", "--sandbox", "--tools", "--pure", "--bare"]) assert.ok(!child.argv.includes(gone), gone);
     const written = child.lines();
     assert.equal(written.length, 1, "the prompt is not one stream-json line on stdin");
@@ -784,7 +784,7 @@ test("AgyCli.ServedStartArgsAnEffortIsInTheModelId", () =>
   withText({}, async (rig) => {
     rig.send({ effort: "high" });
     const child = await rig.child(0);
-    assert.deepEqual(child.argv, textArgs("gemini-3.8-flash-high"));
+    assert.deepEqual(child.argv, textArgs("gemini-4-hydrogen-high"));
     assert.ok(!child.argv.includes("--effort"));
   }));
 

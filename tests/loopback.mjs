@@ -19,7 +19,7 @@ export const NEEDED = ["GetCascadeModelConfigData", "GetAllCascadeTrajectories",
 export const WRITING = ["StartCascade", "SendUserCascadeMessage", "CancelCascadeInvocation"];
 export const RUNNING = "CASCADE_RUN_STATUS_RUNNING";
 export const IDLE = "CASCADE_RUN_STATUS_IDLE";
-export const MODEL = "gemini-3.8-flash-low";
+export const MODEL = "gemini-4-hydrogen-low";
 
 const json = (name) => JSON.parse(fixtureText(name));
 const clone = (value) => JSON.parse(JSON.stringify(value));

@@ -8,7 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { ID, manifest, pluginDir, pluginFacts, runVendor, withAgy as withVendor } from "./harness.mjs";
+import { ID, manifest, pluginDir, pluginFacts, recording, runVendor, withAgy as withVendor } from "./harness.mjs";
 import { recordedJson, sharedNames, withAgy } from "./rig.mjs";
 import { at } from "./loopback.mjs";
 
@@ -55,19 +55,17 @@ test("AgyCli.TheProductPluginStartsOnTheLibraryAndProvidesEverySlot", () =>
     assert.equal(typeof (await engine.ask("account", "status", {})).body.login, "boolean", "antigravity_cli provides no account");
   }));
 
-// The table holds the thirteen models agy lists, in the order of the old manifest; the six Gemini ids start on and the Claude and GPT ids start off.
-// Ticked models bring one route a name, from the first id of the name that is on.
+// The table holds the twenty models agy lists (as recorded in tests/fixtures/models.txt); only the four Gemini 4 Hydrogen ids start on, and the ticked ids
+// bring one route a name, from the first id of the name that is on.
 test("AgyCli.ItsTableTicksItsGeminiModelsOnly", () =>
   withAgy({}, async (rig) => {
     const facts = pluginFacts();
-    const ids = ["gemini-4-argon-low", "gemini-4-argon-medium", "gemini-4-argon-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-3.8-flash-high",
-      "claude-opus-5-5-low", "claude-opus-5-5-medium", "claude-opus-5-5-high", "claude-sonnet-5-5-low", "claude-sonnet-5-5-medium", "claude-sonnet-5-5-high", "gpt-oss-120b-medium"];
-    assert.deepEqual(facts.models.map((one) => one.id), ids);
-    facts.models.forEach((one, at) => assert.equal(one.on === true, at < 6, `${one.id}: only the six Gemini ids start on`));
+    assert.deepEqual(facts.models.map((one) => one.id).sort(), [...LISTED_IDS].sort());
+    for (const one of facts.models) assert.equal(one.on === true, one.id.startsWith("gemini-4-hydrogen-"), `${one.id}: only the Hydrogen ids start on`);
     assert.ok(!("model_names" in facts), "the table holds the names; a second list would hold each id twice");
     const routes = await rig.routes();
-    assert.equal(routes.length, 2, "the six ticked ids bring one route a shared name");
-    const expected = [["gemini-4-argon", "gemini-4-argon-low"], ["gemini-3.8-flash", "gemini-3.8-flash-low"]];
+    assert.equal(routes.length, 1, "the four ticked ids bring one route a shared name");
+    const expected = [["gemini-4-hydrogen", "gemini-4-hydrogen-low"]];
     for (const [name, model] of expected) {
       const route = routes.find((one) => one.model === model);
       assert.ok(route, `no route for ${model}`);
@@ -88,28 +86,27 @@ test("AgyCli.ItsModelNamesAreSharedNames", () =>
   withAgy({}, async ({ engine }) => {
     const names = sharedNames(engine.installedFile("config/models.ini"));
     assert.ok(names.size > 0, "no shared model name was read from the installed models.ini");
-    const expected = {
-      "gemini-4-argon-low": "gemini-4-argon", "gemini-4-argon-medium": "gemini-4-argon", "gemini-4-argon-high": "gemini-4-argon",
-      "gemini-3.8-flash-low": "gemini-3.8-flash", "gemini-3.8-flash-medium": "gemini-3.8-flash", "gemini-3.8-flash-high": "gemini-3.8-flash",
-      "claude-opus-5-5-low": "claude-opus-5.5", "claude-opus-5-5-medium": "claude-opus-5.5", "claude-opus-5-5-high": "claude-opus-5.5",
-      "claude-sonnet-5-5-low": "claude-sonnet-5.5", "claude-sonnet-5-5-medium": "claude-sonnet-5.5", "claude-sonnet-5-5-high": "claude-sonnet-5.5",
-      "gpt-oss-120b-medium": "gpt-oss-120b",
-    };
+    const expected = {};
+    for (const id of LISTED_IDS) {
+      if (id.startsWith("gemini-4-hydrogen-")) expected[id] = "gemini-4-hydrogen";
+      else if (id.startsWith("claude-opus-5-5-")) expected[id] = "claude-opus-5.5";
+      else if (id.startsWith("claude-sonnet-5-5-")) expected[id] = "claude-sonnet-5.5";
+      else expected[id] = undefined; // no models.ini section for it yet: the refreshed list gives it its name
+    }
     const given = Object.fromEntries(pluginFacts().models.map((one) => [one.id, one.name]));
     assert.deepEqual(given, expected);
-    for (const [id, shared] of Object.entries(given)) assert.ok(names.has(shared), `${id} names '${shared}', which models.ini does not hold`);
+    for (const [id, shared] of Object.entries(given).filter(([, one]) => one !== undefined)) assert.ok(names.has(shared), `${id} names '${shared}', which models.ini does not hold`);
   }));
 
-// The account offers neither a login (the CLI has no login command; sign in once by hand), an install (no command for any platform), a refresh (no
-// command lists its models) nor an import (no route is served at an address of the CLI's own); the panel shows the CLI's name and its notice.
-test("AgyCli.ItsAccountOffersNeitherLoginNorInstallNorRefreshNorImport", () =>
-  withAgy({ settings: { routes: [{ register: "mine", model: "gemini-3.8-flash-high", base_url: "http://127.0.0.1:1/v1" }] } }, async (rig) => {
+// The account offers neither a login (the CLI has no login command; sign in once by hand), an install (no command for any platform) nor an import (no route is served at an address of the CLI's own); the panel shows the CLI's name and its notice.
+test("AgyCli.ItsAccountOffersNeitherLoginNorInstallNorImportButARefresh", () =>
+  withAgy({ settings: { routes: [{ register: "mine", model: "gemini-4-hydrogen-high", base_url: "http://127.0.0.1:1/v1" }] } }, async (rig) => {
     const facts = pluginFacts();
-    for (const args of ["login_args", "status_args", "list_models_args", "usage_args"]) assert.deepEqual(facts[args] ?? [], [], `the facts name a command for ${args}`);
+    for (const args of ["login_args", "status_args", "usage_args"]) assert.deepEqual(facts[args] ?? [], [], `the facts name a command for ${args}`);
     const status = (await rig.engine.ask("account", "status", {})).body;
     assert.equal(status.login, false, "the account offers a login");
     assert.equal(status.install, false, "the account offers an install");
-    assert.equal(status.refresh, false, "the account offers a refresh");
+    assert.equal(status.refresh, true, "the account offers no refresh: agy models lists its models");
     assert.equal(status.display_name, NAME_KEY);
     assert.equal(status.notice[0].key, NOTICE_KEY);
     assert.equal(status.recorded_version, "1.5.12", "the account does not say the version its facts were recorded on");
@@ -194,4 +191,46 @@ test("AgyCli.TableCoversTheInit", () =>
     }
     assert.equal(listed.length, 9);
     for (const tool of listed) { assert.ok(tool in tools, tool); assert.notEqual(tools[tool].form, "deny", `${tool} is listed to the model and refused at the hook`); }
+  }));
+
+// ---- the models the program lists ----
+
+/** The ids and labels of `agy models`, recorded verbatim (its stdout; the "Fetching available models..." line goes to stderr). */
+const LISTING = recording("models.txt");
+const LISTED_IDS = LISTING.split(/\r?\n/).filter((line) => line !== "").map((line) => line.split("\t")[0]);
+
+// The plugin's models are the program's own listing: the facts name the command that prints it and the efforts its ids end with, so a model the CLI
+// drops or adds is read at the next refresh and not kept by hand.
+test("AgyCli.ItsModelsAreReadFromTheProgramsOwnListing", () =>
+  withAgy({}, async () => {
+    const facts = pluginFacts();
+    assert.equal(LISTED_IDS.length, 20, "the recorded listing is missing or not agy's");
+    assert.deepEqual(facts.list_models_args, ["models"]);
+    assert.equal(facts.effort_in_model_id.xhigh, "-xhigh", "the CLI lists ids that end in -xhigh");
+    assert.equal(typeof facts.sources?.list_models_args, "string", "no source sentence for list_models_args");
+  }));
+
+// The reader turns each `<id><TAB><label>` line into a model whose id is what --model takes and whose name is the id without its effort suffix (an id with
+// none is its own name); a line that is no model is left out, and a command that failed answers no model.
+test("AgyCli.TheListingTheProgramPrintsReadsToItsModels", () =>
+  withAgy({}, async ({ engine }) => {
+    const read = async (stdout, exit) => (await runVendor(engine, `globalThis.bvnCase = JSON.stringify(v.cliModels({ stdout: ${JSON.stringify(stdout)}, exit_code: ${exit} }));`)).models;
+    const models = await read(LISTING, 0);
+    assert.deepEqual(models.map((one) => one.id), LISTED_IDS);
+    const nameOf = (id) => models.find((one) => one.id === id)?.name;
+    assert.equal(nameOf("gemini-4-hydrogen-low"), "gemini-4-hydrogen");
+    assert.equal(nameOf("gemini-4-hydrogen-xhigh"), "gemini-4-hydrogen");
+    assert.equal(nameOf("claude-sonnet-5-5-medium"), "claude-sonnet-5-5");
+    assert.equal(nameOf("gemini-pro-orchestrator-argon"), "gemini-pro-orchestrator-argon");
+    const withHeader = await read("Fetching available models...\n" + LISTING, 0);
+    assert.equal(withHeader.length, LISTED_IDS.length, "a header line was read as a model");
+    assert.deepEqual(await read(LISTING, 1), [], "a failed command listed models");
+    assert.deepEqual(await read("", 0), []);
+  }));
+
+// The table kept for the first load before a refresh is the program's own listing as recorded: no id it names is one the CLI refuses.
+test("AgyCli.ItsTableOffersNoModelTheProgramDropped", () =>
+  withAgy({}, async () => {
+    const dropped = pluginFacts().models.map((one) => one.id).filter((id) => !LISTED_IDS.includes(id));
+    assert.deepEqual(dropped, [], "the table names models the program no longer lists");
   }));

@@ -234,3 +234,30 @@ test("AgyCli.ItsTableOffersNoModelTheProgramDropped", () =>
     const dropped = pluginFacts().models.map((one) => one.id).filter((id) => !LISTED_IDS.includes(id));
     assert.deepEqual(dropped, [], "the table names models the program no longer lists");
   }));
+
+
+// The reader keeps what the line says of the model: the label after the tab, and every listed line is usable (the plugin has no filter of its own).
+test("AgyCli.TheListingKeepsTheLabelAndMarksEveryLineUsable", () =>
+  withAgy({}, async ({ engine }) => {
+    const read = async (stdout) => (await runVendor(engine, `globalThis.bvnCase = JSON.stringify(v.cliModels({ stdout: ${JSON.stringify(stdout)}, exit_code: 0 }));`)).models;
+    const models = await read("gemini-4-neon-high\tGemini 4 Neon (High)\nclaude-sonnet-5-5-medium\tClaude Sonnet 5.5 (Medium)\nno-label\t\n");
+    assert.deepEqual(models.map((one) => one.id), ["gemini-4-neon-high", "claude-sonnet-5-5-medium", "no-label"]);
+    assert.equal(models[0].label, "Gemini 4 Neon (High)");
+    assert.equal(models[1].label, "Claude Sonnet 5.5 (Medium)");
+    assert.equal(models[2].label, undefined, "an empty label was kept");
+    for (const one of models) {
+      assert.equal(one.usable, true, `${one.id} is not marked usable`);
+    }
+    const recorded = await read(LISTING);
+    assert.equal(recorded.length, LISTED_IDS.length);
+    assert.ok(recorded.every((one) => typeof one.label === "string" && one.label !== ""), "a recorded line lost its label");
+  }));
+
+// The plugin says what its models do, and that its list is not declared complete: what `agy models` prints may depend on the account's tier.
+test("AgyCli.ItsFactsDeclareTheListingsTasksAndThatItIsNotComplete", () =>
+  withAgy({}, async () => {
+    const facts = pluginFacts();
+    assert.deepEqual(facts.listing_tasks, ["text-generation"]);
+    assert.equal(facts.listing_complete, false);
+    assert.equal(typeof facts.sources?.listing_complete, "string", "no source sentence for listing_complete");
+  }));

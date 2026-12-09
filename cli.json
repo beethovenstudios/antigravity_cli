@@ -14,6 +14,8 @@
   "login_args": [],
   "status_args": [],
   "list_models_args": ["models"],
+  "listing_tasks": ["text-generation"],
+  "listing_complete": false,
   "usage_args": [],
   "plans": [
     { "id": "TEAMS_TIER_PRO", "name": "Pro" },
@@ -167,6 +169,8 @@
     "status_args": "the CLI has no status command",
     "models": "the fallback table before a first refresh, kept to the listing of `agy models` on agy 1.5.25 (tests/fixtures/models.txt): one line per model, `<id><TAB><label>`, the effort written into each id. An id names one version of one model, so its name is the versioned shared name; the effort suffix of an id is not part of the shared name. Only the Gemini 4 Hydrogen ids start on; the person turns any other on in Settings",
     "list_models_args": "`agy models` run on 2026-12-07 on agy 1.5.25: prints one `<id><TAB><label>` line per model on stdout (its \"Fetching available models...\" line goes to stderr) and ends with code 0; the id is what --model takes",
+    "listing_tasks": "agy models prints agent chat models only (the recorded listing models.txt: Gemini, Claude and orchestrator ids), so each does text generation",
+    "listing_complete": "false until a recording of agy models on two plans shows the same list: the recorded model data lists the plans allowed per model (plans, above), so the printed list may depend on the account's tier and gives presence and candidates, never a drop",
     "modes.text": "agy --output-format stream-json --input-format stream-json --agent beethoven --model <id> --print-timeout 0s -p \"\" from a session folder that sits in no repository; -p takes the prompt as its value so it comes last and empty and the prompt rides stdin as one {event:user, message:{role,content}} line; the agent definition .agents/agents/beethoven.md holds the system prompt as its body and lists the tools (a definition with no tools line cuts the model's tools, and a name the CLI's registry lacks stops the run before the model is called); .agents/hooks.json runs the command file bvn_hook.cmd, with the word of its moment as the argument, before every tool and before every model call (the hook after a tool is not registered: the mode takes nothing from it); the effort is part of the model id",
     "modes.text.served": "Proven by the recorded runs text.ndjson (every tool form the table serves, each paired with its hook input by the step index, and the instruction-file probe answered none from a folder with no repository above it), text_files.ndjson (read, edit, write, a command, and an edit refused with read_again that the model answered by reading again) and text_hooks.ndjson (the hook inputs of both runs, before and after each tool and before each model call, the hook's step equal to the stream's step_index). The runs before them are kept as history: text_ready.ndjson, text_error.ndjson and text_mcp.ndjson.",
     "modes.text.outside_repository": "inside a repository the CLI reads the repository's instruction files into the model's context; from a folder with no repository above it the probe answered none (text.ndjson)",

@@ -31,5 +31,8 @@
     "dialog": {},
     "installer": {},
     "locale": { "prefix": "web_antigravity_cli__" }
+  },
+  "targets": {
+    "update": { "act": "update", "program": "agy", "args": ["update"] }
   }
 }

@@ -185,7 +185,15 @@ export function agyServer(poke) {
     hostHead: () => l5.host.trajectory_head,
     step(id) { state.steps.set(id, (state.steps.get(id) ?? 0) + 1); poke(); },
     /** The turn of the conversation @p id ended as the recorded GetCascadeTrajectory answer @p after shows. */
-    finish(id, after) { state.status.set(id, IDLE); state.finished.set(id, after); state.steps.set(id, (state.steps.get(id) ?? 0) + 1); poke(); },
+    finish(id, after) {
+      // A conversation messaged more than once has one user-input step and its answer for each message: the recorded turn is repeated for the turns beyond the first.
+      const messages = state.posted.filter((one) => one.method === "SendUserCascadeMessage" && one.body !== null && typeof one.body === "object" && !Array.isArray(one.body) && textAt(one.body, ["cascadeId"]) === id).length;
+      const steps = at(after, ["trajectory", "steps"]);
+      if (messages > 1 && Array.isArray(steps)) {
+        after = clone(after);
+        after.trajectory.steps = Array.from({ length: messages }, () => clone(steps)).flat();
+      }
+      state.status.set(id, IDLE); state.finished.set(id, after); state.steps.set(id, (state.steps.get(id) ?? 0) + 1); poke(); },
     posted: () => state.posted,
     bodies: (method) => state.posted.filter((one) => one.method === method).map((one) => one.body),
     /** How many requests to @p method carried a JSON object (the ones that did something, not a readiness question). */
@@ -286,6 +294,7 @@ export async function withLoop(options, body) {
         const extra = { route, route_key: `${route}.ini`, model: spec.model ?? MODEL, messages, conversation: spec.conversation ?? "", role: spec.role ?? "file_worker" };
         if (spec.effort) extra.effort = spec.effort;
         if (spec.heartbeat_note_ms) extra.heartbeat_note_ms = spec.heartbeat_note_ms;
+        if (spec.attachments) extra.attachments = spec.attachments;
         const call = engine.post(turn(vendor, text, extra), token);
         handle.call = call;
         call.catch(() => {});

@@ -27,6 +27,28 @@ const englishWords = (key) => packWords(key).find(([lang]) => lang === "en")[1];
 /** What the plugin's reader gives for @p source in a fresh engine: the JSON the module leaves in globalThis.bvnCase. */
 const vendor = (source) => { let out; return withVendor({}, async ({ engine }) => { out = await runVendor(engine, source); }).then(() => out); };
 
+/** The key of the notice the plugin's section shows: the section is pushed with a status answer, and the notice is its Note `notice`. */
+async function noticeKey(engine) {
+  await engine.ask("account", "status", {});
+  const found = await sectionNode(engine, "notice");
+  return found?.words?.key;
+}
+
+/** The node @p id of the section the plugin last pushed; undefined when it draws none. */
+async function sectionNode(engine, id) {
+  const frame = await engine.section();
+  const walk = (node) => {
+    if (!node || typeof node !== "object") return undefined;
+    if (node.id === id) return node;
+    for (const child of node.children ?? []) {
+      const found = walk(child);
+      if (found) return found;
+    }
+    return undefined;
+  };
+  return walk(frame?.tree ?? frame);
+}
+
 // ---- the plugin on the library ----
 
 // The product plugin's folder loads on the library: it requires cli_host, its manifest grants what the library calls (the loopback to the language
@@ -52,7 +74,7 @@ test("AgyCli.TheProductPluginStartsOnTheLibraryAndProvidesEverySlot", () =>
     assert.equal(vendor.started.id, ID, "the library or antigravity_cli did not load");
     assert.deepEqual(vendor.started.libraries, ["cli_host"]);
     assert.ok(Array.isArray((await engine.routes(5000)).body.routes), "antigravity_cli provides no route source");
-    assert.equal(typeof (await engine.ask("account", "status", {})).body.login, "boolean", "antigravity_cli provides no account");
+    assert.equal((await engine.ask("account", "status", {})).body.display_name, NAME_KEY, "antigravity_cli provides no account");
   }));
 
 // The table holds the twenty models agy lists (as recorded in tests/fixtures/models.txt); only the four Gemini 4 Hydrogen ids start on, and the ticked ids
@@ -104,15 +126,14 @@ test("AgyCli.ItsAccountOffersNeitherLoginNorInstallNorImportButARefresh", () =>
     const facts = pluginFacts();
     for (const args of ["login_args", "status_args", "usage_args"]) assert.deepEqual(facts[args] ?? [], [], `the facts name a command for ${args}`);
     const status = (await rig.engine.ask("account", "status", {})).body;
-    assert.equal(status.login, false, "the account offers a login");
-    assert.equal(status.install, false, "the account offers an install");
+    // The buttons are the targets the manifest registers.
+    assert.ok(!manifest().targets?.login, "the account offers a login");
+    assert.ok(!manifest().targets?.install, "the account offers an install");
     assert.equal(status.refresh, true, "the account offers no refresh: agy models lists its models");
     assert.equal(status.display_name, NAME_KEY);
-    assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(await noticeKey(rig.engine), NOTICE_KEY);
     assert.equal(status.recorded_version, "1.5.12", "the account does not say the version its facts were recorded on");
     assert.equal(englishWords(NAME_KEY), "Antigravity");
-    const question = (await rig.engine.ask("account", "install_argv", {})).body;
-    assert.ok(!(question.argv?.length > 0), "the plugin gave an install command");
     for (const route of await rig.routes()) {
       assert.ok(!route.base_url, `${route.key} names an address`);
       assert.ok(!route.offers_import, `${route.key} offers an import`);
@@ -133,9 +154,9 @@ test("AgyCli.TheProgramIsFoundInItsSearchFolder", () =>
 
 test("AgyCli.TheNoticeNamesTheUsersGlobalHooks", () =>
   withAgy({}, async (rig) => {
-    const status = (await rig.engine.ask("account", "status", {})).body;
+    const shown = await noticeKey(rig.engine);
     for (const word of ["~/.gemini/config/hooks.json", "last word", "transcript", "~/.gemini/antigravity-cli/brain/"]) assert.ok(englishWords(NOTICE_KEY)?.includes(word), `${word}: ${englishWords(NOTICE_KEY)}`);
-    assert.equal(status.notice[0].key, NOTICE_KEY);
+    assert.equal(shown, NOTICE_KEY);
     assert.ok("notice.global_hooks" in pluginFacts().sources, "sources does not say where the global hooks were seen");
   }));
 

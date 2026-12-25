@@ -149,7 +149,7 @@ test("AgyCli.LoopbackReplay", () =>
     assert.ok(readBack < posted.length, "the started conversation was not read back");
     assert.ok(message < posted.length, "the turn's message was never sent");
     assert.ok(readBack < message, "the message was sent before the conversation was read back");
-    assert.equal(messageText(server.posted()[message].body), "user:\nreply with the word ready");
+    assert.equal(messageText(server.posted()[message].body), "reply with the word ready");
 
     // The turn runs: it is no sign of an end that polls find it working.
     await rig.tick(2);
@@ -567,7 +567,8 @@ test("AgyCli.APlainCallsFirstMessageIsTheWholeTranscript", () =>
     await rig.sendAndOpen({ system: "be brief and polite", earlier: [message("user", "first"), message("assistant", "second")], text: "third" }, 1);
     assert.equal(rig.srv.acted("SendUserCascadeMessage"), 1);
     const sent = rig.srv.lastObject("SendUserCascadeMessage");
-    assert.equal(messageText(sent), "user:\nfirst\n\nassistant:\nsecond\n\nuser:\nthird");
+    // What came before the newest message stands as a record, each turn said to be its writer's.
+    assert.equal(messageText(sent), '<earlier-turns>\n<earlier-turn by="beethoven">first</earlier-turn>\n<earlier-turn by="you">second</earlier-turn>\n</earlier-turns>\n\nthird');
     assert.ok(!has(messageText(sent), "be brief and polite"), "the system prompt rides the message");
     const sections = at(rig.srv.lastObject("StartCascade"), ["customAgentSpec", "agentConfig", "mixinConfig", "promptSections"]);
     assert.ok(Array.isArray(sections) && sections.length > 0);
@@ -725,7 +726,7 @@ test("AgyCli.ServedStartArgs", () =>
     for (const gone of ["--dangerously-skip-permissions", "--mode", "--sandbox", "--tools", "--pure", "--bare"]) assert.ok(!child.argv.includes(gone), gone);
     const written = child.lines();
     assert.equal(written.length, 1, "the prompt is not one stream-json line on stdin");
-    assert.deepEqual(written[0], { event: "user", message: { role: "user", content: "user:\nreply with the word ready" } });
+    assert.deepEqual(written[0], { event: "user", message: { role: "user", content: "reply with the word ready" } });
 
     // The definition's body is the system prompt, and its tools are the names a run proved the CLI accepts. A name the CLI's registry lacks stops the
     // run before the model is called, and one the definition leaves out is not given to the model, so the follow-up tools of a background command are

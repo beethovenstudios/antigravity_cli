@@ -262,7 +262,7 @@ test("AgyServed.EachHookCommandPassesTheWordOfItsMoment", () =>
     assert.equal(Object.keys(Object.values(hooks)[0]).length, 2, "a hook is registered for a moment the mode does not use");
     assert.ok(!("PostToolUse" in Object.values(hooks)[0]));
     // The command file passes its first argument to the relay after the relay's own words.
-    assert.ok(commandFile.startsWith("@") && commandFile.endsWith(" %1\r\n"), commandFile);
+    assert.ok(commandFile.startsWith("@") && commandFile.includes(" %1\r\n@if %errorlevel% equ 0"), commandFile);
     assert.ok(has(commandFile, "bvn_relay"), commandFile);
   }));
 

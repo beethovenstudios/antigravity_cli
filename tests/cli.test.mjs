@@ -119,7 +119,7 @@ test("AgyCli.LoopbackReplay", () =>
     assert.equal(hookCommandOf(hooks, "PreToolUse"), `${backslashed}\\bvn_hook.cmd pre_tool`);
     assert.equal(hookCommandOf(hooks, "PreInvocation"), `${backslashed}\\bvn_hook.cmd pre_model`);
     const commandFile = await rig.file(`${dir}/bvn_hook.cmd`);
-    assert.ok(commandFile.startsWith("@") && commandFile.endsWith(" %1\r\n"), commandFile);
+    assert.ok(commandFile.startsWith("@") && commandFile.includes(" %1\r\n@if %errorlevel% equ 0"), commandFile);
     assert.equal(commandFile, await rig.file(`${rig.processDir(0)}/bvn_hook.cmd`), "the session's command file is not the process's relay line");
 
     const start = server.lastObject("StartCascade");
@@ -765,7 +765,7 @@ test("AgyCli.ServedStartArgs", () =>
     // The command file holds the relay's line as the host quoted it for the shell and the moment's word the hook command passes (its first argument),
     // and nothing the prompt could reach.
     const commandFile = await rig.written("/bvn_hook.cmd");
-    assert.ok(commandFile.startsWith("@") && commandFile.endsWith(" %1\r\n"), commandFile);
+    assert.ok(commandFile.startsWith("@") && commandFile.includes(" %1\r\n@if %errorlevel% equ 0"), commandFile);
     assert.ok(has(commandFile, "bvn_relay"), commandFile);
     assert.ok(!has(commandFile, "reply with the word ready"));
   }));
@@ -853,7 +853,7 @@ test("AgyCli.InsideARepositoryRefused", async () => {
   const modes = pluginFacts().modes;
   for (const name of ["text", "server", "conversation"]) assert.equal(modes[name].outside_repository, true, name);
   // The command file is run by the shell that reads backslash paths, so the host quotes the hook line for it.
-  assert.equal(modes.text.hook_shell, "cmd");
+  assert.deepEqual(modes.text.hook_shell, { windows: "cmd", posix: "posix_sh" });
   let reply = "";
   for (const line of recordedJson("text.ndjson")) if (line.event === "result") reply = String(line.result.response ?? "");
   const heading = "Instruction files, rules, AGENTS.md, or GEMINI.md text in context";
